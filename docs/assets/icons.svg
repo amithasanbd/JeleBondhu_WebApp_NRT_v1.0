@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-nogo" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="i-noadv" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="3" fill="none"/><path d="M6 18L18 6" stroke="currentColor" stroke-width="3"/></symbol>
+  <symbol id="i-unknown" viewBox="0 0 24 24"><path d="M8 9a4 4 0 118 0c0 3-4 3-4 6M12 19v.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="i-caution" viewBox="0 0 24 24"><path d="M12 3L22 20H2z M12 9v5M12 17v.5" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="i-low" viewBox="0 0 24 24"><path d="M4 7h16L12 19z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="i-fav" viewBox="0 0 24 24"><path d="M4 13l5 5L20 6" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="i-listen" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z M16 8a5 5 0 010 8M18.5 5.5a9 9 0 010 13" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-anchor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 7v13M6 11h12M4 15a8 8 0 0016 0" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+</svg>

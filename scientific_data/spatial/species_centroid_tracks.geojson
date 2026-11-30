@@ -1,0 +1,1335 @@
+{
+  "type": "FeatureCollection",
+  "name": "species_centroid_tracks",
+  "status": "OK_EXPLORATORY",
+  "tier": "T2_EXPLORATORY_DESCRIPTIVE",
+  "note": "One point per species (centre of gravity of catch records) with the seasonal centroid metrics. Seasonal centroid COORDINATES are not in the thesis tables, so no track lines are drawn and none are invented. Discriminating power between species: LOW.",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.65,
+          20.89
+        ]
+      },
+      "properties": {
+        "species": "Hilsa shad",
+        "tier": "T2_EXPLORATORY_DESCRIPTIVE",
+        "peak_season": "Post-monsoon",
+        "meaning": "overall centre of gravity of the catch records (thesis Table 5.2)",
+        "seasonal_metrics": [
+          {
+            "season": "Winter",
+            "path_length_km": 47.2,
+            "net_displacement_km": 20.1,
+            "drift_km_per_yr": 2.79,
+            "drift_bearing_deg": 128.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Pre-monsoon",
+            "path_length_km": 114.6,
+            "net_displacement_km": 31.4,
+            "drift_km_per_yr": 5.96,
+            "drift_bearing_deg": 76.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Monsoon",
+            "path_length_km": 75.9,
+            "net_displacement_km": 28.7,
+            "drift_km_per_yr": 4.06,
+            "drift_bearing_deg": 183.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Post-monsoon",
+            "path_length_km": 56.2,
+            "net_displacement_km": 12.5,
+            "drift_km_per_yr": 7.37,
+            "drift_bearing_deg": 190.0,
+            "pattern": "stationary"
+          }
+        ],
+        "warning": "descriptive only: not where fish are now, not a forecast, not used by the advisory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.68,
+          20.91
+        ]
+      },
+      "properties": {
+        "species": "Indian threadfin",
+        "tier": "T2_EXPLORATORY_DESCRIPTIVE",
+        "peak_season": "Monsoon",
+        "meaning": "overall centre of gravity of the catch records (thesis Table 5.2)",
+        "seasonal_metrics": [
+          {
+            "season": "Winter",
+            "path_length_km": 38.4,
+            "net_displacement_km": 14.8,
+            "drift_km_per_yr": 1.97,
+            "drift_bearing_deg": 7.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Pre-monsoon",
+            "path_length_km": 100.8,
+            "net_displacement_km": 6.8,
+            "drift_km_per_yr": 1.64,
+            "drift_bearing_deg": 20.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Monsoon",
+            "path_length_km": 110.3,
+            "net_displacement_km": 13.0,
+            "drift_km_per_yr": 4.23,
+            "drift_bearing_deg": 307.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Post-monsoon",
+            "path_length_km": 65.3,
+            "net_displacement_km": 5.3,
+            "drift_km_per_yr": 1.05,
+            "drift_bearing_deg": 48.0,
+            "pattern": "stationary"
+          }
+        ],
+        "warning": "descriptive only: not where fish are now, not a forecast, not used by the advisory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.65,
+          20.93
+        ]
+      },
+      "properties": {
+        "species": "White sardinella",
+        "tier": "T2_EXPLORATORY_DESCRIPTIVE",
+        "peak_season": "Post-monsoon",
+        "meaning": "overall centre of gravity of the catch records (thesis Table 5.2)",
+        "seasonal_metrics": [
+          {
+            "season": "Winter",
+            "path_length_km": 78.5,
+            "net_displacement_km": 1.3,
+            "drift_km_per_yr": 0.26,
+            "drift_bearing_deg": 307.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Pre-monsoon",
+            "path_length_km": 61.6,
+            "net_displacement_km": 10.7,
+            "drift_km_per_yr": 3.45,
+            "drift_bearing_deg": 344.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Monsoon",
+            "path_length_km": 135.3,
+            "net_displacement_km": 13.5,
+            "drift_km_per_yr": 3.14,
+            "drift_bearing_deg": 73.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Post-monsoon",
+            "path_length_km": 40.7,
+            "net_displacement_km": 12.1,
+            "drift_km_per_yr": 1.75,
+            "drift_bearing_deg": 34.0,
+            "pattern": "stationary"
+          }
+        ],
+        "warning": "descriptive only: not where fish are now, not a forecast, not used by the advisory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.69,
+          20.9
+        ]
+      },
+      "properties": {
+        "species": "Blacktip sardinella",
+        "tier": "T2_EXPLORATORY_DESCRIPTIVE",
+        "peak_season": "Monsoon",
+        "meaning": "overall centre of gravity of the catch records (thesis Table 5.2)",
+        "seasonal_metrics": [
+          {
+            "season": "Winter",
+            "path_length_km": 47.2,
+            "net_displacement_km": 9.5,
+            "drift_km_per_yr": 1.89,
+            "drift_bearing_deg": 78.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Pre-monsoon",
+            "path_length_km": 51.4,
+            "net_displacement_km": 5.7,
+            "drift_km_per_yr": 0.51,
+            "drift_bearing_deg": 103.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Monsoon",
+            "path_length_km": 65.7,
+            "net_displacement_km": 14.1,
+            "drift_km_per_yr": 0.97,
+            "drift_bearing_deg": 92.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Post-monsoon",
+            "path_length_km": 31.1,
+            "net_displacement_km": 3.3,
+            "drift_km_per_yr": 0.51,
+            "drift_bearing_deg": 221.0,
+            "pattern": "stationary"
+          }
+        ],
+        "warning": "descriptive only: not where fish are now, not a forecast, not used by the advisory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.63,
+          20.89
+        ]
+      },
+      "properties": {
+        "species": "Rainbow sardine",
+        "tier": "T2_EXPLORATORY_DESCRIPTIVE",
+        "peak_season": "Monsoon",
+        "meaning": "overall centre of gravity of the catch records (thesis Table 5.2)",
+        "seasonal_metrics": [
+          {
+            "season": "Winter",
+            "path_length_km": 74.9,
+            "net_displacement_km": 8.3,
+            "drift_km_per_yr": 1.66,
+            "drift_bearing_deg": 346.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Pre-monsoon",
+            "path_length_km": 58.3,
+            "net_displacement_km": 26.1,
+            "drift_km_per_yr": 4.16,
+            "drift_bearing_deg": 46.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Monsoon",
+            "path_length_km": 87.7,
+            "net_displacement_km": 26.5,
+            "drift_km_per_yr": 5.62,
+            "drift_bearing_deg": 299.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Post-monsoon",
+            "path_length_km": 30.4,
+            "net_displacement_km": 8.5,
+            "drift_km_per_yr": 0.81,
+            "drift_bearing_deg": 66.0,
+            "pattern": "stationary"
+          }
+        ],
+        "warning": "descriptive only: not where fish are now, not a forecast, not used by the advisory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.68,
+          20.92
+        ]
+      },
+      "properties": {
+        "species": "Silver pomfret",
+        "tier": "T2_EXPLORATORY_DESCRIPTIVE",
+        "peak_season": "Monsoon",
+        "meaning": "overall centre of gravity of the catch records (thesis Table 5.2)",
+        "seasonal_metrics": [
+          {
+            "season": "Winter",
+            "path_length_km": 71.2,
+            "net_displacement_km": 22.7,
+            "drift_km_per_yr": 4.54,
+            "drift_bearing_deg": 219.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Pre-monsoon",
+            "path_length_km": 71.6,
+            "net_displacement_km": 15.2,
+            "drift_km_per_yr": 1.92,
+            "drift_bearing_deg": 27.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Monsoon",
+            "path_length_km": 63.7,
+            "net_displacement_km": 6.7,
+            "drift_km_per_yr": 1.89,
+            "drift_bearing_deg": 343.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Post-monsoon",
+            "path_length_km": 92.1,
+            "net_displacement_km": 14.4,
+            "drift_km_per_yr": 3.42,
+            "drift_bearing_deg": 38.0,
+            "pattern": "stationary"
+          }
+        ],
+        "warning": "descriptive only: not where fish are now, not a forecast, not used by the advisory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.68,
+          20.91
+        ]
+      },
+      "properties": {
+        "species": "Chinese pomfret / grey pomfret",
+        "tier": "T2_EXPLORATORY_DESCRIPTIVE",
+        "peak_season": "Post-monsoon",
+        "meaning": "overall centre of gravity of the catch records (thesis Table 5.2)",
+        "seasonal_metrics": [
+          {
+            "season": "Winter",
+            "path_length_km": 43.5,
+            "net_displacement_km": 7.9,
+            "drift_km_per_yr": 1.0,
+            "drift_bearing_deg": 156.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Pre-monsoon",
+            "path_length_km": 135.3,
+            "net_displacement_km": 32.4,
+            "drift_km_per_yr": 6.27,
+            "drift_bearing_deg": 242.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Monsoon",
+            "path_length_km": 102.1,
+            "net_displacement_km": 18.9,
+            "drift_km_per_yr": 2.86,
+            "drift_bearing_deg": 200.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Post-monsoon",
+            "path_length_km": 43.6,
+            "net_displacement_km": 19.3,
+            "drift_km_per_yr": 1.31,
+            "drift_bearing_deg": 223.0,
+            "pattern": "stationary"
+          }
+        ],
+        "warning": "descriptive only: not where fish are now, not a forecast, not used by the advisory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.69,
+          20.92
+        ]
+      },
+      "properties": {
+        "species": "Bombay duck",
+        "tier": "T2_EXPLORATORY_DESCRIPTIVE",
+        "peak_season": "Monsoon",
+        "meaning": "overall centre of gravity of the catch records (thesis Table 5.2)",
+        "seasonal_metrics": [
+          {
+            "season": "Winter",
+            "path_length_km": 44.0,
+            "net_displacement_km": 16.6,
+            "drift_km_per_yr": 2.43,
+            "drift_bearing_deg": 220.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Pre-monsoon",
+            "path_length_km": 59.4,
+            "net_displacement_km": 11.3,
+            "drift_km_per_yr": 2.0,
+            "drift_bearing_deg": 269.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Monsoon",
+            "path_length_km": 70.2,
+            "net_displacement_km": 24.9,
+            "drift_km_per_yr": 4.36,
+            "drift_bearing_deg": 17.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Post-monsoon",
+            "path_length_km": 43.1,
+            "net_displacement_km": 13.0,
+            "drift_km_per_yr": 1.83,
+            "drift_bearing_deg": 13.0,
+            "pattern": "stationary"
+          }
+        ],
+        "warning": "descriptive only: not where fish are now, not a forecast, not used by the advisory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.67,
+          20.93
+        ]
+      },
+      "properties": {
+        "species": "Narrow-barred Spanish mackerel",
+        "tier": "T2_EXPLORATORY_DESCRIPTIVE",
+        "peak_season": "Post-monsoon",
+        "meaning": "overall centre of gravity of the catch records (thesis Table 5.2)",
+        "seasonal_metrics": [
+          {
+            "season": "Winter",
+            "path_length_km": 62.0,
+            "net_displacement_km": 10.3,
+            "drift_km_per_yr": 1.55,
+            "drift_bearing_deg": 285.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Pre-monsoon",
+            "path_length_km": 78.3,
+            "net_displacement_km": 20.1,
+            "drift_km_per_yr": 2.94,
+            "drift_bearing_deg": 323.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Monsoon",
+            "path_length_km": 77.1,
+            "net_displacement_km": 10.3,
+            "drift_km_per_yr": 2.37,
+            "drift_bearing_deg": 156.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Post-monsoon",
+            "path_length_km": 91.2,
+            "net_displacement_km": 12.7,
+            "drift_km_per_yr": 0.91,
+            "drift_bearing_deg": 192.0,
+            "pattern": "stationary"
+          }
+        ],
+        "warning": "descriptive only: not where fish are now, not a forecast, not used by the advisory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.66,
+          20.9
+        ]
+      },
+      "properties": {
+        "species": "Indian mackerel",
+        "tier": "T2_EXPLORATORY_DESCRIPTIVE",
+        "peak_season": "Winter",
+        "meaning": "overall centre of gravity of the catch records (thesis Table 5.2)",
+        "seasonal_metrics": [
+          {
+            "season": "Winter",
+            "path_length_km": 53.0,
+            "net_displacement_km": 17.4,
+            "drift_km_per_yr": 3.03,
+            "drift_bearing_deg": 261.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Pre-monsoon",
+            "path_length_km": 123.4,
+            "net_displacement_km": 30.2,
+            "drift_km_per_yr": 5.65,
+            "drift_bearing_deg": 89.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Monsoon",
+            "path_length_km": 89.9,
+            "net_displacement_km": 36.6,
+            "drift_km_per_yr": 6.0,
+            "drift_bearing_deg": 153.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Post-monsoon",
+            "path_length_km": 55.8,
+            "net_displacement_km": 14.7,
+            "drift_km_per_yr": 2.44,
+            "drift_bearing_deg": 182.0,
+            "pattern": "stationary"
+          }
+        ],
+        "warning": "descriptive only: not where fish are now, not a forecast, not used by the advisory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.65,
+          20.9
+        ]
+      },
+      "properties": {
+        "species": "Frigate tuna / frigate mackerel",
+        "tier": "T2_EXPLORATORY_DESCRIPTIVE",
+        "peak_season": "Monsoon",
+        "meaning": "overall centre of gravity of the catch records (thesis Table 5.2)",
+        "seasonal_metrics": [
+          {
+            "season": "Winter",
+            "path_length_km": 58.4,
+            "net_displacement_km": 7.4,
+            "drift_km_per_yr": 3.11,
+            "drift_bearing_deg": 114.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Pre-monsoon",
+            "path_length_km": 101.2,
+            "net_displacement_km": 15.4,
+            "drift_km_per_yr": 1.77,
+            "drift_bearing_deg": 125.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Monsoon",
+            "path_length_km": 149.5,
+            "net_displacement_km": 23.5,
+            "drift_km_per_yr": 2.91,
+            "drift_bearing_deg": 316.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Post-monsoon",
+            "path_length_km": 58.5,
+            "net_displacement_km": 24.2,
+            "drift_km_per_yr": 4.74,
+            "drift_bearing_deg": 16.0,
+            "pattern": "stationary"
+          }
+        ],
+        "warning": "descriptive only: not where fish are now, not a forecast, not used by the advisory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.64,
+          20.91
+        ]
+      },
+      "properties": {
+        "species": "Commerson’s anchovy",
+        "tier": "T2_EXPLORATORY_DESCRIPTIVE",
+        "peak_season": "Winter",
+        "meaning": "overall centre of gravity of the catch records (thesis Table 5.2)",
+        "seasonal_metrics": [
+          {
+            "season": "Winter",
+            "path_length_km": 76.0,
+            "net_displacement_km": 8.5,
+            "drift_km_per_yr": 0.66,
+            "drift_bearing_deg": 78.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Pre-monsoon",
+            "path_length_km": 71.1,
+            "net_displacement_km": 6.1,
+            "drift_km_per_yr": 0.83,
+            "drift_bearing_deg": 12.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Monsoon",
+            "path_length_km": 47.9,
+            "net_displacement_km": 21.9,
+            "drift_km_per_yr": 4.07,
+            "drift_bearing_deg": 133.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Post-monsoon",
+            "path_length_km": 88.3,
+            "net_displacement_km": 17.1,
+            "drift_km_per_yr": 3.86,
+            "drift_bearing_deg": 216.0,
+            "pattern": "stationary"
+          }
+        ],
+        "warning": "descriptive only: not where fish are now, not a forecast, not used by the advisory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.65,
+          20.97
+        ]
+      },
+      "properties": {
+        "species": "Common hairfin anchovy",
+        "tier": "T2_EXPLORATORY_DESCRIPTIVE",
+        "peak_season": "Pre-monsoon",
+        "meaning": "overall centre of gravity of the catch records (thesis Table 5.2)",
+        "seasonal_metrics": [
+          {
+            "season": "Winter",
+            "path_length_km": 58.3,
+            "net_displacement_km": 7.8,
+            "drift_km_per_yr": 0.93,
+            "drift_bearing_deg": 59.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Pre-monsoon",
+            "path_length_km": 51.2,
+            "net_displacement_km": 9.0,
+            "drift_km_per_yr": 2.66,
+            "drift_bearing_deg": 101.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Monsoon",
+            "path_length_km": 110.6,
+            "net_displacement_km": 29.3,
+            "drift_km_per_yr": 4.17,
+            "drift_bearing_deg": 214.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Post-monsoon",
+            "path_length_km": 66.3,
+            "net_displacement_km": 2.7,
+            "drift_km_per_yr": 1.93,
+            "drift_bearing_deg": 76.0,
+            "pattern": "stationary"
+          }
+        ],
+        "warning": "descriptive only: not where fish are now, not a forecast, not used by the advisory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.66,
+          20.9
+        ]
+      },
+      "properties": {
+        "species": "Ramcarat grenadier anchovy",
+        "tier": "T2_EXPLORATORY_DESCRIPTIVE",
+        "peak_season": "Post-monsoon",
+        "meaning": "overall centre of gravity of the catch records (thesis Table 5.2)",
+        "seasonal_metrics": [
+          {
+            "season": "Winter",
+            "path_length_km": 56.2,
+            "net_displacement_km": 26.8,
+            "drift_km_per_yr": 1.89,
+            "drift_bearing_deg": 81.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Pre-monsoon",
+            "path_length_km": 52.1,
+            "net_displacement_km": 7.5,
+            "drift_km_per_yr": 1.39,
+            "drift_bearing_deg": 284.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Monsoon",
+            "path_length_km": 72.3,
+            "net_displacement_km": 25.0,
+            "drift_km_per_yr": 2.13,
+            "drift_bearing_deg": 215.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Post-monsoon",
+            "path_length_km": 39.5,
+            "net_displacement_km": 9.9,
+            "drift_km_per_yr": 1.25,
+            "drift_bearing_deg": 135.0,
+            "pattern": "stationary"
+          }
+        ],
+        "warning": "descriptive only: not where fish are now, not a forecast, not used by the advisory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.67,
+          20.95
+        ]
+      },
+      "properties": {
+        "species": "Goldspotted grenadier anchovy",
+        "tier": "T2_EXPLORATORY_DESCRIPTIVE",
+        "peak_season": "Monsoon",
+        "meaning": "overall centre of gravity of the catch records (thesis Table 5.2)",
+        "seasonal_metrics": [
+          {
+            "season": "Winter",
+            "path_length_km": 18.8,
+            "net_displacement_km": 7.1,
+            "drift_km_per_yr": 0.96,
+            "drift_bearing_deg": 135.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Pre-monsoon",
+            "path_length_km": 81.3,
+            "net_displacement_km": 6.0,
+            "drift_km_per_yr": 2.47,
+            "drift_bearing_deg": 48.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Monsoon",
+            "path_length_km": 87.4,
+            "net_displacement_km": 27.0,
+            "drift_km_per_yr": 4.34,
+            "drift_bearing_deg": 179.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Post-monsoon",
+            "path_length_km": 48.1,
+            "net_displacement_km": 15.3,
+            "drift_km_per_yr": 2.77,
+            "drift_bearing_deg": 22.0,
+            "pattern": "stationary"
+          }
+        ],
+        "warning": "descriptive only: not where fish are now, not a forecast, not used by the advisory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.66,
+          20.9
+        ]
+      },
+      "properties": {
+        "species": "Chacunda gizzard shad",
+        "tier": "T2_EXPLORATORY_DESCRIPTIVE",
+        "peak_season": "Post-monsoon",
+        "meaning": "overall centre of gravity of the catch records (thesis Table 5.2)",
+        "seasonal_metrics": [
+          {
+            "season": "Winter",
+            "path_length_km": 48.6,
+            "net_displacement_km": 10.5,
+            "drift_km_per_yr": 2.04,
+            "drift_bearing_deg": 219.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Pre-monsoon",
+            "path_length_km": 91.4,
+            "net_displacement_km": 38.3,
+            "drift_km_per_yr": 7.78,
+            "drift_bearing_deg": 327.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Monsoon",
+            "path_length_km": 68.4,
+            "net_displacement_km": 17.3,
+            "drift_km_per_yr": 1.39,
+            "drift_bearing_deg": 35.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Post-monsoon",
+            "path_length_km": 61.4,
+            "net_displacement_km": 1.4,
+            "drift_km_per_yr": 0.6,
+            "drift_bearing_deg": 237.0,
+            "pattern": "stationary"
+          }
+        ],
+        "warning": "descriptive only: not where fish are now, not a forecast, not used by the advisory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.65,
+          20.93
+        ]
+      },
+      "properties": {
+        "species": "Toli shad",
+        "tier": "T2_EXPLORATORY_DESCRIPTIVE",
+        "peak_season": "Post-monsoon",
+        "meaning": "overall centre of gravity of the catch records (thesis Table 5.2)",
+        "seasonal_metrics": [
+          {
+            "season": "Winter",
+            "path_length_km": 53.2,
+            "net_displacement_km": 5.2,
+            "drift_km_per_yr": 0.75,
+            "drift_bearing_deg": 346.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Pre-monsoon",
+            "path_length_km": 169.6,
+            "net_displacement_km": 21.0,
+            "drift_km_per_yr": 6.69,
+            "drift_bearing_deg": 5.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Monsoon",
+            "path_length_km": 81.7,
+            "net_displacement_km": 19.7,
+            "drift_km_per_yr": 1.85,
+            "drift_bearing_deg": 123.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Post-monsoon",
+            "path_length_km": 74.2,
+            "net_displacement_km": 15.3,
+            "drift_km_per_yr": 1.31,
+            "drift_bearing_deg": 83.0,
+            "pattern": "stationary"
+          }
+        ],
+        "warning": "descriptive only: not where fish are now, not a forecast, not used by the advisory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.64,
+          20.92
+        ]
+      },
+      "properties": {
+        "species": "Bloodred snapper",
+        "tier": "T2_EXPLORATORY_DESCRIPTIVE",
+        "peak_season": "Monsoon",
+        "meaning": "overall centre of gravity of the catch records (thesis Table 5.2)",
+        "seasonal_metrics": [
+          {
+            "season": "Winter",
+            "path_length_km": 64.9,
+            "net_displacement_km": 18.4,
+            "drift_km_per_yr": 2.56,
+            "drift_bearing_deg": 14.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Pre-monsoon",
+            "path_length_km": 91.6,
+            "net_displacement_km": 10.1,
+            "drift_km_per_yr": 1.39,
+            "drift_bearing_deg": 42.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Monsoon",
+            "path_length_km": 51.1,
+            "net_displacement_km": 11.1,
+            "drift_km_per_yr": 2.22,
+            "drift_bearing_deg": 312.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Post-monsoon",
+            "path_length_km": 53.7,
+            "net_displacement_km": 7.9,
+            "drift_km_per_yr": 1.85,
+            "drift_bearing_deg": 190.0,
+            "pattern": "stationary"
+          }
+        ],
+        "warning": "descriptive only: not where fish are now, not a forecast, not used by the advisory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.7,
+          20.92
+        ]
+      },
+      "properties": {
+        "species": "Bigeye croaker / Bloch’s croaker",
+        "tier": "T2_EXPLORATORY_DESCRIPTIVE",
+        "peak_season": "Pre-monsoon",
+        "meaning": "overall centre of gravity of the catch records (thesis Table 5.2)",
+        "seasonal_metrics": [
+          {
+            "season": "Winter",
+            "path_length_km": 30.1,
+            "net_displacement_km": 7.6,
+            "drift_km_per_yr": 0.99,
+            "drift_bearing_deg": 118.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Pre-monsoon",
+            "path_length_km": 49.6,
+            "net_displacement_km": 6.5,
+            "drift_km_per_yr": 1.34,
+            "drift_bearing_deg": 47.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Monsoon",
+            "path_length_km": 81.8,
+            "net_displacement_km": 11.1,
+            "drift_km_per_yr": 6.81,
+            "drift_bearing_deg": 10.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Post-monsoon",
+            "path_length_km": 50.1,
+            "net_displacement_km": 13.4,
+            "drift_km_per_yr": 2.64,
+            "drift_bearing_deg": 356.0,
+            "pattern": "stationary"
+          }
+        ],
+        "warning": "descriptive only: not where fish are now, not a forecast, not used by the advisory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.71,
+          20.93
+        ]
+      },
+      "properties": {
+        "species": "Blotched tiger-toothed croaker",
+        "tier": "T2_EXPLORATORY_DESCRIPTIVE",
+        "peak_season": "Monsoon",
+        "meaning": "overall centre of gravity of the catch records (thesis Table 5.2)",
+        "seasonal_metrics": [
+          {
+            "season": "Winter",
+            "path_length_km": 34.5,
+            "net_displacement_km": 4.1,
+            "drift_km_per_yr": 0.79,
+            "drift_bearing_deg": 99.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Pre-monsoon",
+            "path_length_km": 86.9,
+            "net_displacement_km": 12.1,
+            "drift_km_per_yr": 2.42,
+            "drift_bearing_deg": 191.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Monsoon",
+            "path_length_km": 58.0,
+            "net_displacement_km": 39.2,
+            "drift_km_per_yr": 7.54,
+            "drift_bearing_deg": 185.0,
+            "pattern": "stationary"
+          },
+          {
+            "season": "Post-monsoon",
+            "path_length_km": 83.0,
+            "net_displacement_km": 7.0,
+            "drift_km_per_yr": 5.58,
+            "drift_bearing_deg": 186.0,
+            "pattern": "stationary"
+          }
+        ],
+        "warning": "descriptive only: not where fish are now, not a forecast, not used by the advisory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.65,
+          20.93
+        ]
+      },
+      "properties": {
+        "species": "Bronze croaker",
+        "tier": "T2_EXPLORATORY_DESCRIPTIVE",
+        "peak_season": "Winter",
+        "meaning": "overall centre of gravity of the catch records (thesis Table 5.2)",
+        "seasonal_metrics": [
+          {
+            "season": "Winter",
+            "path_length_km": 48.5,
+            "net_displacement_km": 6.1,
+            "drift_km_per_yr": 1.73,
+            "drift_bearing_deg": 182.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Pre-monsoon",
+            "path_length_km": 105.2,
+            "net_displacement_km": 24.9,
+            "drift_km_per_yr": 3.44,
+            "drift_bearing_deg": 297.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Monsoon",
+            "path_length_km": 54.1,
+            "net_displacement_km": 20.5,
+            "drift_km_per_yr": 4.07,
+            "drift_bearing_deg": 238.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Post-monsoon",
+            "path_length_km": 79.9,
+            "net_displacement_km": 4.4,
+            "drift_km_per_yr": 0.89,
+            "drift_bearing_deg": 2.0,
+            "pattern": "stationary"
+          }
+        ],
+        "warning": "descriptive only: not where fish are now, not a forecast, not used by the advisory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.67,
+          20.94
+        ]
+      },
+      "properties": {
+        "species": "Pama croaker",
+        "tier": "T2_EXPLORATORY_DESCRIPTIVE",
+        "peak_season": "Pre-monsoon",
+        "meaning": "overall centre of gravity of the catch records (thesis Table 5.2)",
+        "seasonal_metrics": [
+          {
+            "season": "Winter",
+            "path_length_km": 86.4,
+            "net_displacement_km": 13.7,
+            "drift_km_per_yr": 2.13,
+            "drift_bearing_deg": 63.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Pre-monsoon",
+            "path_length_km": 57.5,
+            "net_displacement_km": 8.0,
+            "drift_km_per_yr": 1.61,
+            "drift_bearing_deg": 49.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Monsoon",
+            "path_length_km": 108.7,
+            "net_displacement_km": 6.6,
+            "drift_km_per_yr": 2.42,
+            "drift_bearing_deg": 328.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Post-monsoon",
+            "path_length_km": 73.0,
+            "net_displacement_km": 6.1,
+            "drift_km_per_yr": 0.98,
+            "drift_bearing_deg": 201.0,
+            "pattern": "stationary"
+          }
+        ],
+        "warning": "descriptive only: not where fish are now, not a forecast, not used by the advisory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.65,
+          20.91
+        ]
+      },
+      "properties": {
+        "species": "Croaker",
+        "tier": "T2_EXPLORATORY_DESCRIPTIVE",
+        "peak_season": "Post-monsoon",
+        "meaning": "overall centre of gravity of the catch records (thesis Table 5.2)",
+        "seasonal_metrics": [
+          {
+            "season": "Winter",
+            "path_length_km": 33.5,
+            "net_displacement_km": 7.6,
+            "drift_km_per_yr": 1.55,
+            "drift_bearing_deg": 189.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Pre-monsoon",
+            "path_length_km": 74.6,
+            "net_displacement_km": 24.1,
+            "drift_km_per_yr": 3.25,
+            "drift_bearing_deg": 135.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Monsoon",
+            "path_length_km": 110.1,
+            "net_displacement_km": 20.0,
+            "drift_km_per_yr": 3.81,
+            "drift_bearing_deg": 54.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Post-monsoon",
+            "path_length_km": 38.2,
+            "net_displacement_km": 16.3,
+            "drift_km_per_yr": 2.48,
+            "drift_bearing_deg": 201.0,
+            "pattern": "stationary"
+          }
+        ],
+        "warning": "descriptive only: not where fish are now, not a forecast, not used by the advisory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.64,
+          20.92
+        ]
+      },
+      "properties": {
+        "species": "Belanger’s croaker",
+        "tier": "T2_EXPLORATORY_DESCRIPTIVE",
+        "peak_season": "Winter",
+        "meaning": "overall centre of gravity of the catch records (thesis Table 5.2)",
+        "seasonal_metrics": [
+          {
+            "season": "Winter",
+            "path_length_km": 56.7,
+            "net_displacement_km": 17.8,
+            "drift_km_per_yr": 3.21,
+            "drift_bearing_deg": 40.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Pre-monsoon",
+            "path_length_km": 72.6,
+            "net_displacement_km": 26.6,
+            "drift_km_per_yr": 7.07,
+            "drift_bearing_deg": 69.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Monsoon",
+            "path_length_km": 78.9,
+            "net_displacement_km": 18.7,
+            "drift_km_per_yr": 3.38,
+            "drift_bearing_deg": 107.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Post-monsoon",
+            "path_length_km": 54.9,
+            "net_displacement_km": 19.0,
+            "drift_km_per_yr": 3.44,
+            "drift_bearing_deg": 22.0,
+            "pattern": "stationary"
+          }
+        ],
+        "warning": "descriptive only: not where fish are now, not a forecast, not used by the advisory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.66,
+          20.92
+        ]
+      },
+      "properties": {
+        "species": "Threadfin sea catfish",
+        "tier": "T2_EXPLORATORY_DESCRIPTIVE",
+        "peak_season": "Winter",
+        "meaning": "overall centre of gravity of the catch records (thesis Table 5.2)",
+        "seasonal_metrics": [
+          {
+            "season": "Winter",
+            "path_length_km": 51.4,
+            "net_displacement_km": 12.6,
+            "drift_km_per_yr": 3.12,
+            "drift_bearing_deg": 207.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Pre-monsoon",
+            "path_length_km": 45.0,
+            "net_displacement_km": 16.5,
+            "drift_km_per_yr": 2.25,
+            "drift_bearing_deg": 72.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Monsoon",
+            "path_length_km": 139.9,
+            "net_displacement_km": 17.8,
+            "drift_km_per_yr": 3.55,
+            "drift_bearing_deg": 150.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Post-monsoon",
+            "path_length_km": 114.3,
+            "net_displacement_km": 4.0,
+            "drift_km_per_yr": 0.71,
+            "drift_bearing_deg": 111.0,
+            "pattern": "stationary"
+          }
+        ],
+        "warning": "descriptive only: not where fish are now, not a forecast, not used by the advisory"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          90.64,
+          20.94
+        ]
+      },
+      "properties": {
+        "species": "Roughback sea catfish",
+        "tier": "T2_EXPLORATORY_DESCRIPTIVE",
+        "peak_season": "Pre-monsoon",
+        "meaning": "overall centre of gravity of the catch records (thesis Table 5.2)",
+        "seasonal_metrics": [
+          {
+            "season": "Winter",
+            "path_length_km": 57.6,
+            "net_displacement_km": 19.6,
+            "drift_km_per_yr": 2.42,
+            "drift_bearing_deg": 72.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Pre-monsoon",
+            "path_length_km": 97.0,
+            "net_displacement_km": 7.8,
+            "drift_km_per_yr": 1.57,
+            "drift_bearing_deg": 325.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Monsoon",
+            "path_length_km": 48.4,
+            "net_displacement_km": 3.5,
+            "drift_km_per_yr": 1.34,
+            "drift_bearing_deg": 328.0,
+            "pattern": "interannual variability"
+          },
+          {
+            "season": "Post-monsoon",
+            "path_length_km": 88.2,
+            "net_displacement_km": 11.1,
+            "drift_km_per_yr": 2.57,
+            "drift_bearing_deg": 211.0,
+            "pattern": "stationary"
+          }
+        ],
+        "warning": "descriptive only: not where fish are now, not a forecast, not used by the advisory"
+      }
+    }
+  ]
+}

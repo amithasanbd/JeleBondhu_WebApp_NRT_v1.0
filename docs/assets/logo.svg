@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="JeleBondhu">
+  <rect width="128" height="128" rx="26" fill="#0b2a4a"/>
+  <path d="M10 82 Q26 70 42 82 T74 82 T106 82 T122 80 V118 H10 Z" fill="#14919b"/>
+  <path d="M10 96 Q26 86 42 96 T74 96 T106 96 T122 94 V118 H10 Z" fill="#0e6f78"/>
+  <path d="M30 60 Q52 30 84 50 L102 38 L96 62 L108 80 L84 74 Q56 88 30 60 Z" fill="#ffffff"/>
+  <circle cx="44" cy="56" r="4" fill="#0b2a4a"/>
+</svg>

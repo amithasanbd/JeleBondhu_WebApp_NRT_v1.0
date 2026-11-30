@@ -1,0 +1,54 @@
+{
+  "schema": "model_card/1",
+  "model": "JeleBondhu PAI (frozen composite index) and GeoAI emulator",
+  "version": "PAI-H v1.0 (frozen 1996-2022)",
+  "developers": "Nawshin Alam, Bangladesh Maritime University, Dhaka",
+  "intended_use": [
+    "Support a fisher's decision about WHERE conditions look favourable, after safety and regulatory screening",
+    "Research and monitoring (Scientific Mode)"
+  ],
+  "not_intended_for": [
+    "Guaranteeing catch or safety",
+    "Replacing official warnings (BMD) or legal notices (Department of Fisheries)",
+    "Legal enforcement or boundary decisions",
+    "Species-level predictions (no species has met the evidence threshold)"
+  ],
+  "training_data": {
+    "reference_period": "1996-2022 (development)",
+    "sealed_holdout": "2023-2025",
+    "stations": 2125,
+    "source": "Copernicus Marine reprocessed series and project spatial layers"
+  },
+  "performance": {
+    "benchmark": {
+      "Model": "M4 Gradient boosting",
+      "AP (95% interval)": "0.985 [0.979, 0.990]",
+      "Lift (top 20%)": 3.06,
+      "ROC-AUC": 0.992,
+      "Brier score": 0.033,
+      "BSS": 0.85,
+      "ECE": 0.015
+    },
+    "note": "Emulator metrics describe agreement with the PAI, not skill against catch."
+  },
+  "evidence_gaps": [
+    "PAI-NRT bias calibration pending",
+    "monthly thresholds vs daily fields",
+    "no independent catch validation with skill",
+    "vessel limits provisional",
+    "MPA boundaries unverified"
+  ],
+  "ethical_considerations": [
+    "Users are never identified; no tracking; location is used on the device only",
+    "Advisory language avoids 'safe'",
+    "Bangla text requires native review"
+  ],
+  "limitations": [
+    "0.25 degree weather grid is coarse near the coast",
+    "single wave model unless several are configured"
+  ],
+  "status": "EXPERIMENTAL",
+  "approval": {
+    "approved": false
+  }
+}

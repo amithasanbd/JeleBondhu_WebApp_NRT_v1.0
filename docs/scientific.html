@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b2a4a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png" type="image/png">
+<link rel="stylesheet" href="css/styles.css">
+<title>জেলেবন্ধু — বিজ্ঞানী মোড</title>
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="skip">মূল অংশে যান</a>
+<header class="top">
+  <div class="brand"><img src="assets/icon-192.png" alt="" width="48" height="48" style="border-radius:12px"><div><h1 data-i18n="sci.title">বিজ্ঞানী মোড</h1><div class="sub" data-i18n="sci.sub">পূর্বাভাসের উপাদান, শর্ত ও সীমাবদ্ধতা</div></div></div>
+  <a class="btn light" href="index.html" data-i18n="sci.back">জেলে মোড</a>
+  <button class="btn light" id="btn-lang" type="button" lang="en">English</button>
+</header>
+<div id="demo-banner" class="banner demo" role="alert" hidden data-i18n="banner.demo">DEMO</div>
+<div id="stale-banner" class="banner stale" role="alert" hidden></div>
+<div id="offline-banner" class="banner offline" hidden data-i18n="banner.offline">offline</div>
+<div id="live" class="sr-only" aria-live="polite"></div>
+<main id="main" tabindex="-1">
+  <section class="card" aria-labelledby="h-status">
+    <h2 id="h-status" data-i18n="sci.status">তথ্যের অবস্থা ও অনুমোদন-শর্ত</h2>
+    <p id="sci-run"></p>
+    <table class="t" id="gates"></table>
+    <p class="small muted" data-i18n="sci.gates.note">‘অনুকূল’ অবস্থা তখনই দেখানো হয় যখন মাছের সম্ভাবনা সূচকের ক্যালিব্রেশন ও সময়-সামঞ্জস্য শর্ত সত্য হয়। বাকি শর্ত সীমাবদ্ধতা হিসেবে দেখানো হয়।</p>
+  </section>
+  <section class="card" aria-labelledby="h-map">
+    <h2 id="h-map" data-i18n="sci.map">মানচিত্র ও স্তর</h2>
+    <div class="row">
+      <label for="sel-layer" data-i18n="sci.layer">স্তর</label>
+      <select id="sel-layer"><option value="state" data-i18n="layer.state">সিদ্ধান্তের অবস্থা</option><option value="pai" data-i18n="layer.pai">মাছের সম্ভাবনা সূচক (PAI-NRT, পরীক্ষামূলক)</option><option value="S" data-i18n="layer.S">আবহাওয়া স্কোর (S)</option><option value="U" data-i18n="layer.U">নিয়ম স্কোর (U)</option></select>
+      <label for="sel-vessel" data-i18n="sci.vessel">নৌকার ধরন</label>
+      <select id="sel-vessel"><option value="COUNTRY" data-i18n="vessel.COUNTRY">দেশি নৌকা</option><option value="MECH" data-i18n="vessel.MECH">যান্ত্রিক নৌকা</option><option value="TRAWLER" data-i18n="vessel.TRAWLER">ট্রলার</option></select>
+    </div>
+    <div class="mapwrap"><canvas id="map" tabindex="0" role="img" aria-label="map" data-i18n-aria="map.aria"></canvas>
+      <div class="mapctl"><button class="btn" id="z-in" type="button" aria-label="+" data-i18n-aria="map.zoomin">＋</button><button class="btn" id="z-out" type="button" aria-label="−" data-i18n-aria="map.zoomout">－</button><button class="btn" id="z-reset" type="button" aria-label="⌂" data-i18n-aria="map.reset">⌂</button></div></div>
+    <div class="legend" id="legend"></div>
+  </section>
+  <section class="card" aria-labelledby="h-cell">
+    <h2 id="h-cell" data-i18n="sci.cell">নির্বাচিত ঘর</h2>
+    <p id="cell-none" data-i18n="res.none">মানচিত্রে একটি ঘর ছুঁয়ে দিন।</p>
+    <table class="t" id="cell-table" hidden></table>
+    <h3 data-i18n="sci.clim">মাসিক জলবায়ু (১৯৯৬–২০২২) — পূর্বাভাস নয়</h3>
+    <canvas id="clim" width="640" height="220" role="img" aria-label="monthly climatology" style="width:100%;max-width:640px"></canvas>
+    <p class="small muted" data-i18n="sci.clim.note">এটি ঐতিহাসিক গড়। পূর্বাভাস নয়, অনুমতি নয়, নিরাপত্তার বিবৃতি নয়।</p>
+  </section>
+  <section class="card" aria-labelledby="h-agree">
+    <h2 id="h-agree" data-i18n="sci.agree">মডেল-মিল ও তথ্যের আস্থা</h2>
+    <table class="t" id="agree"></table>
+  </section>
+  <section class="card" aria-labelledby="h-files">
+    <h2 id="h-files" data-i18n="sci.files">প্রকাশিত ফাইল ও সংস্করণ</h2>
+    <p id="versions"></p>
+    <table class="t" id="files"></table>
+  </section>
+  <section class="card" aria-labelledby="h-lim">
+    <h2 id="h-lim" data-i18n="sci.lim">সীমাবদ্ধতা</h2>
+    <ul class="reasons" id="limits"></ul>
+  </section>
+</main>
+<footer><p class="disclaimer" data-i18n="foot.disclaimer">disclaimer</p><p class="small"><span data-i18n="foot.attrib">attribution</span></p></footer>
+<script src="js/app.js"></script>
+<script src="js/maps.js"></script>
+<script src="js/offline.js"></script>
+<script src="js/scientific.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+ "schema": "active_warnings/1",
+ "generated_utc": "2026-11-30T19:01:36Z",
+ "rules_version": "rules-v3.0.0-2026",
+ "stale_after_hours": 12.0,
+ "never_no_warning_when_unknown": true,
+ "signal": {
+  "type": "NONE",
+  "number": null,
+  "text": null
+ },
+ "issued_utc": "2026-11-30T19:01:36Z",
+ "valid_until_utc": "2026-11-30T23:59:36Z",
+ "age_hours": 0.0,
+ "zones": [
+  "ALL"
+ ],
+ "source": "DEMO",
+ "editor": "DEMO",
+ "verified": true,
+ "state": "NONE_FRESH",
+ "reason_codes": [
+  "BMD_NO_WARNING_VERIFIED"
+ ],
+ "data_mode": "DEMO",
+ "gate": {
+  "nearshore": 1.0,
+  "deep": 1.0
+ },
+ "auto_feed_note": "no verified automatic BMD feed configured"
+}

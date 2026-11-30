@@ -1,0 +1,81 @@
+{
+ "schema": "manifest/1",
+ "generated_utc": "2026-11-30T19:01:54Z",
+ "data_mode": "DEMO",
+ "advisory_run_utc": "2026-11-30T19:01:50Z",
+ "warnings_run_utc": "2026-11-30T19:01:36Z",
+ "expires_utc": {
+  "advisory": "2026-12-01T04:01:50Z",
+  "warnings": "2026-12-01T09:01:36Z"
+ },
+ "versions": {
+  "app": "1.0.0",
+  "rules": "rules-v3.0.0-2026",
+  "spatial": "spatial-v1.0-2026-11",
+  "pai": "PAI-H v1.0 (frozen 1996-2022)"
+ },
+ "files": [
+  {
+   "path": "fisher_lite/latest_advisory.json",
+   "sha256": "afc606944a294fbb32d3f61352a2c0a4f49e3e9f55adef7e54ac21322db2ead4",
+   "bytes": 226131,
+   "group": "advisory"
+  },
+  {
+   "path": "forecasts/best_windows.json",
+   "sha256": "3562a443fd41cf9e6cb349147e83b2135ba50c0d2ef5938f63b6b5cb2ed6225f",
+   "bytes": 49533,
+   "group": "advisory"
+  },
+  {
+   "path": "forecasts/forecast_24h.json",
+   "sha256": "33a1acf1592761ba4d195f42b51a0ef87514b65b2e515f171fefce6a58789d9a",
+   "bytes": 171631,
+   "group": "advisory"
+  },
+  {
+   "path": "forecasts/forecast_48h.json",
+   "sha256": "2bc30d69965eed76824a7e2da2faf59b2565f336a71ed2f31df691d0f4bef0ee",
+   "bytes": 165054,
+   "group": "advisory"
+  },
+  {
+   "path": "forecasts/forecast_72h.json",
+   "sha256": "a36361137a32f05d7c34269d2d81bf709f51ebe1c94168ddd965379cb95ce61e",
+   "bytes": 164350,
+   "group": "advisory"
+  },
+  {
+   "path": "scientific/latest_advisory.geojson",
+   "sha256": "86430d9fa38b9910213d14817038223b3bd96df148325183b253ab8c7e132e06",
+   "bytes": 717407,
+   "group": "advisory"
+  },
+  {
+   "path": "scientific/model_agreement.json",
+   "sha256": "b532b454b55df459a65538e586790d2744173f43245b31a355d58686439cea76",
+   "bytes": 378,
+   "group": "advisory"
+  },
+  {
+   "path": "scientific/station_details.json",
+   "sha256": "2888b7f35e358c7522620e1cd22ecdffd799c67369164ead66e994a4ce5ad576",
+   "bytes": 216844,
+   "group": "advisory"
+  },
+  {
+   "path": "warnings/active_warnings.json",
+   "sha256": "10214aaa3842e8c28ff9b0d3440292942228e567359bdab370797a0a9d66b718",
+   "bytes": 644,
+   "group": "warnings"
+  },
+  {
+   "path": "warnings/closure_status.json",
+   "sha256": "91bbd3593207412703f831481af5ed89bfe588abb2cbb020903aa4675d01ae67",
+   "bytes": 8843,
+   "group": "warnings"
+  }
+ ],
+ "attribution": "Contains modified Copernicus Marine Service information; weather data by Open-Meteo.com (CC BY 4.0). Official warnings: Bangladesh Meteorological Department.",
+ "notice": "Advisory information only. It is not a licence, not a safety guarantee and does not replace official warnings."
+}

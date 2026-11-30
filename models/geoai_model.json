@@ -1,0 +1,158 @@
+{
+  "schema": "geoai_model/1",
+  "status": "NOT_APPROVED_FOR_OPERATIONAL_USE",
+  "role": "emulator of the frozen PAI (fast seasonal outlook); NOT a catch-prediction model",
+  "selected_model": "M4 gradient boosting (XGBoost) on logit(PAI)",
+  "artifact": null,
+  "artifact_note": "no trained model file is shipped; the operational PAI-NRT uses the frozen index equations, not the emulator",
+  "sealed_evaluation": {
+    "Model": "M4 Gradient boosting",
+    "AP (95% interval)": "0.985 [0.979, 0.990]",
+    "Lift (top 20%)": 3.06,
+    "ROC-AUC": 0.992,
+    "Brier score": 0.033,
+    "BSS": 0.85,
+    "ECE": 0.015
+  },
+  "calibration": [
+    {
+      "Period": "Development (out-of-fold)",
+      "Calibration slope": 1.01,
+      "Calibration intercept": 0.008,
+      "ECE": 0.016,
+      "Brier score": 0.048,
+      "Nominal coverage": "90%",
+      "Empirical coverage": "89.9%"
+    },
+    {
+      "Period": "Blind 2023–2025",
+      "Calibration slope": 1.276,
+      "Calibration intercept": 0.481,
+      "ECE": 0.015,
+      "Brier score": 0.033,
+      "Nominal coverage": "90%",
+      "Empirical coverage": "95.9%"
+    }
+  ],
+  "independent_catch_validation": [
+    {
+      "Data subset": "All events",
+      "n (events)": 560,
+      "Spearman ρ (95% interval)": "-0.035 [-0.110, +0.047]",
+      "Hotspot precision": "0.49",
+      "Hotspot lift": "0.98",
+      "Null ρ (95th pct)": 0.088
+    },
+    {
+      "Data subset": "Season: Winter",
+      "n (events)": 181,
+      "Spearman ρ (95% interval)": "+0.069 [-0.075, +0.207]",
+      "Hotspot precision": "0.59",
+      "Hotspot lift": "1.17",
+      "Null ρ (95th pct)": 0.186
+    },
+    {
+      "Data subset": "Season: Pre-monsoon",
+      "n (events)": 188,
+      "Spearman ρ (95% interval)": "-0.028 [-0.176, +0.118]",
+      "Hotspot precision": "0.31",
+      "Hotspot lift": "0.62",
+      "Null ρ (95th pct)": 0.084
+    },
+    {
+      "Data subset": "Season: Monsoon",
+      "n (events)": 126,
+      "Spearman ρ (95% interval)": "-0.097 [-0.266, +0.082]",
+      "Hotspot precision": "0.47",
+      "Hotspot lift": "0.94",
+      "Null ρ (95th pct)": 0.095
+    },
+    {
+      "Data subset": "Season: Post-monsoon",
+      "n (events)": 65,
+      "Spearman ρ (95% interval)": "-0.092 [-0.325, +0.144]",
+      "Hotspot precision": "0.38",
+      "Hotspot lift": "0.74",
+      "Null ρ (95th pct)": 0.273
+    },
+    {
+      "Data subset": "Fishing ground: MdG",
+      "n (events)": 155,
+      "Spearman ρ (95% interval)": "-0.038 [-0.191, +0.124]",
+      "Hotspot precision": "0.47",
+      "Hotspot lift": "0.93",
+      "Null ρ (95th pct)": 0.152
+    },
+    {
+      "Data subset": "Fishing ground: SP",
+      "n (events)": 245,
+      "Spearman ρ (95% interval)": "-0.071 [-0.193, +0.055]",
+      "Hotspot precision": "0.44",
+      "Hotspot lift": "0.89",
+      "Null ρ (95th pct)": 0.13
+    },
+    {
+      "Data subset": "Fishing ground: SSP",
+      "n (events)": 47,
+      "Spearman ρ (95% interval)": "-0.289 [-0.507, -0.049]",
+      "Hotspot precision": "–",
+      "Hotspot lift": "–",
+      "Null ρ (95th pct)": -0.133
+    },
+    {
+      "Data subset": "Fishing ground: SoNG",
+      "n (events)": 113,
+      "Spearman ρ (95% interval)": "+0.099 [-0.073, +0.268]",
+      "Hotspot precision": "0.56",
+      "Hotspot lift": "1.10",
+      "Null ρ (95th pct)": 0.206
+    }
+  ],
+  "validation_verdict": "Independent catch validation (Table 6.4) shows no skill: Spearman rho is not different from zero. The emulator reproduces the PAI; the PAI is not shown to predict catch.",
+  "hyperparameters": [
+    {
+      "Model": "M0 Climatology",
+      "Description": "Station × calendar-month PFZ frequency, 1996–2022",
+      "Settings and tuned values": "none",
+      "Backend": "numpy"
+    },
+    {
+      "Model": "M1 Persistence",
+      "Description": "Previous month's class mapped to a probability with the development transition frequencies",
+      "Settings and tuned values": "none",
+      "Backend": "numpy"
+    },
+    {
+      "Model": "M2 Regularised / GAM",
+      "Description": "Cubic B-spline expansion (6 knots) + elastic net, 3-fold CV over α and l1-ratio",
+      "Settings and tuned values": "{\"alpha\": 0.0001, \"l1_ratio\": 0.1, \"knots\": 6, \"degree\": 3, \"alpha_candidates\": 15, \"cv\": 3, \"training_cap\": 40000, \"model_type\": \"Spline-expanded ElasticNet (GAM-type)\"}",
+      "Backend": "scikit-learn"
+    },
+    {
+      "Model": "M3 Random forest",
+      "Description": "Bagged trees on logit(PAI)",
+      "Settings and tuned values": "{\"n_estimators\": 200, \"min_samples_leaf\": 30, \"max_features\": 0.5, \"bootstrap\": true, \"model_type\": \"RandomForestRegressor\"}",
+      "Backend": "scikit-learn"
+    },
+    {
+      "Model": "M4 Gradient boosting",
+      "Description": "Boosted trees on logit(PAI); 15% of rows for early stopping",
+      "Settings and tuned values": "{\"learning_rate\": 0.05, \"max_depth\": 5, \"reg_lambda\": 2.0, \"backend\": \"XGBoost\", \"best_iteration\": 1199}",
+      "Backend": "XGBoost"
+    },
+    {
+      "Model": "M5 Ensemble (optional)",
+      "Description": "Non-negative least squares stack of M2, M3, M4 on the out-of-fold predictions",
+      "Settings and tuned values": "weights (M2, M3, M4) = 0.456, 0.000, 0.554",
+      "Backend": "scipy.optimize.nnls"
+    }
+  ],
+  "approval": {
+    "approved": false,
+    "approved_by": null,
+    "date": null
+  },
+  "version": {
+    "model_id": "PAI-H v1.0 (frozen 1996-2022)"
+  }
+}

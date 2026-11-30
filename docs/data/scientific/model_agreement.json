@@ -1,0 +1,1 @@
+{"schema":"model_agreement/1","run_utc":"2026-11-30T19:01:50Z","wave_models":["ecmwf_wam025","ncep_gfswave025"],"single_model":false,"q_mean":{"COUNTRY":0.8381797671318054,"MECH":0.9190898537635803,"TRAWLER":0.9190898537635803},"note":"Agreement is defined only where several wave/current models exist; with one model the configured single_model_agreement is used and flagged."}
