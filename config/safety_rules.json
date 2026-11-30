@@ -1,0 +1,139 @@
+{
+  "schema": "safety_rules/1",
+  "rules_version": "rules-v3.0.0-2026",
+  "status": "PROVISIONAL — author-defined limits adapted from other national contexts; NOT an official standard; to be calibrated with BMD, the Department of Fisheries and fishers",
+  "limits_unit": {
+    "hs": "m",
+    "wind": "kn",
+    "gust": "kn",
+    "vis": "m (safe 9,300 m = 5 nmi; stop 1,000 m)",
+    "ts": "0 none, 1 any thunderstorm (WMO 95, 96, 99)",
+    "cur": "m/s"
+  },
+  "hazard_order": [
+    "hs",
+    "wind",
+    "gust",
+    "vis",
+    "ts",
+    "cur"
+  ],
+  "vessel_classes": {
+    "COUNTRY": {
+      "label_en": "Country boat (< ~10 m)",
+      "label_bn": "দেশি নৌকা (প্রায় ১০ মিটারের কম)",
+      "speed_kn": 5.0,
+      "fishing_hours": 6,
+      "limits": {
+        "hs": [
+          0.5,
+          1.0
+        ],
+        "wind": [
+          10,
+          16
+        ],
+        "gust": [
+          16,
+          22
+        ],
+        "vis": [
+          9300,
+          1000
+        ],
+        "ts": [
+          0,
+          1
+        ],
+        "cur": [
+          0.7,
+          1.1
+        ]
+      }
+    },
+    "MECH": {
+      "label_en": "Mechanised wooden boat (~10–24 m)",
+      "label_bn": "যান্ত্রিক কাঠের নৌকা (প্রায় ১০–২৪ মিটার)",
+      "speed_kn": 5.0,
+      "fishing_hours": 10,
+      "limits": {
+        "hs": [
+          1.0,
+          2.0
+        ],
+        "wind": [
+          15,
+          21
+        ],
+        "gust": [
+          21,
+          27
+        ],
+        "vis": [
+          9300,
+          1000
+        ],
+        "ts": [
+          0,
+          1
+        ],
+        "cur": [
+          1.0,
+          1.5
+        ]
+      }
+    },
+    "TRAWLER": {
+      "label_en": "Larger trawler (> ~24 m)",
+      "label_bn": "বড় ট্রলার (প্রায় ২৪ মিটারের বেশি)",
+      "speed_kn": 5.0,
+      "fishing_hours": 12,
+      "limits": {
+        "hs": [
+          2.0,
+          3.0
+        ],
+        "wind": [
+          21,
+          27
+        ],
+        "gust": [
+          27,
+          34
+        ],
+        "vis": [
+          9300,
+          1000
+        ],
+        "ts": [
+          0,
+          1
+        ],
+        "cur": [
+          1.3,
+          2.0
+        ]
+      }
+    }
+  },
+  "m_ok": 0.25,
+  "class_cut": {
+    "caution": 0.3,
+    "safe": 0.7
+  },
+  "window_s_phys_min": 0.5,
+  "tau_hours": 48,
+  "gap_max_hours": 6,
+  "short_gap_score": 0.5,
+  "conf_withdraw": 0.3,
+  "conf_cap": 0.5,
+  "routing_factor": 1.25,
+  "route_step_km": 10,
+  "window_hours": 72,
+  "notes": [
+    "Speed 5 kn is the thesis default and is configurable per vessel.",
+    "fishing_hours (6/10/12) are PLACEHOLDER planning values chosen for the app, not thesis values; edit after fisher workshops.",
+    "Least-cost sea routing is not implemented: distance = great-circle x routing_factor (the thesis fallback).",
+    "Swell, wave period and tide are displayed but not scored (no calibrated limit)."
+  ]
+}

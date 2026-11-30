@@ -1,0 +1,19 @@
+{
+  "schema": "bmd_signal/1",
+  "status": "NO_BULLETIN_ENTERED",
+  "how_to": "An authorised editor adds one entry per BMD bulletin. NEVER add a 'NONE' entry unless the official bulletin explicitly states that no warning applies.",
+  "entries": [],
+  "example_entry": {
+    "issued_utc": "2026-11-29T06:00:00Z",
+    "valid_until_utc": "2026-11-30T06:00:00Z",
+    "signal_type": "LOCAL | DISTANT | NONE",
+    "signal_number": 3,
+    "zones": [
+      "ALL"
+    ],
+    "text": "copy of the bulletin line",
+    "editor": "name",
+    "source": "BMD bulletin reference or URL",
+    "verified": true
+  }
+}

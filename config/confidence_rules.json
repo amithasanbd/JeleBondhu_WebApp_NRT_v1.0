@@ -1,0 +1,21 @@
+{
+  "schema": "confidence_rules/1",
+  "rules_version": "rules-v3.0.0-2026",
+  "status": "PROVISIONAL",
+  "tau_hours": 48,
+  "withdraw_below": 0.3,
+  "cap_caution_below": 0.5,
+  "gap_hours_withdraw": 6,
+  "short_gap_hazard_score": 0.5,
+  "max_age_hours": {
+    "weather": 6,
+    "ocean": 48,
+    "bmd": 12
+  },
+  "single_model_agreement": 0.8,
+  "notes": [
+    "single_model_agreement is a conservative DESIGN CHOICE of this app (not a thesis value): with one wave model no disagreement can be measured.",
+    "Agreement is computed only for variables with several models (waves, currents).",
+    "A missing optional layer (life stage) sets its term to 1 and is logged."
+  ]
+}

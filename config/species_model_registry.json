@@ -1,0 +1,206 @@
+{
+  "schema": "species_model_registry/2",
+  "rule": "T1 predictive species models only for at most 3 species of evidence tier E1 with validated skill; T2 exploratory-descriptive files for species with enough independent events and windows",
+  "eligibility_rules": {
+    "PRED_MAX_SPECIES": 3,
+    "PRED_REQUIRED_TIER": "E1",
+    "EXPL_MIN_EVENTS": 100,
+    "EXPL_MIN_WINDOW_SHARE": 0.8,
+    "DISCRIM_MIN_CENTRE_SPREAD_KM": 25.0,
+    "DISCRIM_MIN_SST_BOUND_SD_C": 0.5
+  },
+  "eligible_models": [],
+  "n_species_assessed": 26,
+  "n_t1_predictive": 0,
+  "n_t2_exploratory": 26,
+  "discriminating_power": "LOW",
+  "species": [
+    {
+      "name": "Hilsa shad",
+      "scientific_name": "Tenualosa ilisha",
+      "evidence_tier": "E3",
+      "eligibility_tier": "T2_EXPLORATORY_DESCRIPTIVE",
+      "eligible_for_predictive_model": false
+    },
+    {
+      "name": "Indian threadfin",
+      "scientific_name": "Leptomelanosoma indicum",
+      "evidence_tier": "E3",
+      "eligibility_tier": "T2_EXPLORATORY_DESCRIPTIVE",
+      "eligible_for_predictive_model": false
+    },
+    {
+      "name": "White sardinella",
+      "scientific_name": "Sardinella albella",
+      "evidence_tier": "E3",
+      "eligibility_tier": "T2_EXPLORATORY_DESCRIPTIVE",
+      "eligible_for_predictive_model": false
+    },
+    {
+      "name": "Blacktip sardinella",
+      "scientific_name": "Sardinella melanura",
+      "evidence_tier": "E3",
+      "eligibility_tier": "T2_EXPLORATORY_DESCRIPTIVE",
+      "eligible_for_predictive_model": false
+    },
+    {
+      "name": "Rainbow sardine",
+      "scientific_name": "Dussumieria acuta",
+      "evidence_tier": "E3",
+      "eligibility_tier": "T2_EXPLORATORY_DESCRIPTIVE",
+      "eligible_for_predictive_model": false
+    },
+    {
+      "name": "Silver pomfret",
+      "scientific_name": "Pampus candidus",
+      "evidence_tier": "E3",
+      "eligibility_tier": "T2_EXPLORATORY_DESCRIPTIVE",
+      "eligible_for_predictive_model": false
+    },
+    {
+      "name": "Chinese pomfret / grey pomfret",
+      "scientific_name": "Pampus chinensis",
+      "evidence_tier": "E3",
+      "eligibility_tier": "T2_EXPLORATORY_DESCRIPTIVE",
+      "eligible_for_predictive_model": false
+    },
+    {
+      "name": "Bombay duck",
+      "scientific_name": "Harpadon nehereus",
+      "evidence_tier": "E3",
+      "eligibility_tier": "T2_EXPLORATORY_DESCRIPTIVE",
+      "eligible_for_predictive_model": false
+    },
+    {
+      "name": "Narrow-barred Spanish mackerel",
+      "scientific_name": "Scomberomorus commerson",
+      "evidence_tier": "E3",
+      "eligibility_tier": "T2_EXPLORATORY_DESCRIPTIVE",
+      "eligible_for_predictive_model": false
+    },
+    {
+      "name": "Indian mackerel",
+      "scientific_name": "Rastrelliger kanagurta",
+      "evidence_tier": "E3",
+      "eligibility_tier": "T2_EXPLORATORY_DESCRIPTIVE",
+      "eligible_for_predictive_model": false
+    },
+    {
+      "name": "Frigate tuna / frigate mackerel",
+      "scientific_name": "Auxis thazard",
+      "evidence_tier": "E3",
+      "eligibility_tier": "T2_EXPLORATORY_DESCRIPTIVE",
+      "eligible_for_predictive_model": false
+    },
+    {
+      "name": "Commerson’s anchovy",
+      "scientific_name": "Stolephorus commersonnii",
+      "evidence_tier": "E3",
+      "eligibility_tier": "T2_EXPLORATORY_DESCRIPTIVE",
+      "eligible_for_predictive_model": false
+    },
+    {
+      "name": "Common hairfin anchovy",
+      "scientific_name": "Setipinna tenuifilis",
+      "evidence_tier": "E3",
+      "eligibility_tier": "T2_EXPLORATORY_DESCRIPTIVE",
+      "eligible_for_predictive_model": false
+    },
+    {
+      "name": "Ramcarat grenadier anchovy",
+      "scientific_name": "Coilia ramcarati",
+      "evidence_tier": "E3",
+      "eligibility_tier": "T2_EXPLORATORY_DESCRIPTIVE",
+      "eligible_for_predictive_model": false
+    },
+    {
+      "name": "Goldspotted grenadier anchovy",
+      "scientific_name": "Coilia dussumieri",
+      "evidence_tier": "E3",
+      "eligibility_tier": "T2_EXPLORATORY_DESCRIPTIVE",
+      "eligible_for_predictive_model": false
+    },
+    {
+      "name": "Chacunda gizzard shad",
+      "scientific_name": "Anodontostoma chacunda",
+      "evidence_tier": "E3",
+      "eligibility_tier": "T2_EXPLORATORY_DESCRIPTIVE",
+      "eligible_for_predictive_model": false
+    },
+    {
+      "name": "Toli shad",
+      "scientific_name": "Tenualosa toli",
+      "evidence_tier": "E3",
+      "eligibility_tier": "T2_EXPLORATORY_DESCRIPTIVE",
+      "eligible_for_predictive_model": false
+    },
+    {
+      "name": "Bloodred snapper",
+      "scientific_name": "Lutjanus sanguineus",
+      "evidence_tier": "E3",
+      "eligibility_tier": "T2_EXPLORATORY_DESCRIPTIVE",
+      "eligible_for_predictive_model": false
+    },
+    {
+      "name": "Bigeye croaker / Bloch’s croaker",
+      "scientific_name": "Pennahia aneus",
+      "evidence_tier": "E3",
+      "eligibility_tier": "T2_EXPLORATORY_DESCRIPTIVE",
+      "eligible_for_predictive_model": false
+    },
+    {
+      "name": "Blotched tiger-toothed croaker",
+      "scientific_name": "Pterotolithus maculatus",
+      "evidence_tier": "E3",
+      "eligibility_tier": "T2_EXPLORATORY_DESCRIPTIVE",
+      "eligible_for_predictive_model": false
+    },
+    {
+      "name": "Bronze croaker",
+      "scientific_name": "Otolithoides biauritus",
+      "evidence_tier": "E3",
+      "eligibility_tier": "T2_EXPLORATORY_DESCRIPTIVE",
+      "eligible_for_predictive_model": false
+    },
+    {
+      "name": "Pama croaker",
+      "scientific_name": "Otolithoides pama",
+      "evidence_tier": "E3",
+      "eligibility_tier": "T2_EXPLORATORY_DESCRIPTIVE",
+      "eligible_for_predictive_model": false
+    },
+    {
+      "name": "Croaker",
+      "scientific_name": "Chrysochir aureus",
+      "evidence_tier": "E3",
+      "eligibility_tier": "T2_EXPLORATORY_DESCRIPTIVE",
+      "eligible_for_predictive_model": false
+    },
+    {
+      "name": "Belanger’s croaker",
+      "scientific_name": "Johnius belangerii",
+      "evidence_tier": "E3",
+      "eligibility_tier": "T2_EXPLORATORY_DESCRIPTIVE",
+      "eligible_for_predictive_model": false
+    },
+    {
+      "name": "Threadfin sea catfish",
+      "scientific_name": "Arius arius",
+      "evidence_tier": "E3",
+      "eligibility_tier": "T2_EXPLORATORY_DESCRIPTIVE",
+      "eligible_for_predictive_model": false
+    },
+    {
+      "name": "Roughback sea catfish",
+      "scientific_name": "Plicofollis tonggol",
+      "evidence_tier": "E3",
+      "eligibility_tier": "T2_EXPLORATORY_DESCRIPTIVE",
+      "eligible_for_predictive_model": false
+    }
+  ],
+  "status": "NO_PREDICTIVE_MODELS_EXPLORATORY_ONLY",
+  "advisory_use": "none: the NRT advisory never reads species information",
+  "approval": {
+    "approved": false
+  }
+}

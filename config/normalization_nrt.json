@@ -1,0 +1,21 @@
+{
+  "schema": "normalization_nrt/1",
+  "product": "PAI-NRT",
+  "status": "CALIBRATION_PENDING",
+  "frozen_bounds_file": "normalization_historical.json",
+  "calibration": {
+    "status": "PENDING",
+    "method": "empirical quantile mapping of each NRT variable onto the reprocessed reference distribution over the overlap period, by calendar month and region (Eq. 3.100)",
+    "overlap_period": null,
+    "variables": {},
+    "how_to": "Download the CMEMS NRT/analysis archive for the overlap period, fit F_ref^-1(F_NRT(x)) per variable and month, store the quantile tables under 'variables', then set status to CALIBRATED and release_gates.json pai_nrt_calibrated to true."
+  },
+  "temporal_compatibility": {
+    "status": "NOT_ESTABLISHED",
+    "issue": "thresholds P20-P80 were derived from MONTHLY PAI; daily PAI has a different distribution"
+  },
+  "version": {
+    "model_id": "PAI-H v1.0 (frozen 1996-2022)",
+    "created": "2026-12-01T01:00:14+06:00"
+  }
+}

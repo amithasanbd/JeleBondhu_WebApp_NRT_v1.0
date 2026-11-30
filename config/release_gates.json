@@ -1,0 +1,55 @@
+{
+  "schema": "release_gates/1",
+  "app_version": "1.0.0",
+  "rules_version": "rules-v3.0.0-2026",
+  "spatial_version": "spatial-v1.0-2026-11",
+  "pai_version": "PAI-H v1.0 (frozen 1996-2022)",
+  "favourable_requires": [
+    "pai_nrt_calibrated",
+    "temporal_compatibility_established"
+  ],
+  "gates": {
+    "pai_nrt_calibrated": {
+      "value": false,
+      "note": "set true only after the NRT/reprocessed overlap quantile mapping (normalization_nrt.json) has been calibrated and checked"
+    },
+    "temporal_compatibility_established": {
+      "value": false,
+      "note": "monthly thresholds must be shown to be compatible with the daily fields before FAVOURABLE is allowed"
+    },
+    "mpa_boundaries_verified": {
+      "value": false,
+      "note": "false: MPA cells stay UNKNOWN/unverified"
+    },
+    "landing_coordinates_verified": {
+      "value": false,
+      "note": "false: return-time margins use supplied coordinates"
+    },
+    "vessel_limits_calibrated": {
+      "value": false,
+      "note": "limits are provisional (Table 3.27); shown to users as provisional"
+    },
+    "bangla_native_review": {
+      "value": false,
+      "note": "false: Bangla text/audio carries a machine-draft label"
+    },
+    "bmd_feed_verified": {
+      "value": false,
+      "note": "false: official warning state comes from the manual bulletin or is UNKNOWN"
+    },
+    "geoai_approved": {
+      "value": false,
+      "note": "the emulator is not approved for operational decisions"
+    }
+  },
+  "publication": {
+    "max_input_age_hours": 60,
+    "expires_after_hours": {
+      "advisory": 9,
+      "warnings": 14
+    },
+    "require_qc_not_fail": true,
+    "demo_requires_flag": true
+  },
+  "approval_statement": "This file never states that a model or rule set is approved unless the corresponding gate is true and the evidence is in the thesis tables."
+}

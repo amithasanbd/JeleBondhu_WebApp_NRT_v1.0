@@ -1,0 +1,146 @@
+{
+  "schema": "source_registry/1",
+  "status": "Dataset ids and variable names were checked on 30 Nov 2026 against the Copernicus Marine product user manuals (GLOBAL_ANALYSISFORECAST_PHY_001_024 and _BGC_001_028). No live download has been run yet: run `copernicusmarine describe --dataset-id <id>` once to confirm, then the first live workflow.",
+  "cmems": {
+    "bbox": {
+      "lon": [
+        85.5,
+        93.6
+      ],
+      "lat": [
+        16.5,
+        23.9
+      ]
+    },
+    "lookback_days": 1,
+    "auth": "environment variables COPERNICUSMARINE_SERVICE_USERNAME / COPERNICUSMARINE_SERVICE_PASSWORD (GitHub secrets)",
+    "products": [
+      {
+        "id": "thetao",
+        "dataset_id": "cmems_mod_glo_phy-thetao_anfc_0.083deg_P1D-m",
+        "variables": {
+          "thetao": "sst"
+        },
+        "has_depth": true,
+        "verified": true,
+        "checked": "2026-11-30 (PUM 001-024)"
+      },
+      {
+        "id": "so",
+        "dataset_id": "cmems_mod_glo_phy-so_anfc_0.083deg_P1D-m",
+        "variables": {
+          "so": "sss"
+        },
+        "has_depth": true,
+        "verified": true,
+        "checked": "2026-11-30 (PUM 001-024)"
+      },
+      {
+        "id": "cur",
+        "dataset_id": "cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m",
+        "variables": {
+          "uo": "u_surface",
+          "vo": "v_surface"
+        },
+        "has_depth": true,
+        "verified": true,
+        "checked": "2026-11-30 (PUM 001-024)"
+      },
+      {
+        "id": "phys2d",
+        "dataset_id": "cmems_mod_glo_phy_anfc_0.083deg_P1D-m",
+        "variables": {
+          "zos": "ssh",
+          "mlotst": "mld_product"
+        },
+        "has_depth": false,
+        "verified": true,
+        "checked": "2026-11-30 (PUM 001-024; 2D fields only: no thetao/so/uo/vo here)"
+      },
+      {
+        "id": "bgc_bio",
+        "dataset_id": "cmems_mod_glo_bgc-bio_anfc_0.25deg_P1D-m",
+        "variables": {
+          "nppv": "npp",
+          "o2": "oxygen"
+        },
+        "has_depth": true,
+        "verified": true,
+        "checked": "2026-11-30 (PUM 001-028)"
+      },
+      {
+        "id": "bgc_pft",
+        "dataset_id": "cmems_mod_glo_bgc-pft_anfc_0.25deg_P1D-m",
+        "variables": {
+          "chl": "chlorophyll"
+        },
+        "has_depth": true,
+        "verified": true,
+        "checked": "2026-11-30 (PUM 001-028; chlorophyll is in the phytoplankton dataset, not bgc-bio)"
+      },
+      {
+        "id": "bgc_nut",
+        "dataset_id": "cmems_mod_glo_bgc-nut_anfc_0.25deg_P1D-m",
+        "variables": {
+          "no3": "nitrate",
+          "po4": "phosphate",
+          "si": "silicate"
+        },
+        "has_depth": true,
+        "verified": true,
+        "checked": "2026-11-30 (PUM 001-028)"
+      },
+      {
+        "id": "bgc_car",
+        "dataset_id": "cmems_mod_glo_bgc-car_anfc_0.25deg_P1D-m",
+        "variables": {
+          "ph": "pH"
+        },
+        "has_depth": true,
+        "verified": true,
+        "checked": "2026-11-30 (PUM 001-028)"
+      },
+      {
+        "id": "optics",
+        "dataset_id": "cmems_mod_glo_bgc-optics_anfc_0.25deg_P1D-m",
+        "variables": {
+          "kd": "kd490"
+        },
+        "has_depth": true,
+        "verified": true,
+        "checked": "2026-11-30 (PUM 001-028; the variable is named kd = diffuse attenuation over 400-500 nm, used as kd490)",
+        "note": "kd is the model's 400-500 nm attenuation coefficient; if you prefer the satellite ocean-colour kd490, change this entry"
+      }
+    ]
+  },
+  "open_meteo": {
+    "marine_url": "https://marine-api.open-meteo.com/v1/marine",
+    "weather_url": "https://api.open-meteo.com/v1/forecast",
+    "batch_size": 50,
+    "pause_s": 0.5,
+    "wave_models": [
+      "ecmwf_wam025",
+      "ncep_gfswave025"
+    ],
+    "weather_backup_models": [
+      "gfs_seamless"
+    ],
+    "licence": "Free for non-commercial use with attribution (CC BY 4.0); a commercial deployment needs an Open-Meteo licence/API key.",
+    "verified_units": "read from hourly_units on every call"
+  },
+  "bmd": {
+    "auto_feed": {
+      "url": null,
+      "verified": false,
+      "note": "no verified machine-readable BMD feed is assumed; use config/bmd_signal.json"
+    },
+    "website": "https://live6.bmd.gov.bd"
+  },
+  "attribution": [
+    "Contains modified Copernicus Marine Service information",
+    "Weather data by Open-Meteo.com (CC BY 4.0)",
+    "Bangladesh Meteorological Department (official warnings)",
+    "GEBCO bathymetry",
+    "Project spatial layers (EEZ, IFA, MPA candidates)"
+  ]
+}

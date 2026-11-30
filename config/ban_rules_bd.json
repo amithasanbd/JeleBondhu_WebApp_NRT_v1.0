@@ -1,0 +1,625 @@
+{
+  "schema": "ban_rules_bd/1",
+  "rules_version": "v3.0.0-2026",
+  "source_file": "Fisheries_Ban_Calendar_BD_2026.xlsx",
+  "annual_regime_keys": [
+    "BOB_58D",
+    "HILSA_22D"
+  ],
+  "notice": "Closure dates are year-specific and must be re-entered and re-verified every year (never auto-carried). Approval status is as SUPPLIED by the project; the app treats a rule as verified only if approved and not past its review date.",
+  "token_maps": {
+    "vessel": {
+      "ALL": {
+        "COUNTRY": 1,
+        "MECH": 1,
+        "TRAWLER": 1
+      },
+      "ALL_VESSELS": {
+        "COUNTRY": 1,
+        "MECH": 1,
+        "TRAWLER": 1
+      },
+      "ALL_COMMERCIAL_TRAWLERS": {
+        "COUNTRY": 0,
+        "MECH": 0,
+        "TRAWLER": 1
+      },
+      "ALL_ARTISANAL_MECHANIZED": {
+        "COUNTRY": 0,
+        "MECH": 1,
+        "TRAWLER": 0
+      },
+      "ALL_NON_MECHANIZED": {
+        "COUNTRY": 1,
+        "MECH": 0,
+        "TRAWLER": 0
+      },
+      "ALL_ARTISANAL_BOATS": {
+        "COUNTRY": 1,
+        "MECH": 1,
+        "TRAWLER": 0
+      },
+      "ARTISANAL_LONGLINE_HANDLINE_BOATS": {
+        "COUNTRY": 1,
+        "MECH": 1,
+        "TRAWLER": 0
+      },
+      "ALL_ARTISANAL_AND_COASTAL_BOATS": {
+        "COUNTRY": 1,
+        "MECH": 1,
+        "TRAWLER": 0
+      },
+      "INDUSTRIAL_TRAWLERS_ONLY": {
+        "COUNTRY": 0,
+        "MECH": 0,
+        "TRAWLER": 1
+      },
+      "ALL_INDUSTRIAL_AND_DESTRUCTIVE_VESSELS": {
+        "COUNTRY": "?",
+        "MECH": "?",
+        "TRAWLER": 1
+      },
+      "ALL_COMMERCIAL_AND_RESTRICTED_VESSELS": {
+        "COUNTRY": "?",
+        "MECH": "?",
+        "TRAWLER": 1
+      },
+      "INDUSTRIAL_TRAWLERS_AND_NON_PERMITTED_BOATS": {
+        "COUNTRY": "?",
+        "MECH": "?",
+        "TRAWLER": 1
+      },
+      "ALL_COMMERCIAL_AND_UNREGULATED_VESSELS": {
+        "COUNTRY": "?",
+        "MECH": "?",
+        "TRAWLER": 1
+      },
+      "INDUSTRIAL_TRAWLERS_AND_DESTRUCTIVE_FLEETS": {
+        "COUNTRY": "?",
+        "MECH": "?",
+        "TRAWLER": 1
+      },
+      "INDUSTRIAL_TRAWLERS_AND_RESTRICTED_CRAFT": {
+        "COUNTRY": "?",
+        "MECH": "?",
+        "TRAWLER": 1
+      },
+      "ALL_COMMERCIAL_AND_NON_EXEMPT_VESSELS": {
+        "COUNTRY": "?",
+        "MECH": "?",
+        "TRAWLER": 1
+      }
+    },
+    "gear_all": [
+      "ALL_FISHING_GEARS",
+      "ALL_FISHING_GEARS_AND_CRAB_TRAPS"
+    ],
+    "target_all": [
+      "ALL",
+      "ALL_PROTECTED_MEGAFAUNA_AND_STOCKS",
+      "ALL_CORAL_REEF_AND_PELAGIC_SPECIES",
+      "ALL_SPAWNING_AND_NURSERY_STOCKS",
+      "ALL_COASTAL_MARINE_BIODIVERSITY",
+      "ALL_MANGROVE_MUDFLAT_AND_ESTUARINE_SPECIES"
+    ],
+    "note": "'?' = cannot be decided from the vessel class; the trip must declare vessel/gear/target (UNKNOWN until declared)."
+  },
+  "spatial_exemptions": {
+    "IFA": "spatial tag, not a standalone ban",
+    "fishing_grounds": "four traditional grounds: open outside national bans except where they intersect a gazetted MPA/reserve"
+  },
+  "rules": [
+    {
+      "rule_id": "BD-EEZ-58D-2026",
+      "regime_name": "58-Day Annual Bay of Bengal Marine Fishing Ban",
+      "start_date": "2026-04-15",
+      "end_date": "2026-06-11",
+      "timezone": "Asia/Dhaka",
+      "scope_id": "EEZ_ALL_MARINE_WATERS",
+      "scope": {
+        "type": "all_eez"
+      },
+      "target_tokens": [
+        "ALL"
+      ],
+      "vessel_tokens": [
+        "ALL_COMMERCIAL_TRAWLERS",
+        "ALL_ARTISANAL_MECHANIZED",
+        "ALL_NON_MECHANIZED"
+      ],
+      "gear_tokens": [
+        "ALL_FISHING_GEARS"
+      ],
+      "prohibited_activity": "Complete prohibition on catching, harvesting, landing, and marine fishing operations across the entire Bangladesh EEZ (baseline to 200 NM), overriding IFA and 4 fishing grounds.",
+      "effect": "NO-GO",
+      "official_notice_no": "Marine Fisheries Rules, 2023 (Amended 2025/2026); SRO No. 50-Law/2026",
+      "source_url": "https://fisheries.gov.bd",
+      "approval_status": "APPROVED_ACTIVE",
+      "review_due": "2027-02-15",
+      "rules_version": "v3.0.0-2026",
+      "duration_days": 58,
+      "regime_key": "BOB_58D"
+    },
+    {
+      "rule_id": "BD-HILSA-22D-2026",
+      "regime_name": "22-Day Mother Hilsa Peak Spawning Ban",
+      "start_date": "2026-10-08",
+      "end_date": "2026-10-29",
+      "timezone": "Asia/Dhaka",
+      "scope_id": "EEZ_ESTUARY_RIVER_NATIONWIDE",
+      "scope": {
+        "type": "all_eez",
+        "note": "applied to marine cells only"
+      },
+      "target_tokens": [
+        "Tenualosa ilisha (Hilsa)"
+      ],
+      "vessel_tokens": [
+        "ALL_COMMERCIAL_TRAWLERS",
+        "ALL_ARTISANAL_BOATS"
+      ],
+      "gear_tokens": [
+        "ALL_GILLNETS",
+        "CHANDI_JAL",
+        "CURRENT_JAL",
+        "SEINE_NETS"
+      ],
+      "prohibited_activity": "Prohibition on catching, landing, transporting, storing, and selling Hilsa; pelagic gillnetting blocked across marine and estuarine waters to prevent broodstock bycatch.",
+      "effect": "NO-GO",
+      "official_notice_no": "Protection & Conservation of Fish Act, 1950 (Amended 2025); DoF Circular Sep-2026",
+      "source_url": "https://fisheries.gov.bd",
+      "approval_status": "APPROVED_ACTIVE",
+      "review_due": "2027-08-15",
+      "rules_version": "v3.0.0-2026",
+      "duration_days": 22,
+      "regime_key": "HILSA_22D"
+    },
+    {
+      "rule_id": "BD-HILSA-22D-BYCATCH-2026",
+      "regime_name": "22-Day Mother Hilsa Ban — Selective Demersal Hook & Line Advisory",
+      "start_date": "2026-10-08",
+      "end_date": "2026-10-29",
+      "timezone": "Asia/Dhaka",
+      "scope_id": "EEZ_OFFSHORE_GT_40M",
+      "scope": {
+        "type": "depth_gt",
+        "value": 40.0
+      },
+      "target_tokens": [
+        "NON_HILSA_DEMERSAL_ONLY"
+      ],
+      "vessel_tokens": [
+        "ARTISANAL_LONGLINE_HANDLINE_BOATS"
+      ],
+      "gear_tokens": [
+        "SELECTIVE_HOOK_AND_LINE",
+        "LONGLINE"
+      ],
+      "prohibited_activity": "Zero retention of Tenualosa ilisha; gillnets/entangling nets strictly prohibited; immediate live release of any incidental Hilsa required.",
+      "effect": "CAUTION",
+      "official_notice_no": "Protection & Conservation of Fish Act, 1950 (Amended 2025); DoF Operational Note",
+      "source_url": "https://fisheries.gov.bd",
+      "approval_status": "APPROVED_ACTIVE",
+      "review_due": "2027-08-15",
+      "rules_version": "v3.0.0-2026",
+      "duration_days": 22,
+      "regime_key": null
+    },
+    {
+      "rule_id": "BD-JATKA-8M-2026-27",
+      "regime_name": "8-Month Jatka (Juvenile Hilsa < 25 cm) Conservation Period",
+      "start_date": "2026-11-01",
+      "end_date": "2027-06-30",
+      "timezone": "Asia/Dhaka",
+      "scope_id": "COASTAL_NURSERY_LT_20M_AND_ESTUARIES",
+      "scope": {
+        "type": "depth_lt",
+        "value": 20.0
+      },
+      "target_tokens": [
+        "Tenualosa ilisha (Juvenile < 25 cm)"
+      ],
+      "vessel_tokens": [
+        "ALL_ARTISANAL_AND_COASTAL_BOATS"
+      ],
+      "gear_tokens": [
+        "CURRENT_JAL",
+        "BEHUNDI_SET_BAG_NET",
+        "MESH_LT_65MM"
+      ],
+      "prohibited_activity": "Catching, carrying, transporting, and marketing Jatka (< 25 cm / 10 in) prohibited; use of small-mesh monofilament gillnets and set bag nets (< 65 mm) illegal.",
+      "effect": "CAUTION",
+      "official_notice_no": "Protection & Conservation of Fish Rules, 1985 (Sec. 13 & Schedule)",
+      "source_url": "https://fisheries.gov.bd",
+      "approval_status": "APPROVED_ACTIVE",
+      "review_due": "2027-09-15",
+      "rules_version": "v3.0.0-2026",
+      "duration_days": 242,
+      "regime_key": null
+    },
+    {
+      "rule_id": "BD-SANC-5EST-2026",
+      "regime_name": "Estuarine Hilsa Sanctuaries Closure (Meghna, Shahbazpur, Tentulia, Lower Padma)",
+      "start_date": "2026-03-01",
+      "end_date": "2026-04-30",
+      "timezone": "Asia/Dhaka",
+      "scope_id": "SANCTUARY_MEGHNA_SHAHBAZPUR_TENTULIA_PADMA",
+      "scope": {
+        "type": "not_in_lattice",
+        "note": "river/estuary sanctuary outside the marine lattice: recorded, not modelled"
+      },
+      "target_tokens": [
+        "ALL"
+      ],
+      "vessel_tokens": [
+        "ALL_VESSELS"
+      ],
+      "gear_tokens": [
+        "ALL_FISHING_GEARS"
+      ],
+      "prohibited_activity": "Complete closure of all fishing operations inside the 5 declared estuarine/riverine Hilsa sanctuaries.",
+      "effect": "NO-GO",
+      "official_notice_no": "Protection & Conservation of Fish Act, 1950, Sec. 3(3)(h)",
+      "source_url": "https://fisheries.gov.bd",
+      "approval_status": "APPROVED_ACTIVE",
+      "review_due": "2027-01-15",
+      "rules_version": "v3.0.0-2026",
+      "duration_days": 61,
+      "regime_key": null
+    },
+    {
+      "rule_id": "BD-SANC-ANDH-2026-27",
+      "regime_name": "Andharmanik River & Estuary Hilsa Sanctuary Closure",
+      "start_date": "2026-11-01",
+      "end_date": "2027-01-31",
+      "timezone": "Asia/Dhaka",
+      "scope_id": "SANCTUARY_ANDHARMANIK_PATUAKHALI",
+      "scope": {
+        "type": "not_in_lattice",
+        "note": "river/estuary sanctuary outside the marine lattice: recorded, not modelled"
+      },
+      "target_tokens": [
+        "ALL"
+      ],
+      "vessel_tokens": [
+        "ALL_VESSELS"
+      ],
+      "gear_tokens": [
+        "ALL_FISHING_GEARS"
+      ],
+      "prohibited_activity": "Complete 3-month ban on all fishing inside the 40 km Andharmanik sanctuary corridor (Kalapara, Patuakhali).",
+      "effect": "NO-GO",
+      "official_notice_no": "Protection & Conservation of Fish Act, 1950, Sec. 3(3)(h)",
+      "source_url": "https://fisheries.gov.bd",
+      "approval_status": "APPROVED_ACTIVE",
+      "review_due": "2027-09-15",
+      "rules_version": "v3.0.0-2026",
+      "duration_days": 92,
+      "regime_key": null
+    },
+    {
+      "rule_id": "BD-SUNDARBAN-3M-2026",
+      "regime_name": "Sundarbans Integrated Wildlife & Aquatic Sanctuary Closure",
+      "start_date": "2026-06-01",
+      "end_date": "2026-08-31",
+      "timezone": "Asia/Dhaka",
+      "scope_id": "SUNDARBANS_RIVERS_CANALS_BUFFER",
+      "scope": {
+        "type": "not_in_lattice",
+        "note": "river/estuary sanctuary outside the marine lattice: recorded, not modelled"
+      },
+      "target_tokens": [
+        "ALL"
+      ],
+      "vessel_tokens": [
+        "ALL_VESSELS"
+      ],
+      "gear_tokens": [
+        "ALL_FISHING_GEARS_AND_CRAB_TRAPS"
+      ],
+      "prohibited_activity": "Complete 3-month entry and harvesting ban across all rivers, canals, and mangrove creeks within Sundarbans Reserve Forest.",
+      "effect": "NO-GO",
+      "official_notice_no": "Bangladesh Wildlife (Conservation & Security) Act, 2012; BFD/DoF Joint Notice",
+      "source_url": "https://bforest.gov.bd",
+      "approval_status": "APPROVED_ACTIVE",
+      "review_due": "2027-04-15",
+      "rules_version": "v3.0.0-2026",
+      "duration_days": 92,
+      "regime_key": null
+    },
+    {
+      "rule_id": "BD-IFA-40M-PERM",
+      "regime_name": "Inshore Fishing Area (IFA <= 40m) Industrial Trawler Permanent Exclusion",
+      "start_date": "2026-01-01",
+      "end_date": "2026-12-31",
+      "timezone": "Asia/Dhaka",
+      "scope_id": "IFA_INSHORE_ZONE_LE_40M",
+      "scope": {
+        "type": "ifa",
+        "boundary_verified": false,
+        "note": "IFA is a project layer (~40 m contour), not a legal boundary"
+      },
+      "target_tokens": [
+        "ALL"
+      ],
+      "vessel_tokens": [
+        "INDUSTRIAL_TRAWLERS_ONLY"
+      ],
+      "gear_tokens": [
+        "BOTTOM_TRAWL",
+        "MIDWATER_TRAWL"
+      ],
+      "prohibited_activity": "Industrial trawlers permanently barred from waters shallower than 40m (reserved for artisanal fishers; artisanal boats have NO standalone ban in IFA outside national bans/MPAs).",
+      "effect": "NO-GO",
+      "official_notice_no": "Marine Fisheries Act, 2020 (Sec. 18) & Marine Fisheries Rules, 2023",
+      "source_url": "https://fisheries.gov.bd",
+      "approval_status": "APPROVED_PERMANENT",
+      "review_due": "2027-01-01",
+      "rules_version": "v3.0.0-2026",
+      "duration_days": 365,
+      "regime_key": null
+    },
+    {
+      "rule_id": "BD-MPA-SONG-PERM",
+      "regime_name": "Swatch of No Ground (SoNG) MPA Core Conservation Restriction",
+      "start_date": "2026-01-01",
+      "end_date": "2026-12-31",
+      "timezone": "Asia/Dhaka",
+      "scope_id": "MPA_SWATCH_OF_NO_GROUND_1738KM2",
+      "scope": {
+        "type": "mpa",
+        "id": "MPA_SONG",
+        "boundary_verified": false
+      },
+      "target_tokens": [
+        "ALL_PROTECTED_MEGAFAUNA_AND_STOCKS"
+      ],
+      "vessel_tokens": [
+        "ALL_INDUSTRIAL_AND_DESTRUCTIVE_VESSELS"
+      ],
+      "gear_tokens": [
+        "TRAWL",
+        "DRIFT_GILLNET",
+        "PURSE_SEINE"
+      ],
+      "prohibited_activity": "Strict conservation closure inside the 1,738 km2 SoNG submarine canyon MPA (overrides surrounding SoNG fishing ground exemption).",
+      "effect": "NO-GO",
+      "official_notice_no": "Wildlife (Conservation & Security) Act, 2012; MoEFCC Gazette 27-Oct-2014",
+      "source_url": "https://moef.gov.bd",
+      "approval_status": "APPROVED_PERMANENT",
+      "review_due": "2027-01-01",
+      "rules_version": "v3.0.0-2026",
+      "duration_days": 365,
+      "regime_key": null
+    },
+    {
+      "rule_id": "BD-MPA-STM-PERM",
+      "regime_name": "Saint Martin's Island MPA Coral & Marine Biodiversity Restriction",
+      "start_date": "2026-01-01",
+      "end_date": "2026-12-31",
+      "timezone": "Asia/Dhaka",
+      "scope_id": "MPA_SAINT_MARTINS_1743KM2",
+      "scope": {
+        "type": "mpa",
+        "id": "MPA_STMARTIN",
+        "boundary_verified": false
+      },
+      "target_tokens": [
+        "ALL_CORAL_REEF_AND_PELAGIC_SPECIES"
+      ],
+      "vessel_tokens": [
+        "ALL_COMMERCIAL_AND_RESTRICTED_VESSELS"
+      ],
+      "gear_tokens": [
+        "TRAWL",
+        "BOTTOM_GILLNET",
+        "SPEAR",
+        "POISON"
+      ],
+      "prohibited_activity": "Strict no-take and gear-restricted enforcement across the 1,743 km2 Saint Martin's Island MPA polygon.",
+      "effect": "NO-GO",
+      "official_notice_no": "Wildlife (Conservation & Security) Act, 2012; MoEFCC Gazette 04-Jan-2022",
+      "source_url": "https://moef.gov.bd",
+      "approval_status": "APPROVED_PERMANENT",
+      "review_due": "2027-01-01",
+      "rules_version": "v3.0.0-2026",
+      "duration_days": 365,
+      "regime_key": null
+    },
+    {
+      "rule_id": "BD-MPA-NIJHUM-PERM",
+      "regime_name": "Nijhum Dwip MPA / Marine Reserve Spawning & Nursery Restriction",
+      "start_date": "2026-01-01",
+      "end_date": "2026-12-31",
+      "timezone": "Asia/Dhaka",
+      "scope_id": "MPA_NIJHUM_DWIP_3188KM2",
+      "scope": {
+        "type": "mpa",
+        "id": "MPA_NIJHUM",
+        "boundary_verified": false
+      },
+      "target_tokens": [
+        "ALL_SPAWNING_AND_NURSERY_STOCKS"
+      ],
+      "vessel_tokens": [
+        "INDUSTRIAL_TRAWLERS_AND_NON_PERMITTED_BOATS"
+      ],
+      "gear_tokens": [
+        "TRAWL",
+        "SET_BAG_NET",
+        "FINE_MESH_NETS"
+      ],
+      "prohibited_activity": "No-take core protection and strict gear restriction across the 3,188 km2 Nijhum Dwip MPA (overrides IFA overlap).",
+      "effect": "NO-GO",
+      "official_notice_no": "Marine Fisheries Ordinance / Act; MoFL Gazette 23-Jun-2019",
+      "source_url": "https://mofl.gov.bd",
+      "approval_status": "APPROVED_PERMANENT",
+      "review_due": "2027-01-01",
+      "rules_version": "v3.0.0-2026",
+      "duration_days": 365,
+      "regime_key": null
+    },
+    {
+      "rule_id": "BD-MPA-NAF-PERM",
+      "regime_name": "Naf Marine Protected Area Estuarine & Coastal Restriction",
+      "start_date": "2026-01-01",
+      "end_date": "2026-12-31",
+      "timezone": "Asia/Dhaka",
+      "scope_id": "MPA_NAF_734KM2",
+      "scope": {
+        "type": "mpa",
+        "id": "MPA_NAF",
+        "boundary_verified": false
+      },
+      "target_tokens": [
+        "ALL"
+      ],
+      "vessel_tokens": [
+        "ALL_COMMERCIAL_AND_UNREGULATED_VESSELS"
+      ],
+      "gear_tokens": [
+        "TRAWL",
+        "FINE_MESH_GILLNET",
+        "SET_BAG_NET"
+      ],
+      "prohibited_activity": "Strict biodiversity and estuarine habitat protection across the 734.17 km2 Teknaf-Naf MPA polygon.",
+      "effect": "NO-GO",
+      "official_notice_no": "Wildlife (Conservation & Security) Act, 2012; MoEFCC Gazette",
+      "source_url": "https://moef.gov.bd",
+      "approval_status": "APPROVED_PERMANENT",
+      "review_due": "2027-01-01",
+      "rules_version": "v3.0.0-2026",
+      "duration_days": 365,
+      "regime_key": null
+    },
+    {
+      "rule_id": "BD-MR-MGSP-PERM",
+      "regime_name": "Middle Ground & South Patches Marine Reserve Restriction",
+      "start_date": "2026-01-01",
+      "end_date": "2026-12-31",
+      "timezone": "Asia/Dhaka",
+      "scope_id": "MARINE_RESERVE_MG_SP_698KM2",
+      "scope": {
+        "type": "mpa",
+        "id": "MPA_RESERVE_MG_SP",
+        "boundary_verified": false
+      },
+      "target_tokens": [
+        "SHRIMP_AND_DEMERSAL_BROODSTOCK"
+      ],
+      "vessel_tokens": [
+        "INDUSTRIAL_TRAWLERS_AND_DESTRUCTIVE_FLEETS"
+      ],
+      "gear_tokens": [
+        "BOTTOM_TRAWL",
+        "SHRIMP_TRAWL"
+      ],
+      "prohibited_activity": "Strict prohibition on trawling and destructive harvesting inside the 698 km2 Middle Ground & South Patches Marine Reserve.",
+      "effect": "NO-GO",
+      "official_notice_no": "Marine Fisheries Ordinance, 1983 (Sec. 28); MoFL Gazette 2000",
+      "source_url": "https://mofl.gov.bd",
+      "approval_status": "APPROVED_PERMANENT",
+      "review_due": "2027-01-01",
+      "rules_version": "v3.0.0-2026",
+      "duration_days": 365,
+      "regime_key": null
+    },
+    {
+      "rule_id": "BD-MPA-KUAKATA-2026",
+      "regime_name": "Kuakata Marine Protected Area (2026 Gazetted MPA)",
+      "start_date": "2026-01-01",
+      "end_date": "2026-12-31",
+      "timezone": "Asia/Dhaka",
+      "scope_id": "MPA_KUAKATA_4240KM2",
+      "scope": {
+        "type": "mpa",
+        "id": "MPA_KUAKATA",
+        "boundary_verified": false
+      },
+      "target_tokens": [
+        "ALL_COASTAL_MARINE_BIODIVERSITY"
+      ],
+      "vessel_tokens": [
+        "INDUSTRIAL_TRAWLERS_AND_RESTRICTED_CRAFT"
+      ],
+      "gear_tokens": [
+        "TRAWL",
+        "DESTRUCTIVE_GILLNETS",
+        "SET_BAG_NETS"
+      ],
+      "prohibited_activity": "MPA conservation zoning enforced across 4,240 km2 western-central coastal shelf between SoNG and Nijhum Dwip (overrides IFA overlap).",
+      "effect": "NO-GO",
+      "official_notice_no": "Department of Printing & Publications (DPP) Official Gazette, 2026",
+      "source_url": "https://dpp.gov.bd",
+      "approval_status": "APPROVED_ACTIVE",
+      "review_due": "2027-01-01",
+      "rules_version": "v3.0.0-2026",
+      "duration_days": 365,
+      "regime_key": null
+    },
+    {
+      "rule_id": "BD-MPA-SALIMPUR-2026",
+      "regime_name": "Salimpur Marine Protected Area (2026 Gazetted MPA)",
+      "start_date": "2026-01-01",
+      "end_date": "2026-12-31",
+      "timezone": "Asia/Dhaka",
+      "scope_id": "MPA_SALIMPUR_185KM2",
+      "scope": {
+        "type": "mpa",
+        "id": "MPA_SALIMPUR",
+        "boundary_verified": false
+      },
+      "target_tokens": [
+        "ALL_MANGROVE_MUDFLAT_AND_ESTUARINE_SPECIES"
+      ],
+      "vessel_tokens": [
+        "ALL_COMMERCIAL_AND_NON_EXEMPT_VESSELS"
+      ],
+      "gear_tokens": [
+        "TRAWL",
+        "FINE_MESH_NETS",
+        "ESTUARINE_SET_BAGS"
+      ],
+      "prohibited_activity": "MPA conservation zoning enforced across 185 km2 Chattogram-Guliakhali-Salimpur coastal polygon (overrides IFA overlap).",
+      "effect": "NO-GO",
+      "official_notice_no": "Department of Printing & Publications (DPP) Official Gazette, 2026",
+      "source_url": "https://dpp.gov.bd",
+      "approval_status": "APPROVED_ACTIVE",
+      "review_due": "2027-01-01",
+      "rules_version": "v3.0.0-2026",
+      "duration_days": 365,
+      "regime_key": null
+    },
+    {
+      "rule_id": "BD-BOB-58D-2027-PROJ",
+      "regime_name": "58-Day Annual Bay of Bengal Marine Fishing Ban (2027 Pre-Scheduled)",
+      "start_date": "2027-04-15",
+      "end_date": "2027-06-11",
+      "timezone": "Asia/Dhaka",
+      "scope_id": "EEZ_ALL_MARINE_WATERS",
+      "scope": {
+        "type": "all_eez"
+      },
+      "target_tokens": [
+        "ALL"
+      ],
+      "vessel_tokens": [
+        "ALL_COMMERCIAL_TRAWLERS",
+        "ALL_ARTISANAL_MECHANIZED",
+        "ALL_NON_MECHANIZED"
+      ],
+      "gear_tokens": [
+        "ALL_FISHING_GEARS"
+      ],
+      "prohibited_activity": "Pre-scheduled fixed annual 58-day marine closure across the Bangladesh EEZ (verify MoFL/DoF confirmation notice prior to April 2027).",
+      "effect": "NO-GO",
+      "official_notice_no": "Marine Fisheries Rules, 2023 (Amended) — Recurring Fixed Schedule",
+      "source_url": "https://fisheries.gov.bd",
+      "approval_status": "PENDING_ANNUAL_VERIFY",
+      "review_due": "2027-03-01",
+      "rules_version": "v3.0.0-2026",
+      "duration_days": 58,
+      "regime_key": "BOB_58D"
+    }
+  ]
+}

@@ -1,0 +1,316 @@
+{
+  "schema": "reason_codes/1",
+  "rules_version": "rules-v3.0.0-2026",
+  "bangla_status": "MACHINE DRAFT — requires review by a native Bangla speaker (and fishers) before release",
+  "state_messages": {
+    "NO_GO": {
+      "en": "Do not go. Fishing or sailing is not allowed or not safe here.",
+      "bn": "যাবেন না।",
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "NO_ADVISORY": {
+      "en": "Not enough reliable data. No advice is given.",
+      "bn": "নির্ভরযোগ্য তথ্য নেই। কোনো পরামর্শ নেই।",
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "UNKNOWN": {
+      "en": "Information is missing. Check before going.",
+      "bn": "তথ্য নেই। যাওয়ার আগে যাচাই করুন।",
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "CAUTION": {
+      "en": "Go only with care. Check the official warning and the rules first.",
+      "bn": "সতর্ক থাকুন। আগে সরকারি সতর্কবার্তা ও নিয়ম দেখুন।",
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "LOW_POTENTIAL": {
+      "en": "Conditions and rules allow, but fish potential is low.",
+      "bn": "যাওয়া যায়, তবে মাছের সম্ভাবনা কম।",
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "FAVOURABLE": {
+      "en": "Good fish potential and no restriction found. The sea can change; this is not a guarantee.",
+      "bn": "মাছের ভালো সম্ভাবনা, কোনো বাধা পাওয়া যায়নি। সাগর বদলাতে পারে; এটি নিশ্চয়তা নয়।",
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    }
+  },
+  "codes": {
+    "HAZ_HS": {
+      "en": "Waves are too high.",
+      "bn": "ঢেউ খুব উঁচু।",
+      "filter": "SAFETY",
+      "severity": 3,
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "HAZ_WIND": {
+      "en": "Wind is too strong.",
+      "bn": "বাতাস খুব জোরে বইছে।",
+      "filter": "SAFETY",
+      "severity": 3,
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "HAZ_GUST": {
+      "en": "Strong gusts expected.",
+      "bn": "দমকা হাওয়ার সম্ভাবনা।",
+      "filter": "SAFETY",
+      "severity": 3,
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "HAZ_VIS": {
+      "en": "Visibility is poor.",
+      "bn": "দৃষ্টিসীমা কম।",
+      "filter": "SAFETY",
+      "severity": 3,
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "HAZ_TS": {
+      "en": "Thunderstorm expected.",
+      "bn": "বজ্রসহ ঝড়ের সম্ভাবনা।",
+      "filter": "SAFETY",
+      "severity": 3,
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "HAZ_CUR": {
+      "en": "Current is too strong.",
+      "bn": "স্রোত খুব তীব্র।",
+      "filter": "SAFETY",
+      "severity": 3,
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "RETURN_MARGIN": {
+      "en": "Not enough time to return before the weather gets worse.",
+      "bn": "আবহাওয়া খারাপ হওয়ার আগে ফিরে আসার সময় যথেষ্ট নয়।",
+      "filter": "SAFETY",
+      "severity": 3,
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "ADVISORY_WITHDRAWN": {
+      "en": "Forecast data are incomplete, so no advice is given.",
+      "bn": "পূর্বাভাসের তথ্য অসম্পূর্ণ, তাই পরামর্শ দেওয়া হচ্ছে না।",
+      "filter": "DATA",
+      "severity": 3,
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "PAI_MISSING": {
+      "en": "No ocean forecast is available for this time.",
+      "bn": "এই সময়ের জন্য সমুদ্রের পূর্বাভাস নেই।",
+      "filter": "DATA",
+      "severity": 2,
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "PAI_NRT_UNCALIBRATED": {
+      "en": "The fish-potential forecast is still experimental.",
+      "bn": "মাছের সম্ভাবনার পূর্বাভাস এখনো পরীক্ষামূলক।",
+      "filter": "MODEL",
+      "severity": 1,
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "BMD_NO_BULLETIN": {
+      "en": "No verified official warning is available. Check the official warning before going.",
+      "bn": "যাচাইকৃত সরকারি সতর্কবার্তা নেই। যাওয়ার আগে সরকারি সতর্কবার্তা দেখুন।",
+      "filter": "WARNING",
+      "severity": 2,
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "BMD_UNVERIFIED": {
+      "en": "The warning entry has not been verified.",
+      "bn": "সতর্কবার্তাটি যাচাই করা হয়নি।",
+      "filter": "WARNING",
+      "severity": 2,
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "BMD_EXPIRED": {
+      "en": "The official warning has expired. Check for a new one.",
+      "bn": "সরকারি সতর্কবার্তার মেয়াদ শেষ। নতুন বার্তা দেখুন।",
+      "filter": "WARNING",
+      "severity": 2,
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "BMD_STALE": {
+      "en": "The official warning is old. Check for a new one.",
+      "bn": "সরকারি সতর্কবার্তা পুরোনো। নতুন বার্তা দেখুন।",
+      "filter": "WARNING",
+      "severity": 2,
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "BMD_UNPARSED_SIGNAL": {
+      "en": "The warning signal could not be read.",
+      "bn": "সতর্ক সংকেত পড়া যায়নি।",
+      "filter": "WARNING",
+      "severity": 2,
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "BMD_ISSUE_TIME_IN_FUTURE": {
+      "en": "The warning time is invalid.",
+      "bn": "সতর্কবার্তার সময় সঠিক নয়।",
+      "filter": "WARNING",
+      "severity": 2,
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "BMD_CAUTIONARY_SIGNAL": {
+      "en": "A cautionary signal is in force.",
+      "bn": "সতর্ক সংকেত চলছে।",
+      "filter": "WARNING",
+      "severity": 2,
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "BMD_DANGER_SIGNAL": {
+      "en": "A danger signal is in force. Do not go.",
+      "bn": "বিপদ সংকেত চলছে। যাবেন না।",
+      "filter": "WARNING",
+      "severity": 3,
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "BMD_NO_WARNING_VERIFIED": {
+      "en": "No warning in the verified official bulletin.",
+      "bn": "যাচাইকৃত সরকারি বার্তায় কোনো সতর্কতা নেই।",
+      "filter": "WARNING",
+      "severity": 0,
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "OUT_OF_COVERAGE": {
+      "en": "Outside the area covered by the app.",
+      "bn": "অ্যাপের আওতার বাইরে।",
+      "filter": "SPATIAL",
+      "severity": 3,
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "GEOMETRY_OR_DEPTH_MISSING": {
+      "en": "Position data are incomplete here.",
+      "bn": "এখানে অবস্থানের তথ্য অসম্পূর্ণ।",
+      "filter": "SPATIAL",
+      "severity": 2,
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "BAN_CALENDAR_NOT_CURRENT": {
+      "en": "The closure calendar for this year is not confirmed. Check with the Department of Fisheries.",
+      "bn": "এ বছরের নিষেধাজ্ঞার তালিকা নিশ্চিত নয়। মৎস্য অধিদপ্তরে যাচাই করুন।",
+      "filter": "REGULATION",
+      "severity": 2,
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "MPA_VERIFIED_BUFFER": {
+      "en": "Close to a protected area boundary.",
+      "bn": "সংরক্ষিত এলাকার সীমানার কাছে।",
+      "filter": "REGULATION",
+      "severity": 1,
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "BD-EEZ-58D-2026": {
+      "en": "58-Day Annual Bay of Bengal Marine Fishing Ban (NO-GO); approval: APPROVED_ACTIVE. Unverified rules are shown as 'check first'.",
+      "bn": "৫৮ দিনের সাগরে মাছ ধরা বন্ধ।",
+      "filter": "REGULATION",
+      "severity": 3,
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "BD-HILSA-22D-2026": {
+      "en": "22-Day Mother Hilsa Peak Spawning Ban (NO-GO); approval: APPROVED_ACTIVE. Unverified rules are shown as 'check first'.",
+      "bn": "মা ইলিশ সংরক্ষণের ২২ দিন।",
+      "filter": "REGULATION",
+      "severity": 3,
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "BD-HILSA-22D-BYCATCH-2026": {
+      "en": "22-Day Mother Hilsa Ban — Selective Demersal Hook & Line Advisory (CAUTION); approval: APPROVED_ACTIVE. Unverified rules are shown as 'check first'.",
+      "bn": "মা ইলিশ সংরক্ষণ — অন্য মাছ ধরার ক্ষেত্রে সতর্কতা।",
+      "filter": "REGULATION",
+      "severity": 1,
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "BD-JATKA-8M-2026-27": {
+      "en": "8-Month Jatka (Juvenile Hilsa < 25 cm) Conservation Period (CAUTION); approval: APPROVED_ACTIVE. Unverified rules are shown as 'check first'.",
+      "bn": "জাটকা সংরক্ষণ সময়।",
+      "filter": "REGULATION",
+      "severity": 1,
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "BD-SANC-5EST-2026": {
+      "en": "Estuarine Hilsa Sanctuaries Closure (Meghna, Shahbazpur, Tentulia, Lower Padma) (NO-GO); approval: APPROVED_ACTIVE. Unverified rules are shown as 'check first'.",
+      "bn": "ইলিশ অভয়াশ্রম বন্ধ।",
+      "filter": "REGULATION",
+      "severity": 3,
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "BD-SANC-ANDH-2026-27": {
+      "en": "Andharmanik River & Estuary Hilsa Sanctuary Closure (NO-GO); approval: APPROVED_ACTIVE. Unverified rules are shown as 'check first'.",
+      "bn": "ইলিশ অভয়াশ্রম বন্ধ।",
+      "filter": "REGULATION",
+      "severity": 3,
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "BD-SUNDARBAN-3M-2026": {
+      "en": "Sundarbans Integrated Wildlife & Aquatic Sanctuary Closure (NO-GO); approval: APPROVED_ACTIVE. Unverified rules are shown as 'check first'.",
+      "bn": "সুন্দরবন এলাকায় মাছ ধরা বন্ধ।",
+      "filter": "REGULATION",
+      "severity": 3,
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "BD-IFA-40M-PERM": {
+      "en": "Inshore Fishing Area (IFA <= 40m) Industrial Trawler Permanent Exclusion (NO-GO); approval: APPROVED_PERMANENT. Unverified rules are shown as 'check first'.",
+      "bn": "উপকূলীয় এলাকায় শিল্প ট্রলার নিষেধ।",
+      "filter": "REGULATION",
+      "severity": 3,
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "BD-MPA-SONG-PERM": {
+      "en": "Swatch of No Ground (SoNG) MPA Core Conservation Restriction (NO-GO); approval: APPROVED_PERMANENT. Unverified rules are shown as 'check first'.",
+      "bn": "সংরক্ষিত সামুদ্রিক এলাকা — নিয়ম যাচাই করুন।",
+      "filter": "REGULATION",
+      "severity": 3,
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "BD-MPA-STM-PERM": {
+      "en": "Saint Martin's Island MPA Coral & Marine Biodiversity Restriction (NO-GO); approval: APPROVED_PERMANENT. Unverified rules are shown as 'check first'.",
+      "bn": "সংরক্ষিত সামুদ্রিক এলাকা — নিয়ম যাচাই করুন।",
+      "filter": "REGULATION",
+      "severity": 3,
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "BD-MPA-NIJHUM-PERM": {
+      "en": "Nijhum Dwip MPA / Marine Reserve Spawning & Nursery Restriction (NO-GO); approval: APPROVED_PERMANENT. Unverified rules are shown as 'check first'.",
+      "bn": "সংরক্ষিত সামুদ্রিক এলাকা — নিয়ম যাচাই করুন।",
+      "filter": "REGULATION",
+      "severity": 3,
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "BD-MPA-NAF-PERM": {
+      "en": "Naf Marine Protected Area Estuarine & Coastal Restriction (NO-GO); approval: APPROVED_PERMANENT. Unverified rules are shown as 'check first'.",
+      "bn": "সংরক্ষিত সামুদ্রিক এলাকা — নিয়ম যাচাই করুন।",
+      "filter": "REGULATION",
+      "severity": 3,
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "BD-MR-MGSP-PERM": {
+      "en": "Middle Ground & South Patches Marine Reserve Restriction (NO-GO); approval: APPROVED_PERMANENT. Unverified rules are shown as 'check first'.",
+      "bn": "সংরক্ষিত এলাকা — নিয়ম যাচাই করুন।",
+      "filter": "REGULATION",
+      "severity": 3,
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "BD-MPA-KUAKATA-2026": {
+      "en": "Kuakata Marine Protected Area (2026 Gazetted MPA) (NO-GO); approval: APPROVED_ACTIVE. Unverified rules are shown as 'check first'.",
+      "bn": "সংরক্ষিত সামুদ্রিক এলাকা — নিয়ম যাচাই করুন।",
+      "filter": "REGULATION",
+      "severity": 3,
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "BD-MPA-SALIMPUR-2026": {
+      "en": "Salimpur Marine Protected Area (2026 Gazetted MPA) (NO-GO); approval: APPROVED_ACTIVE. Unverified rules are shown as 'check first'.",
+      "bn": "সংরক্ষিত সামুদ্রিক এলাকা — নিয়ম যাচাই করুন।",
+      "filter": "REGULATION",
+      "severity": 3,
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    },
+    "BD-BOB-58D-2027-PROJ": {
+      "en": "58-Day Annual Bay of Bengal Marine Fishing Ban (2027 Pre-Scheduled) (NO-GO); approval: PENDING_ANNUAL_VERIFY. Unverified rules are shown as 'check first'.",
+      "bn": "৫৮ দিনের সাগরে মাছ ধরা বন্ধ।",
+      "filter": "REGULATION",
+      "severity": 3,
+      "bn_review": "PENDING_NATIVE_REVIEW"
+    }
+  },
+  "wording_rules": [
+    "The best state is FAVOURABLE, never 'safe'.",
+    "PASS in Filter 3 means 'no restriction found in the supplied rules'; it is not a licence."
+  ]
+}

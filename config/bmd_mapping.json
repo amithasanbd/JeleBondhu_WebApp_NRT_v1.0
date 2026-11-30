@@ -1,0 +1,40 @@
+{
+  "schema": "bmd_mapping/1",
+  "rules_version": "rules-v3.0.0-2026",
+  "stale_hours": 12,
+  "cautionary_max_signal": 3,
+  "status": "PROTOTYPE ASSUMPTION — confirm the mapping with BMD",
+  "states": {
+    "NONE_FRESH": {
+      "gate": {
+        "nearshore": 1.0,
+        "deep": 1.0
+      },
+      "meaning": "verified bulletin, issued within the staleness limit, no warning for the zone"
+    },
+    "CAUTIONARY": {
+      "gate": {
+        "nearshore": 0.5,
+        "deep": 0.0
+      },
+      "meaning": "local/distant cautionary signal No. 1–3 or equivalent advisory"
+    },
+    "STORM_OR_DANGER": {
+      "gate": {
+        "nearshore": 0.0,
+        "deep": 0.0
+      },
+      "meaning": "any higher storm or danger signal"
+    },
+    "UNKNOWN": {
+      "gate": {
+        "nearshore": 0.5,
+        "deep": 0.5
+      },
+      "meaning": "no bulletin, unverified, unparsed, expired or stale: NEVER treated as 'no warning'; the decision can never be better than CAUTION"
+    }
+  },
+  "nearshore_definition": "every route point inside the IFA project layer (a project layer, not a legal boundary); otherwise deep-sea",
+  "editor_file": "config/bmd_signal.json",
+  "zone_note": "Zones: 'ALL' unless an editor restricts the bulletin; the default applies the bulletin to every cell."
+}

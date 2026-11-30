@@ -1,0 +1,82 @@
+{
+  "schema": "pai_config/1",
+  "product": "PAI-H",
+  "components": [
+    "PPI",
+    "PFZI_adv",
+    "OHI",
+    "VI"
+  ],
+  "equations": {
+    "normalisation": "Eq. 3.53",
+    "ppi": "Eq. 3.56",
+    "pfzi_adv": "Eq. 3.57-3.61",
+    "ohi": "Eq. 3.62",
+    "vi": "Eq. 3.63-3.64",
+    "topsis": "Eq. 3.69-3.72"
+  },
+  "percentile_bounds": [
+    2,
+    98
+  ],
+  "aggregation": "fixed-reference TOPSIS",
+  "weights_file": "pai_weights.json",
+  "thresholds_file": "pai_thresholds.json",
+  "normalization_file": "normalization_historical.json",
+  "seasons": {
+    "DJF": [
+      12,
+      1,
+      2
+    ],
+    "MAM": [
+      3,
+      4,
+      5
+    ],
+    "JJAS": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "ON": [
+      10,
+      11
+    ]
+  },
+  "development_years": [
+    1996,
+    2022
+  ],
+  "sealed_holdout_years": [
+    2023,
+    2025
+  ],
+  "n_stations": 2125,
+  "products": {
+    "PAI-H": "monthly historical (frozen)",
+    "PAI-NRT": "operational (experimental until calibrated)",
+    "PAI-C": "CMIP6 (deferred)"
+  },
+  "missing_data": {
+    "pai_requires_all_four_subindices": true,
+    "vi_min_terms": 2,
+    "nrt_stale_hours": 48
+  },
+  "version": {
+    "model_id": "PAI-H v1.0 (frozen 1996-2022)",
+    "created": "2026-11-29T17:57:34+06:00",
+    "development_years": [
+      1996,
+      2022
+    ],
+    "sealed_holdout_years": [
+      2023,
+      2025
+    ],
+    "frozen": true,
+    "approval": "FROZEN_THESIS_CONFIGURATION — not an official or externally approved standard",
+    "generator": "NB1_Spatial_PAI_Database"
+  }
+}

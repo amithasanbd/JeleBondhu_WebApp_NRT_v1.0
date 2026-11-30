@@ -1,0 +1,1733 @@
+{
+  "schema": "feature_dictionary/1",
+  "variables_raw": [
+    {
+      "id": "R01",
+      "canonical": "sst",
+      "long_name": "Sea-surface temperature",
+      "group": "physical",
+      "units": "degC",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "R02",
+      "canonical": "thetao_profile",
+      "long_name": "3-D potential temperature",
+      "group": "physical",
+      "units": "degC",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "R03",
+      "canonical": "bottom_temperature",
+      "long_name": "Bottom temperature",
+      "group": "physical",
+      "units": "degC",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "R04",
+      "canonical": "sss",
+      "long_name": "Sea-surface salinity",
+      "group": "physical",
+      "units": "PSU",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "R05",
+      "canonical": "salinity_profile",
+      "long_name": "3-D practical salinity",
+      "group": "physical",
+      "units": "PSU",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "R06",
+      "canonical": "mld_product",
+      "long_name": "CMEMS mixed-layer depth",
+      "group": "physical",
+      "units": "m",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "R07",
+      "canonical": "ssh",
+      "long_name": "Sea-surface height",
+      "group": "physical",
+      "units": "m",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "R08",
+      "canonical": "sla_recent",
+      "long_name": "Sea-level anomaly / ADT sensitivity",
+      "group": "physical",
+      "units": "m",
+      "temporal_support": "daily/recent"
+    },
+    {
+      "id": "R09",
+      "canonical": "u_surface",
+      "long_name": "Eastward current",
+      "group": "physical",
+      "units": "m s-1",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "R10",
+      "canonical": "v_surface",
+      "long_name": "Northward current",
+      "group": "physical",
+      "units": "m s-1",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "R11",
+      "canonical": "w_profile",
+      "long_name": "Vertical velocity profile",
+      "group": "physical",
+      "units": "product-native",
+      "temporal_support": "weekly"
+    },
+    {
+      "id": "R12",
+      "canonical": "ugos_recent",
+      "long_name": "Geostrophic eastward current",
+      "group": "physical",
+      "units": "m s-1",
+      "temporal_support": "recent"
+    },
+    {
+      "id": "R13",
+      "canonical": "vgos_recent",
+      "long_name": "Geostrophic northward current",
+      "group": "physical",
+      "units": "m s-1",
+      "temporal_support": "recent"
+    },
+    {
+      "id": "R14",
+      "canonical": "surface_density_product",
+      "long_name": "Surface density product",
+      "group": "physical",
+      "units": "kg m-3",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "R15",
+      "canonical": "bathymetric_elevation",
+      "long_name": "GEBCO elevation",
+      "group": "habitat",
+      "units": "m",
+      "temporal_support": "static"
+    },
+    {
+      "id": "R16",
+      "canonical": "lat",
+      "long_name": "Latitude",
+      "group": "spatial",
+      "units": "degrees_north",
+      "temporal_support": "static"
+    },
+    {
+      "id": "R17",
+      "canonical": "lon",
+      "long_name": "Longitude",
+      "group": "spatial",
+      "units": "degrees_east",
+      "temporal_support": "static"
+    },
+    {
+      "id": "R18",
+      "canonical": "chlorophyll",
+      "long_name": "Chlorophyll-a",
+      "group": "biogeochemical",
+      "units": "mg m-3",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "R19",
+      "canonical": "oxygen",
+      "long_name": "Dissolved oxygen",
+      "group": "biogeochemical",
+      "units": "mmol m-3",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "R20",
+      "canonical": "nitrate",
+      "long_name": "Nitrate",
+      "group": "biogeochemical",
+      "units": "mmol m-3",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "R21",
+      "canonical": "phosphate",
+      "long_name": "Phosphate",
+      "group": "biogeochemical",
+      "units": "mmol m-3",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "R22",
+      "canonical": "silicate",
+      "long_name": "Silicate",
+      "group": "biogeochemical",
+      "units": "mmol m-3",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "R23",
+      "canonical": "npp",
+      "long_name": "Net primary production",
+      "group": "biogeochemical",
+      "units": "product-native",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "R24",
+      "canonical": "phyc",
+      "long_name": "Phytoplankton carbon",
+      "group": "biogeochemical",
+      "units": "product-native",
+      "temporal_support": "monthly"
+    },
+    {
+      "id": "R25",
+      "canonical": "zooplankton",
+      "long_name": "Zooplankton biomass/carbon",
+      "group": "biogeochemical",
+      "units": "product-native",
+      "temporal_support": "daily/weekly"
+    },
+    {
+      "id": "R26",
+      "canonical": "poc",
+      "long_name": "Particulate organic carbon",
+      "group": "biogeochemical",
+      "units": "product-native",
+      "temporal_support": "weekly"
+    },
+    {
+      "id": "R27",
+      "canonical": "par",
+      "long_name": "Photosynthetically active radiation",
+      "group": "optical",
+      "units": "product-native",
+      "temporal_support": "weekly"
+    },
+    {
+      "id": "R28",
+      "canonical": "bbp",
+      "long_name": "Particulate backscattering",
+      "group": "optical",
+      "units": "m-1",
+      "temporal_support": "weekly/monthly"
+    },
+    {
+      "id": "R29",
+      "canonical": "kd490",
+      "long_name": "Diffuse attenuation at 490 nm",
+      "group": "optical",
+      "units": "m-1",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "R30",
+      "canonical": "zsd",
+      "long_name": "Secchi depth",
+      "group": "optical",
+      "units": "m",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "R31",
+      "canonical": "zeu",
+      "long_name": "Euphotic depth",
+      "group": "optical",
+      "units": "m",
+      "temporal_support": "daily/weekly"
+    },
+    {
+      "id": "R32",
+      "canonical": "spm",
+      "long_name": "Suspended particulate matter",
+      "group": "optical",
+      "units": "g m-3",
+      "temporal_support": "monthly"
+    },
+    {
+      "id": "R33",
+      "canonical": "cdm",
+      "long_name": "Coloured dissolved/detrital matter signal",
+      "group": "optical",
+      "units": "m-1",
+      "temporal_support": "monthly"
+    },
+    {
+      "id": "R34",
+      "canonical": "diatom_fraction",
+      "long_name": "Diatom group/fraction",
+      "group": "ecological",
+      "units": "product-native",
+      "temporal_support": "monthly"
+    },
+    {
+      "id": "R35",
+      "canonical": "dinoflagellate_fraction",
+      "long_name": "Dinoflagellate group/fraction",
+      "group": "ecological",
+      "units": "product-native",
+      "temporal_support": "monthly"
+    },
+    {
+      "id": "R36",
+      "canonical": "pico_phyto",
+      "long_name": "Pico-phytoplankton group",
+      "group": "ecological",
+      "units": "product-native",
+      "temporal_support": "monthly"
+    },
+    {
+      "id": "R37",
+      "canonical": "nano_phyto",
+      "long_name": "Nano-phytoplankton group",
+      "group": "ecological",
+      "units": "product-native",
+      "temporal_support": "monthly"
+    },
+    {
+      "id": "R38",
+      "canonical": "micro_phyto",
+      "long_name": "Micro-phytoplankton group",
+      "group": "ecological",
+      "units": "product-native",
+      "temporal_support": "monthly"
+    },
+    {
+      "id": "R39",
+      "canonical": "prochlorococcus",
+      "long_name": "Prochlorococcus group",
+      "group": "ecological",
+      "units": "product-native",
+      "temporal_support": "monthly"
+    },
+    {
+      "id": "R40",
+      "canonical": "prokaryote_group",
+      "long_name": "Prokaryotic phytoplankton group",
+      "group": "ecological",
+      "units": "product-native",
+      "temporal_support": "monthly"
+    },
+    {
+      "id": "R41",
+      "canonical": "pH",
+      "long_name": "Seawater pH",
+      "group": "carbonate",
+      "units": "dimensionless",
+      "temporal_support": "monthly"
+    },
+    {
+      "id": "R42",
+      "canonical": "pco2",
+      "long_name": "Surface pCO2",
+      "group": "carbonate",
+      "units": "uatm",
+      "temporal_support": "monthly"
+    },
+    {
+      "id": "R43",
+      "canonical": "dic",
+      "long_name": "Dissolved inorganic carbon/TCO2",
+      "group": "carbonate",
+      "units": "umol kg-1",
+      "temporal_support": "monthly"
+    },
+    {
+      "id": "R44",
+      "canonical": "total_alkalinity",
+      "long_name": "Total alkalinity",
+      "group": "carbonate",
+      "units": "umol kg-1",
+      "temporal_support": "monthly"
+    },
+    {
+      "id": "R45",
+      "canonical": "omega_aragonite",
+      "long_name": "Aragonite saturation state",
+      "group": "carbonate",
+      "units": "dimensionless",
+      "temporal_support": "monthly"
+    },
+    {
+      "id": "R46",
+      "canonical": "omega_calcite",
+      "long_name": "Calcite saturation state",
+      "group": "carbonate",
+      "units": "dimensionless",
+      "temporal_support": "monthly"
+    },
+    {
+      "id": "R47",
+      "canonical": "co2_flux",
+      "long_name": "Air-sea CO2 flux",
+      "group": "carbonate",
+      "units": "product-native",
+      "temporal_support": "monthly"
+    },
+    {
+      "id": "R48",
+      "canonical": "wind_u",
+      "long_name": "Eastward 10-m wind",
+      "group": "atmospheric",
+      "units": "m s-1",
+      "temporal_support": "hourly→daily"
+    },
+    {
+      "id": "R49",
+      "canonical": "wind_v",
+      "long_name": "Northward 10-m wind",
+      "group": "atmospheric",
+      "units": "m s-1",
+      "temporal_support": "hourly→daily"
+    },
+    {
+      "id": "R50",
+      "canonical": "tau_x",
+      "long_name": "Eastward wind stress",
+      "group": "atmospheric",
+      "units": "N m-2",
+      "temporal_support": "hourly→daily"
+    },
+    {
+      "id": "R51",
+      "canonical": "tau_y",
+      "long_name": "Northward wind stress",
+      "group": "atmospheric",
+      "units": "N m-2",
+      "temporal_support": "hourly→daily"
+    },
+    {
+      "id": "R52",
+      "canonical": "stress_curl_product",
+      "long_name": "Archived wind-stress curl",
+      "group": "atmospheric",
+      "units": "N m-3",
+      "temporal_support": "hourly→daily"
+    },
+    {
+      "id": "R53",
+      "canonical": "precipitation",
+      "long_name": "Total precipitation",
+      "group": "freshwater",
+      "units": "mm day-1",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "R54",
+      "canonical": "evaporation",
+      "long_name": "Evaporation magnitude",
+      "group": "freshwater",
+      "units": "mm day-1",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "R55",
+      "canonical": "convective_precip",
+      "long_name": "Convective precipitation",
+      "group": "freshwater",
+      "units": "mm day-1",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "R56",
+      "canonical": "large_scale_precip",
+      "long_name": "Large-scale precipitation",
+      "group": "freshwater",
+      "units": "mm day-1",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "R57",
+      "canonical": "surface_runoff",
+      "long_name": "Surface runoff",
+      "group": "freshwater",
+      "units": "mm day-1",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "R58",
+      "canonical": "subsurface_runoff",
+      "long_name": "Sub-surface runoff",
+      "group": "freshwater",
+      "units": "mm day-1",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "R59",
+      "canonical": "total_runoff",
+      "long_name": "Derived total runoff",
+      "group": "freshwater",
+      "units": "mm day-1",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "R60",
+      "canonical": "tcwv",
+      "long_name": "Total-column water vapour",
+      "group": "atmospheric",
+      "units": "kg m-2",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "R61",
+      "canonical": "boundary_layer_height",
+      "long_name": "Boundary-layer height",
+      "group": "atmospheric",
+      "units": "m",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "R62",
+      "canonical": "river_discharge",
+      "long_name": "River discharge",
+      "group": "freshwater",
+      "units": "m3 s-1",
+      "temporal_support": "daily/monthly"
+    },
+    {
+      "id": "R63",
+      "canonical": "aod550",
+      "long_name": "Total aerosol optical depth ~550 nm",
+      "group": "aerosol",
+      "units": "dimensionless",
+      "temporal_support": "monthly"
+    },
+    {
+      "id": "R64",
+      "canonical": "dust_aod",
+      "long_name": "Dust aerosol optical depth",
+      "group": "aerosol",
+      "units": "dimensionless",
+      "temporal_support": "monthly"
+    },
+    {
+      "id": "R65",
+      "canonical": "sulfate_aod",
+      "long_name": "Sulfate aerosol optical depth",
+      "group": "aerosol",
+      "units": "dimensionless",
+      "temporal_support": "monthly"
+    },
+    {
+      "id": "R66",
+      "canonical": "black_carbon_aod",
+      "long_name": "Black-carbon aerosol optical depth",
+      "group": "aerosol",
+      "units": "dimensionless",
+      "temporal_support": "monthly"
+    },
+    {
+      "id": "R67",
+      "canonical": "organic_carbon_aod",
+      "long_name": "Organic-carbon aerosol optical depth",
+      "group": "aerosol",
+      "units": "dimensionless",
+      "temporal_support": "monthly"
+    },
+    {
+      "id": "R68",
+      "canonical": "sea_salt_aod",
+      "long_name": "Sea-salt aerosol optical depth",
+      "group": "aerosol",
+      "units": "dimensionless",
+      "temporal_support": "monthly"
+    },
+    {
+      "id": "R69",
+      "canonical": "angstrom_exponent",
+      "long_name": "Aerosol Angstrom exponent",
+      "group": "aerosol",
+      "units": "dimensionless",
+      "temporal_support": "monthly"
+    },
+    {
+      "id": "R70",
+      "canonical": "coral_ssta",
+      "long_name": "Coral Reef Watch SST anomaly",
+      "group": "thermal stress",
+      "units": "degC",
+      "temporal_support": "monthly"
+    },
+    {
+      "id": "R71",
+      "canonical": "coral_hotspot",
+      "long_name": "Coral Reef Watch hotspot",
+      "group": "thermal stress",
+      "units": "degC",
+      "temporal_support": "monthly"
+    },
+    {
+      "id": "R72",
+      "canonical": "coral_dhw",
+      "long_name": "Degree heating weeks",
+      "group": "thermal stress",
+      "units": "DHW",
+      "temporal_support": "monthly"
+    },
+    {
+      "id": "R73",
+      "canonical": "bleaching_alert",
+      "long_name": "Bleaching alert category",
+      "group": "thermal stress",
+      "units": "category",
+      "temporal_support": "monthly"
+    },
+    {
+      "id": "R74",
+      "canonical": "species_scientific_name",
+      "long_name": "Species scientific name",
+      "group": "fisheries",
+      "units": "text",
+      "temporal_support": "event"
+    },
+    {
+      "id": "R75",
+      "canonical": "species_common_name",
+      "long_name": "Species common/local name",
+      "group": "fisheries",
+      "units": "text",
+      "temporal_support": "event"
+    },
+    {
+      "id": "R76",
+      "canonical": "catch_kg",
+      "long_name": "Observed catch",
+      "group": "fisheries",
+      "units": "kg",
+      "temporal_support": "event"
+    },
+    {
+      "id": "R77",
+      "canonical": "fishing_hours",
+      "long_name": "Fishing hours",
+      "group": "fisheries",
+      "units": "h",
+      "temporal_support": "event"
+    },
+    {
+      "id": "R78",
+      "canonical": "effort",
+      "long_name": "Effort count/denominator component",
+      "group": "fisheries",
+      "units": "source-defined",
+      "temporal_support": "event"
+    },
+    {
+      "id": "R79",
+      "canonical": "cpue_source",
+      "long_name": "Source CPUE",
+      "group": "fisheries",
+      "units": "kg per source effort",
+      "temporal_support": "event"
+    },
+    {
+      "id": "R80",
+      "canonical": "fishing_ground",
+      "long_name": "Major fishing-ground identity",
+      "group": "fisheries",
+      "units": "category",
+      "temporal_support": "event/static"
+    },
+    {
+      "id": "R81",
+      "canonical": "fishing_event_lat",
+      "long_name": "Fishing-event latitude",
+      "group": "fisheries",
+      "units": "degrees_north",
+      "temporal_support": "event"
+    },
+    {
+      "id": "R82",
+      "canonical": "fishing_event_lon",
+      "long_name": "Fishing-event longitude",
+      "group": "fisheries",
+      "units": "degrees_east",
+      "temporal_support": "event"
+    },
+    {
+      "id": "R83",
+      "canonical": "fishing_event_datetime",
+      "long_name": "Fishing-event datetime",
+      "group": "fisheries",
+      "units": "datetime",
+      "temporal_support": "event"
+    },
+    {
+      "id": "R84",
+      "canonical": "gfw_fishing_hours",
+      "long_name": "AIS apparent fishing hours",
+      "group": "fishing pressure",
+      "units": "h",
+      "temporal_support": "annual/static release"
+    },
+    {
+      "id": "R85",
+      "canonical": "gfw_active_hours",
+      "long_name": "AIS active hours",
+      "group": "fishing pressure",
+      "units": "h",
+      "temporal_support": "annual/static release"
+    },
+    {
+      "id": "R86",
+      "canonical": "gfw_vessel_class",
+      "long_name": "AIS/GFW vessel class",
+      "group": "fishing pressure",
+      "units": "category",
+      "temporal_support": "static"
+    },
+    {
+      "id": "R87",
+      "canonical": "gfw_vessel_length",
+      "long_name": "Vessel length",
+      "group": "fishing pressure",
+      "units": "m",
+      "temporal_support": "static"
+    },
+    {
+      "id": "R88",
+      "canonical": "gfw_engine_power",
+      "long_name": "Engine power",
+      "group": "fishing pressure",
+      "units": "kW",
+      "temporal_support": "static"
+    },
+    {
+      "id": "R89",
+      "canonical": "gfw_tonnage",
+      "long_name": "Vessel tonnage",
+      "group": "fishing pressure",
+      "units": "GT",
+      "temporal_support": "static"
+    },
+    {
+      "id": "R90",
+      "canonical": "eez_membership",
+      "long_name": "Bangladesh EEZ membership",
+      "group": "spatial",
+      "units": "boolean",
+      "temporal_support": "static"
+    },
+    {
+      "id": "R91",
+      "canonical": "major_ground_membership",
+      "long_name": "Major fishing-ground membership",
+      "group": "spatial",
+      "units": "boolean/category",
+      "temporal_support": "static"
+    },
+    {
+      "id": "R92",
+      "canonical": "mhw_corals_context",
+      "long_name": "Coral thermal context",
+      "group": "thermal stress",
+      "units": "mixed",
+      "temporal_support": "monthly"
+    },
+    {
+      "id": "R93",
+      "canonical": "significant_wave_height",
+      "long_name": "Significant wave height",
+      "group": "safety",
+      "units": "m",
+      "temporal_support": "3-hourly"
+    },
+    {
+      "id": "R94",
+      "canonical": "maximum_wave_height",
+      "long_name": "Maximum wave height",
+      "group": "safety",
+      "units": "m",
+      "temporal_support": "3-hourly"
+    },
+    {
+      "id": "R95",
+      "canonical": "mean_wave_period",
+      "long_name": "Mean wave period",
+      "group": "safety",
+      "units": "s",
+      "temporal_support": "3-hourly"
+    },
+    {
+      "id": "R96",
+      "canonical": "peak_wave_period",
+      "long_name": "Peak wave period",
+      "group": "safety",
+      "units": "s",
+      "temporal_support": "3-hourly"
+    },
+    {
+      "id": "R97",
+      "canonical": "wave_direction",
+      "long_name": "Mean wave direction",
+      "group": "safety",
+      "units": "degrees",
+      "temporal_support": "3-hourly"
+    },
+    {
+      "id": "R98",
+      "canonical": "swell_height",
+      "long_name": "Primary/secondary swell height",
+      "group": "safety",
+      "units": "m",
+      "temporal_support": "3-hourly"
+    },
+    {
+      "id": "R99",
+      "canonical": "swell_direction",
+      "long_name": "Swell direction",
+      "group": "safety",
+      "units": "degrees",
+      "temporal_support": "3-hourly"
+    },
+    {
+      "id": "R100",
+      "canonical": "stokes_u",
+      "long_name": "Eastward Stokes drift",
+      "group": "safety",
+      "units": "m s-1",
+      "temporal_support": "3-hourly"
+    },
+    {
+      "id": "R101",
+      "canonical": "stokes_v",
+      "long_name": "Northward Stokes drift",
+      "group": "safety",
+      "units": "m s-1",
+      "temporal_support": "3-hourly"
+    },
+    {
+      "id": "R102",
+      "canonical": "mpa_closure_flag",
+      "long_name": "MPA/closure restriction",
+      "group": "sustainability",
+      "units": "boolean",
+      "temporal_support": "date-aware"
+    },
+    {
+      "id": "R103",
+      "canonical": "hilsa_sanctuary_flag",
+      "long_name": "Hilsa sanctuary restriction",
+      "group": "sustainability",
+      "units": "boolean",
+      "temporal_support": "date-aware"
+    },
+    {
+      "id": "R104",
+      "canonical": "spawning_nursery_flag",
+      "long_name": "Spawning/nursery restriction",
+      "group": "sustainability",
+      "units": "boolean",
+      "temporal_support": "seasonal"
+    },
+    {
+      "id": "R105",
+      "canonical": "official_marine_warning",
+      "long_name": "Official marine/cyclone warning",
+      "group": "safety",
+      "units": "category",
+      "temporal_support": "operational"
+    },
+    {
+      "id": "R106",
+      "canonical": "vessel_capability",
+      "long_name": "Vessel seaworthiness/capability",
+      "group": "safety",
+      "units": "category",
+      "temporal_support": "vessel"
+    }
+  ],
+  "variables_derived": [
+    {
+      "id": "D01",
+      "canonical": "sst_anom",
+      "long_name": "SST anomaly",
+      "units": "degC",
+      "definition": "monthly climatology anomaly",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D02",
+      "canonical": "chlorophyll_anom",
+      "long_name": "Chlorophyll anomaly",
+      "units": "mg m-3",
+      "definition": "monthly climatology anomaly",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D03",
+      "canonical": "npp_anom",
+      "long_name": "NPP anomaly",
+      "units": "product-native",
+      "definition": "monthly climatology anomaly",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D04",
+      "canonical": "sss_anom",
+      "long_name": "SSS anomaly",
+      "units": "PSU",
+      "definition": "monthly climatology anomaly",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D05",
+      "canonical": "oxygen_anom",
+      "long_name": "Oxygen anomaly",
+      "units": "mmol m-3",
+      "definition": "monthly climatology anomaly",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D06",
+      "canonical": "pH_anom",
+      "long_name": "pH anomaly",
+      "units": "dimensionless",
+      "definition": "monthly climatology anomaly",
+      "temporal_support": "monthly support"
+    },
+    {
+      "id": "D07",
+      "canonical": "nitrate_anom",
+      "long_name": "Nitrate anomaly",
+      "units": "mmol m-3",
+      "definition": "monthly climatology anomaly",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D08",
+      "canonical": "phosphate_anom",
+      "long_name": "Phosphate anomaly",
+      "units": "mmol m-3",
+      "definition": "monthly climatology anomaly",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D09",
+      "canonical": "silicate_anom",
+      "long_name": "Silicate anomaly",
+      "units": "mmol m-3",
+      "definition": "monthly climatology anomaly",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D10",
+      "canonical": "mld_anom",
+      "long_name": "MLD anomaly",
+      "units": "m",
+      "definition": "monthly climatology anomaly",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D11",
+      "canonical": "ssh_anom",
+      "long_name": "SSH anomaly",
+      "units": "m",
+      "definition": "monthly climatology anomaly",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D12",
+      "canonical": "par_anom",
+      "long_name": "PAR anomaly",
+      "units": "product-native",
+      "definition": "monthly climatology anomaly",
+      "temporal_support": "weekly"
+    },
+    {
+      "id": "D13",
+      "canonical": "poc_anom",
+      "long_name": "POC anomaly",
+      "units": "product-native",
+      "definition": "monthly climatology anomaly",
+      "temporal_support": "weekly"
+    },
+    {
+      "id": "D14",
+      "canonical": "kd490_anom",
+      "long_name": "Kd490 anomaly",
+      "units": "m-1",
+      "definition": "monthly climatology anomaly",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D15",
+      "canonical": "bbp_anom",
+      "long_name": "BBP anomaly",
+      "units": "m-1",
+      "definition": "monthly climatology anomaly",
+      "temporal_support": "weekly"
+    },
+    {
+      "id": "D16",
+      "canonical": "bottom_temperature_anom",
+      "long_name": "Bottom-temperature anomaly",
+      "units": "degC",
+      "definition": "monthly climatology anomaly",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D17",
+      "canonical": "river_discharge_anom",
+      "long_name": "River-discharge anomaly",
+      "units": "m3 s-1",
+      "definition": "monthly climatology anomaly",
+      "temporal_support": "when supplied"
+    },
+    {
+      "id": "D18",
+      "canonical": "precipitation_anom",
+      "long_name": "Precipitation anomaly",
+      "units": "mm day-1",
+      "definition": "monthly climatology anomaly",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D19",
+      "canonical": "evaporation_anom",
+      "long_name": "Evaporation anomaly",
+      "units": "mm day-1",
+      "definition": "monthly climatology anomaly",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D20",
+      "canonical": "aod550_anom",
+      "long_name": "AOD anomaly",
+      "units": "dimensionless",
+      "definition": "monthly climatology anomaly",
+      "temporal_support": "monthly"
+    },
+    {
+      "id": "D21",
+      "canonical": "sst_front_strength",
+      "long_name": "SST horizontal gradient magnitude",
+      "units": "degC km-1",
+      "definition": "native-grid metric gradient",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D22",
+      "canonical": "chlorophyll_front_strength",
+      "long_name": "Chlorophyll horizontal gradient magnitude",
+      "units": "mg m-3 km-1",
+      "definition": "native-grid metric gradient",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D23",
+      "canonical": "sss_front_strength",
+      "long_name": "SSS horizontal gradient magnitude",
+      "units": "PSU km-1",
+      "definition": "native-grid metric gradient",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D24",
+      "canonical": "oxygen_front_strength",
+      "long_name": "Oxygen horizontal gradient magnitude",
+      "units": "mmol m-3 km-1",
+      "definition": "native-grid metric gradient",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D25",
+      "canonical": "npp_front_strength",
+      "long_name": "NPP horizontal gradient magnitude",
+      "units": "native per km",
+      "definition": "native-grid metric gradient",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D26",
+      "canonical": "front_occurrence",
+      "long_name": "Front occurrence flag",
+      "units": "boolean",
+      "definition": "threshold after training-period calibration",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D27",
+      "canonical": "front_persistence",
+      "long_name": "Front persistence/frequency",
+      "units": "fraction",
+      "definition": "rolling occurrence fraction",
+      "temporal_support": "weekly"
+    },
+    {
+      "id": "D28",
+      "canonical": "sst_chl_cofront",
+      "long_name": "SST–chlorophyll front co-location",
+      "units": "boolean",
+      "definition": "joint front criterion",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D29",
+      "canonical": "current_speed",
+      "long_name": "Surface current speed",
+      "units": "m s-1",
+      "definition": "sqrt(u^2+v^2)",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D30",
+      "canonical": "current_direction",
+      "long_name": "Current direction toward, clockwise from north",
+      "units": "degrees",
+      "definition": "atan2(u,v)",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D31",
+      "canonical": "current_divergence",
+      "long_name": "Horizontal current divergence",
+      "units": "s-1",
+      "definition": "du/dx+dv/dy",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D32",
+      "canonical": "surface_convergence",
+      "long_name": "Positive convergence",
+      "units": "s-1",
+      "definition": "max(0,-divergence)",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D33",
+      "canonical": "relative_vorticity",
+      "long_name": "Relative vorticity",
+      "units": "s-1",
+      "definition": "dv/dx-du/dy",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D34",
+      "canonical": "eke",
+      "long_name": "Eddy kinetic energy",
+      "units": "m2 s-2",
+      "definition": "0.5*(u_prime^2+v_prime^2)",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D35",
+      "canonical": "surface_current_anom",
+      "long_name": "Current-speed anomaly",
+      "units": "m s-1",
+      "definition": "monthly climatology anomaly",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D36",
+      "canonical": "vertical_current_shear",
+      "long_name": "Vertical current shear",
+      "units": "s-1",
+      "definition": "sqrt((du/dz)^2+(dv/dz)^2)",
+      "temporal_support": "weekly"
+    },
+    {
+      "id": "D37",
+      "canonical": "wind_speed",
+      "long_name": "Wind speed",
+      "units": "m s-1",
+      "definition": "sqrt(U10^2+V10^2)",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D38",
+      "canonical": "wind_speed_anom",
+      "long_name": "Wind-speed anomaly",
+      "units": "m s-1",
+      "definition": "monthly climatology anomaly",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D39",
+      "canonical": "wind_stress_magnitude",
+      "long_name": "Wind-stress magnitude",
+      "units": "N m-2",
+      "definition": "sqrt(taux^2+tauy^2)",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D40",
+      "canonical": "wind_stress_curl",
+      "long_name": "Wind-stress curl",
+      "units": "N m-3",
+      "definition": "dtauy/dx-dtaux/dy",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D41",
+      "canonical": "ekman_pumping",
+      "long_name": "Ekman pumping velocity",
+      "units": "m s-1",
+      "definition": "curl(tau/f)/rho0",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D42",
+      "canonical": "upwelling_class",
+      "long_name": "Upwelling/downwelling class",
+      "units": "category",
+      "definition": "sign(ekman_pumping)",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D43",
+      "canonical": "sigma0",
+      "long_name": "Potential density anomaly sigma0",
+      "units": "kg m-3",
+      "definition": "TEOS-10 GSW",
+      "temporal_support": "weekly profile"
+    },
+    {
+      "id": "D44",
+      "canonical": "n2_mean_upper",
+      "long_name": "Upper-ocean Brunt–Vaisala N2",
+      "units": "s-2",
+      "definition": "TEOS-10 gsw.Nsquared",
+      "temporal_support": "weekly profile"
+    },
+    {
+      "id": "D45",
+      "canonical": "mld_density",
+      "long_name": "Density-defined MLD",
+      "units": "m",
+      "definition": "delta sigma0=0.03 from 10 m",
+      "temporal_support": "weekly profile"
+    },
+    {
+      "id": "D46",
+      "canonical": "ild_temperature",
+      "long_name": "Isothermal layer depth",
+      "units": "m",
+      "definition": "delta T=0.2C from 10 m",
+      "temporal_support": "weekly profile"
+    },
+    {
+      "id": "D47",
+      "canonical": "barrier_layer_thickness",
+      "long_name": "Barrier-layer thickness",
+      "units": "m",
+      "definition": "max(0,ILD-MLD)",
+      "temporal_support": "weekly profile"
+    },
+    {
+      "id": "D48",
+      "canonical": "potential_energy_anomaly",
+      "long_name": "Potential energy anomaly",
+      "units": "J m-3",
+      "definition": "g/H integral((rho_bar-rho)z dz)",
+      "temporal_support": "weekly profile"
+    },
+    {
+      "id": "D49",
+      "canonical": "thermocline_depth",
+      "long_name": "Thermocline depth",
+      "units": "m",
+      "definition": "depth of maximum |dCT/dz|",
+      "temporal_support": "weekly profile"
+    },
+    {
+      "id": "D50",
+      "canonical": "thermocline_temperature",
+      "long_name": "Temperature at thermocline",
+      "units": "degC",
+      "definition": "CT at thermocline depth",
+      "temporal_support": "weekly profile"
+    },
+    {
+      "id": "D51",
+      "canonical": "max_vertical_temperature_gradient",
+      "long_name": "Maximum vertical T gradient",
+      "units": "degC m-1",
+      "definition": "max |dCT/dz|",
+      "temporal_support": "weekly profile"
+    },
+    {
+      "id": "D52",
+      "canonical": "upper_ocean_heat_content",
+      "long_name": "Upper-ocean heat-content proxy",
+      "units": "MJ m-2",
+      "definition": "integral rho*Cp*CT dz",
+      "temporal_support": "weekly profile"
+    },
+    {
+      "id": "D53",
+      "canonical": "vertical_oxygen_gradient",
+      "long_name": "Upper-ocean O2 gradient",
+      "units": "mmol m-4",
+      "definition": "dO2/dz",
+      "temporal_support": "weekly profile"
+    },
+    {
+      "id": "D54",
+      "canonical": "deep_chl_max_depth",
+      "long_name": "Deep/vertical chlorophyll maximum depth",
+      "units": "m",
+      "definition": "depth of max chlorophyll",
+      "temporal_support": "weekly if resolved"
+    },
+    {
+      "id": "D55",
+      "canonical": "surface_subsurface_temp_difference",
+      "long_name": "Surface minus 50-m temperature",
+      "units": "degC",
+      "definition": "Tsurface-T50",
+      "temporal_support": "weekly profile"
+    },
+    {
+      "id": "D56",
+      "canonical": "freshwater_plume_flag_31",
+      "long_name": "Freshwater plume flag SSS<31",
+      "units": "boolean",
+      "definition": "threshold + sensitivity",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D57",
+      "canonical": "freshwater_plume_frequency",
+      "long_name": "Freshwater plume frequency",
+      "units": "fraction",
+      "definition": "rolling/seasonal flag frequency",
+      "temporal_support": "weekly/seasonal"
+    },
+    {
+      "id": "D58",
+      "canonical": "p_minus_e",
+      "long_name": "Precipitation minus evaporation",
+      "units": "mm day-1",
+      "definition": "P-E",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D59",
+      "canonical": "runoff_total",
+      "long_name": "Total runoff",
+      "units": "mm day-1",
+      "definition": "surface+subsurface runoff",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D60",
+      "canonical": "river_discharge_anom2",
+      "long_name": "River-discharge anomaly",
+      "units": "m3 s-1",
+      "definition": "fixed-baseline anomaly",
+      "temporal_support": "when supplied"
+    },
+    {
+      "id": "D61",
+      "canonical": "distance_to_river_mouth",
+      "long_name": "Distance to major river outlet",
+      "units": "km",
+      "definition": "geodesic distance",
+      "temporal_support": "static"
+    },
+    {
+      "id": "D62",
+      "canonical": "oxygen_solubility",
+      "long_name": "O2 equilibrium solubility",
+      "units": "umol kg-1",
+      "definition": "Garcia & Gordon via GSW",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D63",
+      "canonical": "oxygen_saturation_pct",
+      "long_name": "O2 saturation",
+      "units": "percent",
+      "definition": "100*O2/O2sol",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D64",
+      "canonical": "aou",
+      "long_name": "Apparent oxygen utilization",
+      "units": "umol kg-1",
+      "definition": "O2sol-O2obs",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D65",
+      "canonical": "n_to_p_molar",
+      "long_name": "N:P molar ratio",
+      "units": "mol mol-1",
+      "definition": "NO3/PO4 after unit harmonization",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D66",
+      "canonical": "si_to_n_molar",
+      "long_name": "Si:N molar ratio",
+      "units": "mol mol-1",
+      "definition": "Si/NO3 after unit harmonization",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D67",
+      "canonical": "zeu_to_mld",
+      "long_name": "Euphotic-to-mixed-layer ratio",
+      "units": "dimensionless",
+      "definition": "Zeu/MLD",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D68",
+      "canonical": "mhw_occurrence",
+      "long_name": "Marine heatwave occurrence",
+      "units": "boolean",
+      "definition": "Hobday et al. 2016",
+      "temporal_support": "daily"
+    },
+    {
+      "id": "D69",
+      "canonical": "mhw_days",
+      "long_name": "MHW days",
+      "units": "days",
+      "definition": "event summary",
+      "temporal_support": "annual/seasonal"
+    },
+    {
+      "id": "D70",
+      "canonical": "mhw_frequency",
+      "long_name": "MHW event frequency",
+      "units": "events",
+      "definition": "event summary",
+      "temporal_support": "annual/seasonal"
+    },
+    {
+      "id": "D71",
+      "canonical": "mhw_mean_intensity",
+      "long_name": "MHW mean intensity",
+      "units": "degC",
+      "definition": "event summary",
+      "temporal_support": "event"
+    },
+    {
+      "id": "D72",
+      "canonical": "mhw_max_intensity",
+      "long_name": "MHW maximum intensity",
+      "units": "degC",
+      "definition": "event summary",
+      "temporal_support": "event"
+    },
+    {
+      "id": "D73",
+      "canonical": "mhw_cumulative_intensity",
+      "long_name": "MHW cumulative intensity",
+      "units": "degC day",
+      "definition": "event summary",
+      "temporal_support": "event"
+    },
+    {
+      "id": "D74",
+      "canonical": "mhw_duration",
+      "long_name": "MHW duration",
+      "units": "days",
+      "definition": "event summary",
+      "temporal_support": "event"
+    },
+    {
+      "id": "D75",
+      "canonical": "sst_persistence",
+      "long_name": "SST positive-anomaly persistence",
+      "units": "fraction",
+      "definition": "preceding-window fraction",
+      "temporal_support": "weekly"
+    },
+    {
+      "id": "D76",
+      "canonical": "sss_persistence",
+      "long_name": "SSS anomaly persistence",
+      "units": "fraction",
+      "definition": "preceding-window fraction",
+      "temporal_support": "weekly"
+    },
+    {
+      "id": "D77",
+      "canonical": "chlorophyll_persistence",
+      "long_name": "Chlorophyll anomaly persistence",
+      "units": "fraction",
+      "definition": "preceding-window fraction",
+      "temporal_support": "weekly"
+    },
+    {
+      "id": "D78",
+      "canonical": "npp_persistence",
+      "long_name": "NPP anomaly persistence",
+      "units": "fraction",
+      "definition": "preceding-window fraction",
+      "temporal_support": "weekly"
+    },
+    {
+      "id": "D79",
+      "canonical": "frontal_persistence",
+      "long_name": "Front persistence",
+      "units": "fraction",
+      "definition": "preceding-window fraction",
+      "temporal_support": "weekly"
+    },
+    {
+      "id": "D80",
+      "canonical": "depth",
+      "long_name": "Positive ocean depth",
+      "units": "m",
+      "definition": "-GEBCO elevation",
+      "temporal_support": "static"
+    },
+    {
+      "id": "D81",
+      "canonical": "bathymetric_slope",
+      "long_name": "Bathymetric slope",
+      "units": "m km-1",
+      "definition": "native-grid metric gradient",
+      "temporal_support": "static"
+    },
+    {
+      "id": "D82",
+      "canonical": "distance_to_shelf_break",
+      "long_name": "Distance to fixed shelf-break contour",
+      "units": "km",
+      "definition": "geodesic/projected distance",
+      "temporal_support": "static"
+    },
+    {
+      "id": "D83",
+      "canonical": "distance_to_coast",
+      "long_name": "Distance to coastline",
+      "units": "km",
+      "definition": "geodesic/projected distance",
+      "temporal_support": "static"
+    },
+    {
+      "id": "D84",
+      "canonical": "depth_class",
+      "long_name": "Depth class",
+      "units": "category",
+      "definition": "a-priori bins",
+      "temporal_support": "static"
+    },
+    {
+      "id": "D85",
+      "canonical": "bathymetric_rugosity",
+      "long_name": "Bathymetric roughness/rugosity",
+      "units": "m",
+      "definition": "local SD/range",
+      "temporal_support": "static"
+    },
+    {
+      "id": "D86",
+      "canonical": "cpue_standardized",
+      "long_name": "Standardized species CPUE",
+      "units": "model-specific",
+      "definition": "catch/gear-specific effort",
+      "temporal_support": "event/model"
+    },
+    {
+      "id": "D87",
+      "canonical": "high_catch_occurrence",
+      "long_name": "High-catch occurrence",
+      "units": "boolean",
+      "definition": "species-season empirical threshold",
+      "temporal_support": "event"
+    },
+    {
+      "id": "D88",
+      "canonical": "species_occurrence",
+      "long_name": "Species occurrence",
+      "units": "boolean",
+      "definition": "verified event",
+      "temporal_support": "event"
+    },
+    {
+      "id": "D89",
+      "canonical": "species_richness",
+      "long_name": "Species richness",
+      "units": "count",
+      "definition": "unique species per station-time",
+      "temporal_support": "weekly"
+    },
+    {
+      "id": "D90",
+      "canonical": "fishing_effort_density",
+      "long_name": "Fishing effort density",
+      "units": "h km-2 time-1",
+      "definition": "GFW or survey",
+      "temporal_support": "when spatial effort available"
+    },
+    {
+      "id": "D91",
+      "canonical": "cpue_abundance_proxy",
+      "long_name": "Effort-standardized abundance proxy",
+      "units": "model-specific",
+      "definition": "standardized CPUE",
+      "temporal_support": "model"
+    },
+    {
+      "id": "D92",
+      "canonical": "species_habitat_probability",
+      "long_name": "Species habitat/fishability probability",
+      "units": "0-1",
+      "definition": "GAM/GLMM/GeoAI prediction",
+      "temporal_support": "model output"
+    },
+    {
+      "id": "D93",
+      "canonical": "species_cog_easting",
+      "long_name": "Species centre of gravity easting",
+      "units": "m",
+      "definition": "model-based COG",
+      "temporal_support": "annual/seasonal"
+    },
+    {
+      "id": "D94",
+      "canonical": "species_cog_northing",
+      "long_name": "Species centre of gravity northing",
+      "units": "m",
+      "definition": "model-based COG",
+      "temporal_support": "annual/seasonal"
+    },
+    {
+      "id": "D95",
+      "canonical": "distribution_shift_distance",
+      "long_name": "Distribution shift distance",
+      "units": "km",
+      "definition": "COG-to-COG geodesic",
+      "temporal_support": "annual/seasonal"
+    },
+    {
+      "id": "D96",
+      "canonical": "distribution_shift_bearing",
+      "long_name": "Distribution shift bearing",
+      "units": "degrees",
+      "definition": "COG-to-COG geodesic",
+      "temporal_support": "annual/seasonal"
+    },
+    {
+      "id": "D97",
+      "canonical": "effective_area_occupied",
+      "long_name": "Effective area occupied",
+      "units": "km2",
+      "definition": "model-based distribution",
+      "temporal_support": "annual/seasonal"
+    },
+    {
+      "id": "D98",
+      "canonical": "range_boundary",
+      "long_name": "Species range boundary",
+      "units": "geometry",
+      "definition": "model threshold/quantile",
+      "temporal_support": "annual/seasonal"
+    },
+    {
+      "id": "D99",
+      "canonical": "hotspot_persistence",
+      "long_name": "Species hotspot persistence",
+      "units": "fraction",
+      "definition": "model-based hotspot frequency",
+      "temporal_support": "annual/seasonal"
+    }
+  ],
+  "app_variables": {
+    "sst": {
+      "unit": "degC",
+      "provider": "CMEMS thetao (surface)",
+      "source_dataset": "GLOBAL_ANALYSISFORECAST_PHY_001_024"
+    },
+    "sss": {
+      "unit": "PSU",
+      "provider": "CMEMS so (surface)"
+    },
+    "ssh": {
+      "unit": "m",
+      "provider": "CMEMS zos"
+    },
+    "mld_product": {
+      "unit": "m",
+      "provider": "CMEMS mlotst"
+    },
+    "chlorophyll": {
+      "unit": "mg m-3",
+      "provider": "CMEMS chl (surface)",
+      "source_dataset": "GLOBAL_ANALYSISFORECAST_BGC_001_028"
+    },
+    "npp": {
+      "unit": "mg m-3 d-1",
+      "provider": "CMEMS nppv (surface)"
+    },
+    "oxygen": {
+      "unit": "mmol m-3",
+      "provider": "CMEMS o2 (surface)"
+    },
+    "nitrate": {
+      "unit": "mmol m-3",
+      "provider": "CMEMS no3"
+    },
+    "phosphate": {
+      "unit": "mmol m-3",
+      "provider": "CMEMS po4"
+    },
+    "silicate": {
+      "unit": "mmol m-3",
+      "provider": "CMEMS si"
+    },
+    "pH": {
+      "unit": "1",
+      "provider": "CMEMS ph"
+    },
+    "kd490": {
+      "unit": "m-1",
+      "provider": "CMEMS kd490 (optics product)"
+    },
+    "u_surface": {
+      "unit": "m s-1",
+      "provider": "CMEMS uo"
+    },
+    "v_surface": {
+      "unit": "m s-1",
+      "provider": "CMEMS vo"
+    },
+    "wave_height": {
+      "unit": "m",
+      "provider": "Open-Meteo Marine wave_height"
+    },
+    "wave_period": {
+      "unit": "s",
+      "provider": "Open-Meteo Marine wave_period"
+    },
+    "wind_speed_10m": {
+      "unit": "kn",
+      "provider": "Open-Meteo wind_speed_10m (wind_speed_unit=kn)"
+    },
+    "wind_gusts_10m": {
+      "unit": "kn",
+      "provider": "Open-Meteo wind_gusts_10m"
+    },
+    "visibility": {
+      "unit": "m",
+      "provider": "Open-Meteo visibility"
+    },
+    "weather_code": {
+      "unit": "WMO code",
+      "provider": "Open-Meteo weather_code (95, 96, 99 = thunderstorm)"
+    }
+  },
+  "source": "Jelebondhu_Thesis_Parameters_Summary_Lists.docx",
+  "note": "Canonical names and units follow the thesis dictionary (oxygen/nutrients in mmol m-3, chlorophyll in mg m-3, temperature in degC). Provider dataset IDs are in source_registry.json and must be re-verified against the CMEMS catalogue."
+}

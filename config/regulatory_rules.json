@@ -1,0 +1,71 @@
+{
+  "schema": "regulatory_rules/1",
+  "rules_version": "rules-v3.0.0-2026",
+  "kappa_U": 0.5,
+  "eps_km": 3.9,
+  "d_buf_km": 5.0,
+  "u_class_cut": 0.7,
+  "n_ref": "not used (no users: u_crowd = 1)",
+  "k_anonymity": 5,
+  "mpa_registry": {
+    "MPA_SONG": {
+      "name": "Swatch of No Ground MPA",
+      "verified": false,
+      "status": "CANDIDATE — boundary not verified against the gazette; NOT a legal exclusion"
+    },
+    "MPA_STMARTIN": {
+      "name": "Saint Martin's Island MPA",
+      "verified": false,
+      "status": "CANDIDATE — boundary not verified against the gazette; NOT a legal exclusion"
+    },
+    "MPA_NIJHUM": {
+      "name": "Nijhum Dwip MPA",
+      "verified": false,
+      "status": "CANDIDATE — boundary not verified against the gazette; NOT a legal exclusion"
+    },
+    "MPA_NAF": {
+      "name": "Naf MPA",
+      "verified": false,
+      "status": "CANDIDATE — boundary not verified against the gazette; NOT a legal exclusion"
+    },
+    "MPA_RESERVE_MG_SP": {
+      "name": "Middle Ground and South Patches reserve",
+      "verified": false,
+      "status": "CANDIDATE — boundary not verified against the gazette; NOT a legal exclusion"
+    },
+    "MPA_KUAKATA": {
+      "name": "Kuakata MPA (2026)",
+      "verified": false,
+      "status": "CANDIDATE — boundary not verified against the gazette; NOT a legal exclusion"
+    },
+    "MPA_SALIMPUR": {
+      "name": "Salimpur MPA (2026)",
+      "verified": false,
+      "status": "CANDIDATE — boundary not verified against the gazette; NOT a legal exclusion"
+    }
+  },
+  "ifa": {
+    "layer": "project layer (~40 m contour)",
+    "boundary_verified": false,
+    "use": "spatial tag and nearshore/deep-sea classification only"
+  },
+  "fishing_grounds": {
+    "layer": "four rectangular traditional grounds",
+    "use": "spatial tags only, never exclusions"
+  },
+  "landing_stations": {
+    "verified": false,
+    "note": "coordinates supplied, not field-verified; used for return-time margins only"
+  },
+  "declared_profile": {
+    "target": null,
+    "gear": null,
+    "note": "static advisory is computed for an UNDECLARED trip; species/gear-specific rules give UNKNOWN until declared"
+  },
+  "soft_terms": {
+    "u_crowd": "1 (no users)",
+    "u_life": "1 (life-stage layer not supplied; logged)",
+    "u_buf": "distance to VERIFIED MPAs only"
+  },
+  "how_to_verify_an_mpa": "Compare the polygon with the official gazette, set the id to true in MPA_VERIFIED (Notebook 1 cell 1.0) and in this file, then re-run Notebooks 1–2."
+}

@@ -1,0 +1,37 @@
+{
+ "run_utc": "2026-11-30T19:01:24Z",
+ "mode": "DEMO",
+ "status": "OK",
+ "products": [
+  {
+   "id": "demo",
+   "status": "OK"
+  }
+ ],
+ "note": "",
+ "variables": [
+  "sst",
+  "sss",
+  "ssh",
+  "mld_product",
+  "u_surface",
+  "v_surface",
+  "chlorophyll",
+  "npp",
+  "oxygen",
+  "nitrate",
+  "phosphate",
+  "silicate",
+  "pH",
+  "kd490"
+ ],
+ "missing": [],
+ "valid_times": [
+  "2026-11-29T12:00:00Z",
+  "2026-11-30T12:00:00Z",
+  "2026-12-01T12:00:00Z",
+  "2026-12-02T12:00:00Z",
+  "2026-12-03T12:00:00Z",
+  "2026-12-04T12:00:00Z"
+ ]
+}
