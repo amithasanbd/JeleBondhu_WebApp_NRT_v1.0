@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software or its data products, please cite it as below."
+title: "JeleBondhu: a GeoAI-driven digital twin ocean framework for climate-smart sustainable fishing advisory and forecasting in the Bay of Bengal"
+type: software
+version: "1.0.0"
+date-released: "2026-11-30"
+authors:
+  - family-names: "Alam"
+    given-names: "Nawshin"
+    affiliation: "Bangladesh Maritime University, Dhaka"
+repository-code: "https://github.com/YOUR-GITHUB-USERNAME/JeleBondhu"
+license: MIT
+keywords:
+  - Bay of Bengal
+  - potential fishing zone
+  - digital twin ocean
+  - fisheries advisory
+  - marine safety
+abstract: "Near-real-time advisory prototype that combines a frozen potential-fishing-zone index (PAI), a marine-safety filter, a regulatory/sustainability filter and a Bangla-first mobile interface. Research prototype; not an operational warning service."

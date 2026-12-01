@@ -1,0 +1,10 @@
+# JeleBondhu backend (GitHub Actions, Python 3.11)
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+xarray>=2024.1
+netCDF4>=1.6
+pyarrow>=14
+pytest>=8
+copernicusmarine>=2.0      # Copernicus Marine Toolbox (needs free CMEMS credentials as GitHub secrets)
+gTTS>=2.5                  # optional: only used by `python -m backend.generate_audio_messages --synthesize`
