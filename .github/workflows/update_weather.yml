@@ -1,0 +1,38 @@
+name: Update marine weather (Open-Meteo)
+on:
+  schedule:
+    - cron: "15 */6 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: jelebondhu-data          # one data-writing workflow at a time: two jobs can never push at once
+  cancel-in-progress: false
+env:
+  PYTHONUNBUFFERED: "1"
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Download marine weather
+        run: python -m backend.ingest_weather
+      - name: Keep the cache on the data-cache branch (one commit, history never grows)
+        run: |
+          set -e
+          URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          rm -rf /tmp/dc
+          git clone --depth 1 --branch data-cache "$URL" /tmp/dc 2>/dev/null || { git init -q /tmp/dc && git -C /tmp/dc checkout -q --orphan data-cache; }
+          cp data_cache/weather_forecast.json data_cache/weather_ingest_status.json /tmp/dc/
+          cd /tmp/dc
+          git config user.name "jelebondhu-bot"; git config user.email "jelebondhu-bot@users.noreply.github.com"
+          git add -A
+          if git rev-parse -q --verify HEAD >/dev/null; then git commit -q --amend -m "cache $(date -u +%Y-%m-%dT%H:%MZ)"; else git commit -q -m "cache"; fi
+          git push -q --force "$URL" HEAD:data-cache

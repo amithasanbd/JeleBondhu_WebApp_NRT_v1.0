@@ -1,0 +1,57 @@
+name: DEMO refresh (manual, for demonstrations only)
+# Builds a clearly labelled DEMO advisory from the 1996-2022 monthly means, with no network and no credentials, so the site is not empty or expired
+# while the live sources are being set up or during a presentation. The yellow DEMO banner is shown; DEMO is never presented as a forecast.
+# It does NOT run on a schedule. The first successful live run replaces it. A DEMO advisory expires after 9 hours like any other.
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: jelebondhu-data
+  cancel-in-progress: false
+env:
+  PYTHONUNBUFFERED: "1"
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Start from an empty cache folder
+        run: rm -rf data_cache && mkdir -p data_cache
+      - name: Build the DEMO inputs and run Filters 1-3 and the decision engine
+        run: |
+          python -m backend.ingest_ocean --demo
+          python -m backend.ingest_weather --demo
+          python -m backend.ingest_bmd --demo
+          python -m backend.ingest_regulations
+          python -m backend.harmonize
+          python -m backend.quality_control
+          python -m backend.filter1_pai
+          python -m backend.filter2_safety
+          python -m backend.filter3_sustainability
+          python -m backend.trip_windows
+          python -m backend.decision_engine
+          python -m backend.generate_audio_messages
+      - name: Tests
+        run: python -m pytest -q tests
+      - name: Publish as DEMO (labelled)
+        run: python -m backend.publish --demo
+      - name: Commit published data (rebase retry)
+        run: |
+          git config user.name "jelebondhu-bot"
+          git config user.email "jelebondhu-bot@users.noreply.github.com"
+          git add docs/data
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "DEMO refresh $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "${{ github.ref_name }}" && git push origin "HEAD:${{ github.ref_name }}" && exit 0
+            echo "push retry $i"; sleep $((i * 5))
+          done
+          echo "push failed after retries"; exit 1

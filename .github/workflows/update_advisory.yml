@@ -1,0 +1,76 @@
+name: Update advisory (Filters 1-3 and publication)
+on:
+  schedule:
+    - cron: "50 */6 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: jelebondhu-data          # one data-writing workflow at a time: two jobs can never push at once
+  cancel-in-progress: false
+env:
+  PYTHONUNBUFFERED: "1"
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Restore ocean and weather caches
+        run: |
+          URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          rm -rf /tmp/dc data_cache; mkdir -p data_cache            # start empty: an old cache file committed by mistake must never win over the data-cache branch
+          if git clone -q --depth 1 --branch data-cache "$URL" /tmp/dc 2>/dev/null; then cp -f /tmp/dc/* data_cache/ 2>/dev/null || true; fi
+          ls -la data_cache || true
+      - name: Refresh any input that is older than its limit
+        env:
+          COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
+          COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
+        run: |
+          age() { python - "$1" <<'PY'
+          import json, sys, datetime as d
+          try:
+              t = d.datetime.fromisoformat(json.load(open(sys.argv[1]))["run_utc"].replace("Z", "+00:00"))
+              print(int((d.datetime.now(d.timezone.utc) - t).total_seconds() / 3600))
+          except Exception:
+              print(9999)
+          PY
+          }
+          [ "$(age data_cache/ocean_ingest_status.json)" -gt 13 ] && python -m backend.ingest_ocean || true
+          [ "$(age data_cache/weather_ingest_status.json)" -gt 5 ] && python -m backend.ingest_weather || true
+          python -m backend.ingest_bmd
+          python -m backend.ingest_regulations
+      - name: Harmonise and quality control
+        run: |
+          python -m backend.harmonize
+          python -m backend.quality_control
+      - name: Filters 1, 2, 3, trip windows and decision
+        run: |
+          python -m backend.filter1_pai
+          python -m backend.filter2_safety
+          python -m backend.filter3_sustainability
+          python -m backend.trip_windows
+          python -m backend.decision_engine
+          python -m backend.generate_audio_messages
+      - name: Tests (publication runs only if they pass)
+        run: python -m pytest -q tests
+      - name: Publish (refuses on any failed check; the last good files stay online)
+        run: python -m backend.publish
+      - name: Commit published data (rebase retry)
+        run: |
+          git config user.name "jelebondhu-bot"
+          git config user.email "jelebondhu-bot@users.noreply.github.com"
+          git add docs/data
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "advisory: new run $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "${{ github.ref_name }}" && git push origin "HEAD:${{ github.ref_name }}" && exit 0
+            echo "push retry $i"; sleep $((i * 5))
+          done
+          echo "push failed after retries"; exit 1
