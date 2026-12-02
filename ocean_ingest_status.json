@@ -1,0 +1,128 @@
+{
+ "run_utc": "2026-12-06T10:51:28Z",
+ "mode": "NRT",
+ "status": "OK",
+ "products": [
+  {
+   "id": "thetao",
+   "dataset_id": "cmems_mod_glo_phy-thetao_anfc_0.083deg_P1D-m",
+   "status": "OK",
+   "error": null,
+   "n_times": 6,
+   "variables": [
+    "sst"
+   ]
+  },
+  {
+   "id": "so",
+   "dataset_id": "cmems_mod_glo_phy-so_anfc_0.083deg_P1D-m",
+   "status": "OK",
+   "error": null,
+   "n_times": 6,
+   "variables": [
+    "sss"
+   ]
+  },
+  {
+   "id": "cur",
+   "dataset_id": "cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m",
+   "status": "OK",
+   "error": null,
+   "n_times": 6,
+   "variables": [
+    "u_surface",
+    "v_surface"
+   ]
+  },
+  {
+   "id": "phys2d",
+   "dataset_id": "cmems_mod_glo_phy_anfc_0.083deg_P1D-m",
+   "status": "OK",
+   "error": null,
+   "n_times": 6,
+   "variables": [
+    "ssh",
+    "mld_product"
+   ]
+  },
+  {
+   "id": "bgc_bio",
+   "dataset_id": "cmems_mod_glo_bgc-bio_anfc_0.25deg_P1D-m",
+   "status": "OK",
+   "error": null,
+   "n_times": 6,
+   "variables": [
+    "npp",
+    "oxygen"
+   ]
+  },
+  {
+   "id": "bgc_pft",
+   "dataset_id": "cmems_mod_glo_bgc-pft_anfc_0.25deg_P1D-m",
+   "status": "OK",
+   "error": null,
+   "n_times": 6,
+   "variables": [
+    "chlorophyll"
+   ]
+  },
+  {
+   "id": "bgc_nut",
+   "dataset_id": "cmems_mod_glo_bgc-nut_anfc_0.25deg_P1D-m",
+   "status": "OK",
+   "error": null,
+   "n_times": 6,
+   "variables": [
+    "nitrate",
+    "phosphate",
+    "silicate"
+   ]
+  },
+  {
+   "id": "bgc_car",
+   "dataset_id": "cmems_mod_glo_bgc-car_anfc_0.25deg_P1D-m",
+   "status": "OK",
+   "error": null,
+   "n_times": 6,
+   "variables": [
+    "pH"
+   ]
+  },
+  {
+   "id": "optics",
+   "dataset_id": "cmems_mod_glo_bgc-optics_anfc_0.25deg_P1D-m",
+   "status": "OK",
+   "error": null,
+   "n_times": 6,
+   "variables": [
+    "kd490"
+   ]
+  }
+ ],
+ "note": "",
+ "variables": [
+  "sst",
+  "sss",
+  "ssh",
+  "mld_product",
+  "u_surface",
+  "v_surface",
+  "chlorophyll",
+  "npp",
+  "oxygen",
+  "nitrate",
+  "phosphate",
+  "silicate",
+  "pH",
+  "kd490"
+ ],
+ "missing": [],
+ "valid_times": [
+  "2026-12-05T12:00:00Z",
+  "2026-12-06T12:00:00Z",
+  "2026-12-07T12:00:00Z",
+  "2026-12-08T12:00:00Z",
+  "2026-12-09T12:00:00Z",
+  "2026-12-10T12:00:00Z"
+ ]
+}

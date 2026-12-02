@@ -1,0 +1,26 @@
+{
+ "run_utc": "2026-12-06T07:40:14Z",
+ "mode": "NRT",
+ "status": "PARTIAL",
+ "n_points": 263,
+ "note": "",
+ "report": {
+  "marine": "FAILED",
+  "weather": "OK",
+  "units": {},
+  "errors": [
+   "marine ecmwf_wam025 batch 0: unexpected speed unit 'undefined'",
+   "marine ncep_gfswave025 batch 0: unexpected speed unit 'undefined'",
+   "marine ecmwf_wam025 batch 50: unexpected speed unit 'undefined'",
+   "marine ncep_gfswave025 batch 50: unexpected speed unit 'undefined'",
+   "marine ecmwf_wam025 batch 100: unexpected speed unit 'undefined'",
+   "marine ncep_gfswave025 batch 100: unexpected speed unit 'undefined'",
+   "marine ecmwf_wam025 batch 150: unexpected speed unit 'undefined'",
+   "marine ncep_gfswave025 batch 150: unexpected speed unit 'undefined'",
+   "marine ecmwf_wam025 batch 200: unexpected speed unit 'undefined'",
+   "marine ncep_gfswave025 batch 200: unexpected speed unit 'undefined'",
+   "marine ecmwf_wam025 batch 250: unexpected speed unit 'undefined'",
+   "marine ncep_gfswave025 batch 250: unexpected speed unit 'undefined'"
+  ]
+ }
+}
