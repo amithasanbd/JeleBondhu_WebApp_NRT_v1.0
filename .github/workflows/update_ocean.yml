@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: jelebondhu-data          # one data-writing workflow at a time: two jobs can never push at once
+  group: jelebondhu-data
   cancel-in-progress: false
 env:
   PYTHONUNBUFFERED: "1"
@@ -22,19 +22,22 @@ jobs:
           cache: pip
       - name: Install
         run: pip install -r requirements.txt
-      - name: Start from an empty cache folder (a DEMO file committed by mistake must not be re-uploaded as the live cache)
+      - name: Start from empty cache
         run: rm -rf data_cache && mkdir -p data_cache
-      - name: Download the CMEMS ocean forecast (credentials only from GitHub secrets)
+      - name: Download CMEMS forecast with diagnostics
         env:
           COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
           COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
         run: |
-  python -m backend.ingest_ocean || {
-    echo "CMEMS ingestion failed. Diagnostic report:"
-    cat data_cache/ocean_ingest_status.json
-    exit 1
-  }
-      - name: Keep the cache on the data-cache branch (one commit, history never grows)
+          if ! python -m backend.ingest_ocean; then
+            echo "CMEMS ingestion failed. Diagnostic report:"
+            if test -f data_cache/ocean_ingest_status.json; then
+              python -m json.tool data_cache/ocean_ingest_status.json
+            fi
+            exit 1
+          fi
+          python -m json.tool data_cache/ocean_ingest_status.json
+      - name: Keep cache on data-cache branch
         run: |
           set -e
           URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
@@ -42,7 +45,12 @@ jobs:
           git clone --depth 1 --branch data-cache "$URL" /tmp/dc 2>/dev/null || { git init -q /tmp/dc && git -C /tmp/dc checkout -q --orphan data-cache; }
           cp data_cache/ocean_forecast.nc data_cache/ocean_ingest_status.json /tmp/dc/
           cd /tmp/dc
-          git config user.name "jelebondhu-bot"; git config user.email "jelebondhu-bot@users.noreply.github.com"
+          git config user.name "jelebondhu-bot"
+          git config user.email "jelebondhu-bot@users.noreply.github.com"
           git add -A
-          if git rev-parse -q --verify HEAD >/dev/null; then git commit -q --amend -m "cache $(date -u +%Y-%m-%dT%H:%MZ)"; else git commit -q -m "cache"; fi
+          if git rev-parse -q --verify HEAD >/dev/null; then
+            git commit -q --amend -m "cache $(date -u +%Y-%m-%dT%H:%MZ)"
+          else
+            git commit -q -m "cache"
+          fi
           git push -q --force "$URL" HEAD:data-cache
