@@ -22,21 +22,33 @@ jobs:
           cache: pip
       - name: Install
         run: pip install -r requirements.txt
-      - name: Start from empty cache
-        run: rm -rf data_cache && mkdir -p data_cache
-      - name: Download CMEMS forecast with diagnostics
+      - name: Check secrets without exposing them
         env:
           COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
           COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
         run: |
-          if ! python -m backend.ingest_ocean; then
-            echo "CMEMS ingestion failed. Diagnostic report:"
+          test -n "$COPERNICUSMARINE_SERVICE_USERNAME" || { echo "::error::CMEMS username secret missing"; exit 1; }
+          test -n "$COPERNICUSMARINE_SERVICE_PASSWORD" || { echo "::error::CMEMS password secret missing"; exit 1; }
+          echo "CMEMS secrets present; authentication validity is not yet confirmed."
+      - name: Download CMEMS forecast with diagnostics and retry
+        env:
+          COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
+          COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
+        run: |
+          for attempt in 1 2 3; do
+            rm -rf data_cache && mkdir -p data_cache
+            echo "Attempt $attempt of 3"
+            if python -m backend.ingest_ocean; then
+              python -m json.tool data_cache/ocean_ingest_status.json
+              exit 0
+            fi
             if test -f data_cache/ocean_ingest_status.json; then
               python -m json.tool data_cache/ocean_ingest_status.json
             fi
-            exit 1
-          fi
-          python -m json.tool data_cache/ocean_ingest_status.json
+            if test "$attempt" -lt 3; then sleep 30; fi
+          done
+          echo "::error::CMEMS ingestion failed after three attempts; inspect authentication and service status."
+          exit 1
       - name: Keep cache on data-cache branch
         run: |
           set -e
