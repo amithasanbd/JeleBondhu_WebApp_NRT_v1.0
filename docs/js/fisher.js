@@ -182,7 +182,7 @@
                           JB.loadTry("static/stations_lite.json"), JB.loadTry("static/coastline_lite.json"), JB.loadTry("static/eez_lite.json"), JB.loadTry("static/landing_lite.json")]);
     }).then(function (r) {
       S.status = r[0]; S.adv = r[1]; S.warn = r[2]; S.clos = r[3]; S.stn = r[4]; S.landing = (r[7] && r[7].sites) || [];
-      S.fresh = JB.freshness(S.man, S.status, new Date()); if (!S.adv) { S.fresh.advisoryExpired = true; S.fresh.missing = true; }
+      S.fresh = JB.freshness(S.man, S.status, new Date()); if (S.adv && S.adv.data_mode === "DEMO") { S.fresh.demo = true; } if (!S.adv) { S.fresh.advisoryExpired = true; S.fresh.missing = true; }
       if (!S.stn) { $("map-summary").textContent = JB.t("banner.nodata"); banners(); return; }
       S.stn.rows.forEach(function (row, ix) { S.byId[row[0]] = ix; });
       if (!S.adv) { S.adv = { classes: { COUNTRY: stub(), MECH: stub(), TRAWLER: stub() }, window: { start_utc: new Date().toISOString() }, reason_codes: [], release: { favourable_allowed: false } }; }
