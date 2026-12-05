@@ -28,7 +28,12 @@ jobs:
         env:
           COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
           COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
-        run: python -m backend.ingest_ocean
+        run: |
+  python -m backend.ingest_ocean || {
+    echo "CMEMS ingestion failed. Diagnostic report:"
+    cat data_cache/ocean_ingest_status.json
+    exit 1
+  }
       - name: Keep the cache on the data-cache branch (one commit, history never grows)
         run: |
           set -e
