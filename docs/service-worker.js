@@ -1,5 +1,6 @@
 /* JeleBondhu V4 – network-first, explicit freshness enforcement in the page. */
-const SHELL="jb-v4-shell-20261206", DATA="jb-v4-data-20261206";
+const CACHE="jb-v4-shell-20261206-fix12";
+const SHELL=CACHE, DATA="jb-v4-data-20261206-fix12";
 const ROOT=["./","index.html","css/jele-v4.css","js/jele-v4.js","offline.html","assets/icon-192.png",
 "scientific.html","fisher-legacy.html"];
 self.addEventListener("install",e=>{e.waitUntil((async()=>{const c=await caches.open(SHELL);await Promise.allSettled(ROOT.map(p=>c.add(p)));await self.skipWaiting()})())});
