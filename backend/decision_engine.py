@@ -76,6 +76,49 @@ def snapshot(ci, h, name, st, ctx):
                 rs=reason_lists(ci, h, f2, f3, ctx["f3meta"], ctx["rc_index"], ctx["warn"], ctx["extra"], state[ci, h], pai[h], ctx["pai_cls"][h]))
 
 
+
+def environmental_snapshot(h, dep, m1, f1, harmonized=None):
+    """Publish genuine time-matched experimental ocean/PAI fields, never extrapolate from the current map.
+
+    Six PAI bins are per-forecast *spatial sextiles* (descriptive only), NOT a calibrated
+    catch-probability or the frozen historical P20/P40/P60/P80 thresholds.
+    """
+    tvals = m1.get("times_utc") or []
+    if h >= len(dep) or not tvals or m1.get("status") != "OK":
+        return dict(status="UNAVAILABLE", note="No valid oceanographic PAI forecast for this lead.")
+    d = [abs((parse_time(dep[h]) - parse_time(v)).total_seconds()) / 3600 for v in tvals]
+    k = int(np.argmin(d))
+    if d[k] > MAX_PAI_GAP_H:
+        return dict(status="UNAVAILABLE", note="Ocean forecast too far from requested valid time.",
+                    target_valid_utc=dep[h], nearest_valid_utc=tvals[k], gap_hours=round(d[k], 1))
+    def values(x, digits=3):
+        a = np.asarray(x, dtype=float)
+        return [None if not np.isfinite(v) else round(float(v), digits) for v in a]
+    pv = np.asarray(f1["pai"][k], dtype=float)
+    ok = pv[np.isfinite(pv)]
+    if len(ok) >= 30:
+        edges = np.quantile(ok, [1/6, 2/6, 3/6, 4/6, 5/6])
+        six = np.where(np.isfinite(pv), np.digitize(pv, edges), -1).astype(int).tolist()
+        thresholds = [round(float(e), 5) for e in edges]
+    else:
+        six, thresholds = [-1] * len(pv), []
+    result = dict(
+        status="EXPERIMENTAL_UNCALIBRATED" if m1.get("calibration") != "CALIBRATED" else "RESEARCH_CALIBRATED",
+        source_valid_utc=tvals[k], target_valid_utc=dep[h], gap_hours=round(d[k], 2),
+        reference="PAI-NRT (daily, frozen weights; NRT compatibility pending)",
+        method="EEZ-wide within-forecast empirical sextile ranks; display only; not catch probability",
+        class_names=["VERY_LOW", "LOW", "FAIR", "MODERATE", "HIGH", "VERY_HIGH"],
+        class_edges=thresholds, six_class=six, valid_count=int(len(ok)),
+        pai=values(pv), ppi=values(f1["ppi"][k]), pfzi=values(f1["pfzi"][k]),
+        ohi=values(f1["ohi"][k]), vi=values(f1["vi"][k]))
+    if harmonized is not None:
+        fields = dict(sst="oc_sst", sss="oc_sss", chlorophyll="oc_chlorophyll",
+                      oxygen="oc_oxygen", current_u="oc_u_surface", current_v="oc_v_surface")
+        for name, col in fields.items():
+            if col in harmonized and len(harmonized[col]) > k:
+                result[name] = values(harmonized[col][k], 2 if name in ("sst", "sss") else 3)
+    return result
+
 def _load_all(path):
     with np.load(path) as z:
         return {k: z[k] for k in z.files}
@@ -126,6 +169,15 @@ def main(argv=None) -> int:
                   calibration=m1.get("calibration", "UNCALIBRATED"), release=dict(favourable_allowed=bool(favourable_allowed), gates={k: v.get("value") for k, v in gates["gates"].items()}),
                   bmd=dict(state=warn.get("state", "UNKNOWN"), reason_codes=warn.get("reason_codes", []), issued_utc=warn.get("issued_utc"), valid_until_utc=warn.get("valid_until_utc")),
                   closures_calendar_current=m3.get("calendar_current"), unverified_rules_note="UNKNOWN rules are labelled unverified and can only give CAUTION", station_order="station_id 1..2125")
+    # Compact environmental fields drive an independent, research-only six-class PFZ map.
+    # They MUST NOT override Filter 2 BMD / vessel checks or Filter 3 legal restrictions.
+    hz = None
+    hpath = CACHE / "harmonized_qc.npz"
+    if hpath.exists():
+        try:
+            hz = _load_all(hpath)
+        except Exception:
+            hz = None
     # ---- Fisher lite (h = 0) with ranked picks and zone summary
     zone = st.zone_id.astype(str).to_numpy()
     lat, lon, sid = st.latitude.to_numpy(), st.longitude.to_numpy(), st.station_id.to_numpy()
@@ -143,6 +195,7 @@ def main(argv=None) -> int:
         win = np.load(CACHE / "windows.npz")
         fl["classes"][cname] = dict(now=snap, shares=sh, top=picks, zones=zs, next_start_h=win["next_start"][ci].tolist(), best_start_h=win["best_start"][ci].tolist(), best_len_h=win["best_len"][ci].tolist(),
                                     experimental_ranking=bool(not calibrated))
+    fl["environmental_now"] = environmental_snapshot(0, dep, m1, f1, hz)
     jdump(STAGING / "fisher_lite" / "latest_advisory.json", fl)
     # ---- 24 / 48 / 72 h snapshots at the actual valid hour
     for lead in (24, 48, 72):
@@ -154,6 +207,7 @@ def main(argv=None) -> int:
         else:
             doc["status"] = "UNAVAILABLE"
             doc["note"] = f"forecast horizon is {n} h; no value is substituted"
+        doc["environmental"] = environmental_snapshot(lead, dep, m1, f1, hz)
         jdump(STAGING / "forecasts" / f"forecast_{lead}h.json", doc)
     # ---- scientific products
     p_now = pai[0]
