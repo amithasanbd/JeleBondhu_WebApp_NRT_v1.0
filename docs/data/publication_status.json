@@ -1,11 +1,11 @@
 {
  "schema": "publication_status/1",
- "checked_utc": "2026-12-06T20:58:32Z",
- "only": "all",
+ "checked_utc": "2026-12-06T21:44:47Z",
+ "only": "warnings",
  "problems": [],
  "status": "OK",
- "published_utc": "2026-12-06T20:58:32Z",
- "last_good_utc": "2026-12-06T20:58:32Z",
+ "published_utc": "2026-12-06T21:44:47Z",
+ "last_good_utc": "2026-12-06T21:44:47Z",
  "data_mode": "NRT",
  "message_en": "Information is up to date.",
  "message_bn": "তথ্য হালনাগাদ আছে।"
