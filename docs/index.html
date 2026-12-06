@@ -14,6 +14,8 @@
 <script defer src="js/jele-v4.js"></script>
 </head>
 <body>
+<a class="skip-link" href="#main">মূল কনটেন্টে যান / Skip to main content</a>
+<div id="demo-banner" role="status" aria-live="polite" style="padding:8px 14px;background:#fff3d6;color:#593c00;font-size:13px">RESEARCH PROTOTYPE / DEMO — Environmental PFZ scores are experimental, not verified catch forecasts or safe-to-sail recommendations.</div>
 <div class="app">
 <aside class="sidebar">
   <div class="identity"><img src="assets/icon-192.png" alt="JeleBondhu icon"><div><strong>Jele<span>Bondhu</span></strong><small>OCEAN INTELLIGENCE</small></div></div>
@@ -31,7 +33,7 @@
   </div>
   <div class="sidebar-bottom"><span data-t="footer_brand">Friend of fishermen · Guided by ocean intelligence</span></div>
 </aside>
-<div class="main">
+<main class="main" id="main" tabindex="-1">
  <header class="topbar">
   <div><div class="eyebrow" data-t="eyebrow">BANGLADESH EXCLUSIVE ECONOMIC ZONE</div>
     <h1 data-t="title">Live ocean and environmental PFZ explorer</h1>
@@ -114,7 +116,7 @@
  </section>
  <section class="content-grid">
   <article class="card" id="fisher-section">
-   <div class="section-header"><div><div class="eyebrow" data-t="fisher_kicker">FISHER-FIRST · বাংলা / EN</div><h2 data-t="fisher_title">Fisher advisory — four essential answers</h2></div><button id="btn-speak" class="action" data-t="speak">🔊 Listen</button></div>
+   <div class="section-header"><div><div class="eyebrow" data-t="fisher_kicker">FISHER-FIRST · বাংলা / EN</div><h2 data-t="fisher_title">Fisher advisory — four essential answers</h2></div><button id="btn-speak" class="action" data-t="speak">🔊 Listen</button><button id="btn-listen" class="action" type="button" aria-label="Listen to fisher advisory / পরামর্শ শুনুন" onclick="document.getElementById('btn-speak').click()">🔊 বাংলা / Listen</button></div>
    <div class="fisher-tiles">
      <div class="fisher-tile"><span>🐟</span><b data-t="where">Where might fish find suitable conditions?</b><strong id="fisher-potential">—</strong><small data-t="ecology_only">Environmental potential only</small></div>
      <div class="fisher-tile"><span>🌊</span><b data-t="sea">What is the sea like?</b><strong id="fisher-weather">—</strong><small data-t="openmeteo_label">Latest available point forecast</small></div>
@@ -159,6 +161,6 @@
   </article>
  </section>
  <footer><span>JeleBondhu DTO • <span data-t="footer_research">Research prototype only. No guaranteed catches, safe sailing, or permission to fish.</span></span><span>OpenStreetMap © contributors · Open-Meteo (CC BY 4.0) · Copernicus Marine attribution</span></footer>
-</div></div>
+</main></div>
 <noscript>JeleBondhu requires JavaScript to display forecast layers. Official marine warnings: https://www.bmd.gov.bd</noscript>
 </body></html>
