@@ -1,279 +1,111 @@
-<!doctype html>
-<html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#061c34"><meta name="description" content="JeleBondhu whole-EEZ experimental PFZ suitability and 72-hour three-filter ocean advisory dashboard.">
-<title>JeleBondhu | Whole-EEZ NRT Fisheries Digital Twin</title>
-<link rel="icon" href="assets/icon-192.png">
-<style>
-:root{--navy:#061c34;--navy2:#102e4a;--aqua:#00c5b7;--sky:#eaf4fa;--ink:#18344e;--muted:#647d91;--line:#dce9f0;--card:#fff;--amber:#b47719}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f3f8fb;color:var(--ink);font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif;font-size:14px}
-.shell{min-height:100vh;display:grid;grid-template-columns:235px minmax(0,1fr)}
-nav{background:linear-gradient(170deg,#04182f,#0b4361 72%,#096e70);color:#c6e0ed;padding:23px 15px;position:sticky;top:0;height:100vh;overflow:auto}
-.logo{display:flex;gap:9px;align-items:center;padding:8px 4px;color:white;font-size:23px;font-weight:850;letter-spacing:-.8px}
-.logo img{width:42px;height:42px;object-fit:contain;border-radius:12px}.navcap{font-size:10px;color:#85b9cc;text-transform:uppercase;letter-spacing:1.5px;font-weight:900;margin:30px 12px 8px}
-nav a{display:flex;gap:10px;text-decoration:none;color:#b8d5e5;align-items:center;padding:13px 12px;border-radius:10px;font-weight:650}
-nav a:hover,nav a.active{background:#2bd8cd23;color:#fff}nav a.active{box-shadow:inset 3px 0 #36e5d9}.navfoot{margin:28px 10px;line-height:1.65;color:#93b8c6;font-size:11px}
-main{min-width:0;max-width:1630px;width:100%;margin:auto;padding:23px 27px 35px}
-.top{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap;margin-bottom:15px}
-.eyebrow{font-size:10px;letter-spacing:1.7px;font-weight:900;color:#00989b;text-transform:uppercase}.title{font-size:26px;margin:4px 0;font-weight:850;letter-spacing:-.6px}
-.muted{color:var(--muted);font-size:12px}.statusPill{display:inline-block;padding:8px 11px;border-radius:25px;background:#e1eff2;color:#176d79;font-weight:800;font-size:11px}
-.statusPill.bad{background:#ffe8e8;color:#ae374a}.statusPill.warn{background:#fff2d8;color:#946307}
-button,select{font:inherit}button{border:none;background:#0a7e85;color:white;font-weight:750;border-radius:10px;padding:10px 14px;cursor:pointer}button:hover{filter:brightness(1.09)}
-button.outline{border:1px solid #cce2e9;background:white;color:#1b4c63}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #2ac4b8}
-.card{background:#fff;border:1px solid #deebf0;box-shadow:0 5px 20px #15496309;border-radius:18px;padding:18px}
-.hero{border-radius:18px;background:linear-gradient(115deg,#072742,#07566c 62%,#037c7b);color:white;padding:22px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;box-shadow:0 12px 20px #0c5d6d18}
-.hero strong{font-size:24px;line-height:1.3;display:block;letter-spacing:-.5px}.hero p{font-size:12px;color:#d5ebf1;max-width:750px;margin:8px 0 0;line-height:1.65}
-.hero-stat{border-left:1px solid #ffffff48;padding-left:20px;min-width:150px}.hero-stat b{font-size:20px;display:block;margin-top:6px}
-.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:16px 0}
-.metric .val{font-size:29px;font-weight:850;margin:4px 0 2px;line-height:1.2}.metric .val.smaller{font-size:18px}.label{font-size:11px;color:#6d8291;font-weight:750}.metric .minor{font-size:11px;color:#7b8f9f}
-.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(285px,.68fr);gap:14px;align-items:start}
-.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}h2{font-size:17px;margin:0;font-weight:820}h3{font-size:14px;margin:0 0 9px}
-.controls{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.controls label{font-size:11px;color:#617b8b;font-weight:850}
-select{background:#f7fbfd;color:#193e53;border:1px solid #d4e5ed;padding:9px 10px;border-radius:9px;max-width:210px}
-.legend{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:10px;color:#617c8c;margin:10px 0}.ramp{width:170px;height:9px;background:linear-gradient(90deg,#305bbd,#26a9b4,#85cf87,#f1cf61,#f07839);border-radius:20px}
-.map{position:relative;background:radial-gradient(circle at 40% 40%,#d5f0f3,#9ed0e1);border:1px solid #bdd9e5;border-radius:14px;overflow:hidden;min-height:505px;touch-action:none}
-.map svg{display:block;width:100%;height:505px;cursor:grab}.map svg.drag{cursor:grabbing}
-.map-tools{position:absolute;top:12px;right:12px;display:grid;gap:5px;z-index:2}.map-tools button{background:#fff;color:#225069;border:1px solid #bed8e2;padding:7px 12px;box-shadow:0 2px 6px #0c34561a}
-.map-label{position:absolute;bottom:10px;left:12px;background:#f9ffffe8;font-size:10px;color:#416578;border-radius:8px;padding:6px 9px}
-svg .station{cursor:pointer;stroke:#ffffff78;stroke-width:.45}svg .station:hover{stroke:#09243e;stroke-width:2.2}
-.smallinfo{background:#ebf7f9;color:#2a6d79;border-radius:10px;padding:10px 12px;font-size:11px;line-height:1.5}
-.notice{background:#fff7e8;border-left:4px solid #d49831;border-radius:9px;padding:12px 13px;color:#654d2f;font-size:12px;line-height:1.6}
-.notice.red{background:#fff0f1;border-left-color:#d65361;color:#823b4c}
-.boxline{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #edf2f6;align-items:start}
-.boxline:last-child{border-bottom:0}.boxline b{font-size:13px}
-.detailnum{font-size:32px;font-weight:850;color:#096c7c}
-.tabbar{display:flex;gap:6px;flex-wrap:wrap}.tabbar button{padding:8px 13px;background:#eef6f8;color:#477284}.tabbar button.on{background:#086d78;color:#fff}
-.horizon-card{margin-top:14px}.horizon-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.horizon{border:1px solid #dce9ef;border-radius:13px;padding:12px;background:#f9fcfe;cursor:pointer;text-align:left;color:#23465b}
-.horizon.on{border:2px solid #0ba6a6;background:#ecfbfa}.horizon .time{font-size:11px;color:#67849b;margin-top:5px}.horizon .status{font-size:12px;font-weight:820;margin-top:7px}
-.lower{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-top:14px}
-.tbl{width:100%;border-collapse:collapse;font-size:12px}.tbl th,.tbl td{text-align:left;border-bottom:1px solid #e8f0f5;padding:10px 6px}.tbl th{font-size:11px;color:#648091}
-.caps{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.caps span{background:#ebf6f8;color:#396f82;padding:6px 9px;border-radius:8px;font-size:10px}
-.prog{height:8px;background:#e7f0f5;border-radius:9px;overflow:hidden;margin-top:8px}.prog>div{height:100%;background:linear-gradient(90deg,#0d90a0,#29cba9)}
-.footer{padding:18px 3px;color:#6d8997;font-size:11px;line-height:1.6}
-a.external{color:#0a8797;font-weight:800;text-decoration:none}a.external:hover{text-decoration:underline}
-@media(max-width:1100px){.grid{grid-template-columns:1fr}.lower{grid-template-columns:1fr}.hero-stat{display:none}}
-@media(max-width:760px){.shell{display:block}nav{position:static;height:auto;padding:9px 12px;display:flex;align-items:center;flex-wrap:wrap;gap:3px}nav .logo{font-size:18px;margin-right:8px}nav .navcap,nav .navfoot{display:none}nav a{padding:9px 8px;font-size:11px}main{padding:13px}.metrics{grid-template-columns:1fr 1fr}.title{font-size:21px}.horizon-grid{grid-template-columns:1fr 1fr}.map,.map svg{height:415px;min-height:415px}}
-</style></head>
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b2a4a">
+<meta name="description" content="Bangla-first sea advisory for fishers of the Bay of Bengal (research prototype).">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:title" content="JeleBondhu — Friend of Fishermen">
+<meta property="og:description" content="GeoAI-driven Digital Twin Ocean advisory for the Bangladesh EEZ (research prototype).">
+<meta property="og:image" content="assets/cover.png">
+<link rel="icon" href="assets/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="css/styles.css">
+<title>জেলেবন্ধু — সাগরের পরামর্শ</title>
+</head>
 <body>
-<div class="shell">
-<nav aria-label="JeleBondhu sections"><div class="logo"><img src="assets/icon-192.png" alt=""> JeleBondhu</div>
-<div class="navcap">Digital Twin Ocean</div>
-<a class="active" href="index.html">◉ &nbsp;EEZ PFZ Explorer</a>
-<a href="live.html">≈ &nbsp;Local marine forecast</a>
-<a href="scientific.html">▤ &nbsp;Scientific audit</a>
-<a href="fisher-legacy.html">☷ &nbsp;Original fisher mode</a>
-<a href="research-demo.html">◫ &nbsp;Design demo</a>
-<div class="navfoot">Bangladesh EEZ · NRT research prototype<br>Environmental suitability is NOT a catch guarantee or trip clearance.</div>
-</nav>
-<main>
-<div class="top">
- <div><div class="eyebrow">Bangladesh Exclusive Economic Zone · GeoAI-driven Research Prototype</div><div class="title">Ocean intelligence &amp; PFZ explorer</div><div class="muted">Whole-EEZ suitability · 3-filter advisory · 24/48/72-hour forecast horizons</div></div>
- <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap"><span class="statusPill warn" id="fresh">Checking NRT feed…</span><button id="refresh">↻ Refresh data</button></div>
-</div>
-<div class="hero">
- <div><span class="eyebrow" style="color:#9df7e6">JeleBondhu Ocean Digital Twin</span>
- <strong>Find environmental potential.<br>Understand risk. Respect conservation.</strong>
- <p>Maps observed/model-derived potential fishing suitability across the Bangladesh EEZ. The 72-hour views are separately evaluated vessel-specific advisory states. Missing official warnings or validation cannot be treated as permission to fish.</p></div>
- <div class="hero-stat"><span style="font-size:11px;opacity:.75">Latest processed</span><b id="heroRun">—</b><span style="font-size:11px;opacity:.75">Bangladesh time</span></div>
-</div>
-<div class="metrics">
- <div class="card metric"><div class="label">EEZ grid stations</div><div class="val" id="nStations">—</div><div class="minor">Research reference lattice</div></div>
- <div class="card metric"><div class="label">PAI coverage</div><div class="val" id="coverage">—</div><div class="minor" id="coverageNotes">Valid research scores</div></div>
- <div class="card metric"><div class="label">Highest relative PAI</div><div class="val" id="maxPai">—</div><div class="minor">Not expected catch probability</div></div>
- <div class="card metric"><div class="label">Overall safety decision</div><div class="val smaller" id="safetyState">—</div><div class="minor" id="safetySub">Official bulletin verification required</div></div>
-</div>
-<div class="grid">
- <section class="card">
-  <div class="sectionhead"><div><h2>Entire EEZ environmental PFZ map</h2><div class="muted">Real 2,125-cell research lattice · actual EEZ outline · selected layers</div></div><div class="controls">
-  <label for="layer">Layer</label><select id="layer"><option value="pai">PAI suitability</option><option value="ppi">Productivity (PPI)</option><option value="pfzi">Front features (PFZI)</option><option value="ohi">Ocean health (OHI)</option><option value="vi">Vulnerability (VI)</option><option value="state">Trip advisory state</option></select>
-  <label for="vessel">Vessel</label><select id="vessel"><option value="COUNTRY">Country boat</option><option value="MECH">Mechanised</option><option value="TRAWLER">Trawler</option></select></div></div>
-  <div class="controls" style="margin:8px 0 10px"><label for="horizon">Advisory horizon</label><select id="horizon"><option value="0">Now</option><option value="24">+24 h</option><option value="48">+48 h</option><option value="72">+72 h</option></select>
-  <label><input id="grounds" type="checkbox" checked> Fishing grounds</label><label><input id="mpas" type="checkbox"> MPA boundaries</label></div>
-  <div class="map" id="map"><svg id="mapSvg" viewBox="0 0 1000 650" role="img" aria-label="Bangladesh Exclusive Economic Zone map of station suitability"></svg>
-   <div class="map-tools"><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="resetMap" aria-label="Reset map">⤢</button></div><div class="map-label" id="mapHint">Click a research cell for an evidence panel · drag to pan · wheel to zoom</div>
-  </div>
-  <div class="legend"><span id="legendTitle">Relative score 0–1</span><span>0</span><div class="ramp" id="ramp"></div><span>1</span><span>Gray = no valid score</span></div>
-  <div class="smallinfo" id="mapNote">Loading the current whole-EEZ GeoJSON. The colored PAI map is experimental ecological suitability, not a safety-approved fishing-zone map.</div>
- </section>
- <section class="card">
-  <div class="sectionhead"><h2>Selected area intelligence</h2><span class="statusPill" id="stationBadge">Pick a point</span></div>
-  <div class="muted" id="stationCoords">Select a station on the map to inspect conditions.</div>
-  <div class="boxline"><div><div class="label">Environmental suitability (PAI)</div><div class="detailnum" id="detailPai">—</div><div class="muted" id="detailPaiClass">Not a catch forecast</div></div><div style="text-align:right"><div class="label">Depth</div><b id="depth">—</b></div></div>
-  <div class="boxline"><div><div class="label">Vessel-specific advisory</div><b id="detailState">No station selected</b></div><span class="statusPill warn" id="stateFlag">Research only</span></div>
-  <h3 style="margin-top:17px">Ecological components</h3>
-  <div id="components" class="muted">Select a station to inspect component values.</div>
-  <h3 style="margin-top:19px">Three-filter decision</h3>
-  <div class="boxline"><span>① Environmental suitability</span><b id="gate1">Uncalibrated</b></div>
-  <div class="boxline"><span>② Vessel &amp; maritime safety</span><b id="gate2">Unverified</b></div>
-  <div class="boxline"><span>③ Sustainability &amp; closures</span><b id="gate3">Check rules</b></div>
-  <div class="notice red" id="advisoryCaution" style="margin-top:16px">Current research release gates do not permit favourable fishing-trip recommendations.</div>
-  <button class="outline" id="fetchLocal" style="width:100%;margin-top:12px">↻ Fetch local wave, wind &amp; SST</button>
-  <div id="localWeather" class="muted" style="margin-top:11px">Uses public forecast services only after choosing a point.</div>
- </section>
-</div>
-<section class="card horizon-card">
- <div class="sectionhead"><h2>Forecast horizon and trip-advisory screening</h2><div class="muted" id="horizonTime">Choose a horizon</div></div>
- <div class="horizon-grid" id="horizonCards"></div>
- <div class="notice" style="margin-top:12px">PAI is displayed at its separately reported valid time. Forecast horizons update the three-filter advisory states, not a claimed 24/48/72-hour species-specific PAI prediction. Fishing or boating decisions must follow official BMD and Department of Fisheries information.</div>
-</section>
-<div class="lower">
- <section class="card"><div class="sectionhead"><h2>Area-wide scientific summary</h2><span class="muted">Reference model output, not observed catch</span></div>
-  <table class="tbl"><thead><tr><th>Metric</th><th>Value</th></tr></thead><tbody>
-   <tr><td>PAI validity</td><td id="paiTime">—</td></tr>
-   <tr><td>PAI calibration status</td><td id="calib">—</td></tr>
-   <tr><td>Official BMD bulletin</td><td id="bmd">—</td></tr>
-   <tr><td>Relative high suitability (PAI ≥ 0.8)</td><td id="hiPAI">—</td></tr>
-   <tr><td>Landing location verification</td><td id="landing">—</td></tr>
-   <tr><td>Legal restrictions</td><td id="closures">—</td></tr>
-  </tbody></table>
-  <div class="caps"><span>Copernicus Marine environmental fields</span><span>Open-Meteo marine weather</span><span>PAI-H v1.0</span><span>Three-filter research rules</span></div>
- </section>
- <section class="card"><div class="sectionhead"><h2>Provenance and release gates</h2><a class="external" href="scientific.html">Detailed scientific audit ↗</a></div>
-  <div class="muted" style="line-height:1.6">A recent NRT timestamp means the model pipeline refreshed. It does not mean its ecological prediction has been independently validated, that an official BMD warning has been verified, or that every closure geometry is legally established.</div>
-  <div id="gateList" style="margin-top:12px"></div>
-  <div class="smallinfo" style="margin-top:12px">Environmental suitability, safety, and sustainability must all pass independent checks before a fishing-trip recommendation can be issued.</div>
- </section>
-</div>
-<div class="footer">JeleBondhu research prototype for Bangladesh's Bay of Bengal EEZ. <b>Not a navigation chart, licence, verified catch prediction, or official safety advisory.</b> Display boundary layers are simplified and cannot substitute for legal geography. Data attribution: Copernicus Marine Service and Open-Meteo under applicable licences. Always check official BMD warnings and fisheries restrictions. <a class="external" href="live.html">Selected-point marine forecasts</a> · <a class="external" href="fisher-legacy.html">Original fisher interface</a>.</div>
-</main></div>
-<script>
-"use strict";
-const $=id=>document.getElementById(id), NS="http://www.w3.org/2000/svg", ST=["NO_GO","NO_ADVISORY","UNKNOWN","CAUTION","LOW_POTENTIAL","FAVOURABLE"];
-const COLORS={NO_GO:"#bb364b",NO_ADVISORY:"#66768a",UNKNOWN:"#9277a3",CAUTION:"#f0a53a",LOW_POTENTIAL:"#4c97bd",FAVOURABLE:"#168a69"};
-let S={manifest:null,status:null,geo:null,det:null,adv:{},eez:null,coast:null,grounds:null,mpas:null,selected:0,layer:"pai",vessel:"COUNTRY",lead:0,scale:1,panX:0,panY:0,showGrounds:true,showMPAs:false};
-const k=()=>Date.now();const load=async p=>{let r=await fetch("data/"+p+"?v="+k(),{cache:"no-store"});if(!r.ok)throw Error(p+" HTTP "+r.status);return r.json()};
-const mk=(t,a={})=>{let n=document.createElementNS(NS,t);for(const [k,v] of Object.entries(a))n.setAttribute(k,v);return n};
-const datestr=t=>t?new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}).format(new Date(t))+" BST":"Unavailable";
-const nfmt=(v,d=2)=>v===null||v===undefined||!Number.isFinite(Number(v))?"—":Number(v).toFixed(d);
-const xy=([lon,lat])=>[(lon-88.9)*225+65,(22.4-lat)*125+30];
-function pts(coords){return coords.map(p=>xy(p).map(v=>v.toFixed(1)).join(",")).join(" ")}
-function addGeom(parent,geometry,style={}){
- if(!geometry)return;const tp=geometry.type,c=geometry.coordinates;let ls=[];
- if(tp==="Polygon")ls=c.map(r=>[r,true]);
- if(tp==="MultiPolygon")ls=c.flatMap(poly=>poly.map(r=>[r,true]));
- if(tp==="LineString")ls=[[c,false]];
- if(tp==="MultiLineString")ls=c.map(r=>[r,false]);
- for(const [coords,closed] of ls){if(!Array.isArray(coords)||coords.length<2)continue;
-  let e=mk(closed?"polygon":"polyline",{points:pts(coords),fill:style.fill||"none",stroke:style.stroke||"#e8fbfd","stroke-width":style.width||1.5,"fill-opacity":style.opacity||0,"stroke-linejoin":"round"});
-  parent.appendChild(e);
- }
-}
-function fillColor(v){if(v===null||v===undefined||!Number.isFinite(Number(v)))return "#91a5b0";let c=[[49,97,191],[31,162,186],[115,207,145],[243,207,95],[239,112,54]];let x=Math.max(0,Math.min(1,Number(v)))*4,i=Math.min(3,Math.floor(x)),a=x-i;return `rgb(${c[i].map((p,j)=>Math.round(p*(1-a)+c[i+1][j]*a)).join(",")})`}
-function stateOf(i,lead=S.lead,vessel=S.vessel){let adv=S.adv[lead]||S.adv[0];let block=adv?.classes?.[vessel];if(lead===0)block=block?.now;if(!block?.st||i>=block.st.length)return "UNKNOWN";let v=block.st[i];return ST[v]||"UNKNOWN";}
-function sample(i){return S.geo?.features?.[i]?.properties||null}
-function pointFeatures(features,parent,style){for(const f of features||[])addGeom(parent,f.geometry,style)}
-function mapRender(){
- if(!S.geo)return;let svg=$("mapSvg");svg.innerHTML="";
- const g=mk("g",{transform:`translate(${S.panX} ${S.panY}) scale(${S.scale})`});svg.appendChild(g);
- const sea=mk("rect",{x:0,y:0,width:1000,height:650,fill:"#c8e9ef"});g.appendChild(sea);
- for(let x=100;x<1000;x+=150){g.appendChild(mk("line",{x1:x,y1:0,x2:x,y2:650,stroke:"#f3ffff",opacity:".45"}));}
- for(let y=75;y<650;y+=130){g.appendChild(mk("line",{x1:0,y1:y,x2:1000,y2:y,stroke:"#f3ffff",opacity:".45"}));}
- let eez=mk("g");g.appendChild(eez);pointFeatures(S.eez?.features,eez,{fill:"#3e9cc7",opacity:".12",stroke:"#28799f",width:2.4});
- if(S.showGrounds){let gg=mk("g");g.appendChild(gg);pointFeatures(S.grounds?.features,gg,{fill:"#6eaa9c",opacity:".1",stroke:"#438e75",width:1.4})}
- if(S.showMPAs){let m=mk("g");g.appendChild(m);pointFeatures(S.mpas?.features,m,{fill:"#ee885c",opacity:".14",stroke:"#be694f",width:1.7})}
- if(S.coast){let coast=mk("g");g.appendChild(coast);pointFeatures(S.coast.features,coast,{stroke:"#2b6b80",width:2})}
- let cells=mk("g");g.appendChild(cells);
- S.geo.features.forEach((f,i)=>{let xy0=xy(f.geometry.coordinates),p=f.properties;let v=S.layer==="pai"?p.pai:S.layer==="state"?null:S.det?.comp?.[S.layer]?.[i];
- let color=S.layer==="state"?COLORS[stateOf(i)]:fillColor(v);
- let node=mk("circle",{cx:xy0[0],cy:xy0[1],r:i===S.selected?5.2:3.45,fill:color,opacity:i===S.selected?1:.86,class:"station",stroke:i===S.selected?"#09253d":"#ffffff7c","stroke-width":i===S.selected?2.3:.4});
- node.addEventListener("click",ev=>{ev.stopPropagation();S.selected=i;renderDetail();mapRender()});node.appendChild(mk("title"));
- node.lastChild.textContent=`Station ${p.station_id} · PAI ${nfmt(p.pai)} · ${stateOf(i)}`;cells.appendChild(node)
- });
- $("legendTitle").textContent=S.layer==="state"?"Advisory colors represent withheld/unknown/other states":"Relative model index 0–1";
- $("ramp").style.background=S.layer==="state"?"linear-gradient(90deg,#bb364b,#66768a,#9277a3,#f0a53a,#4c97bd,#168a69)":"linear-gradient(90deg,#3161bf,#1fa2ba,#73cf91,#f3cf5f,#ef7036)";
-}
-function safeText(x){return String(x??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function renderDetail(){
- let p=sample(S.selected);if(!p)return;let f=S.geo.features[S.selected];$("stationBadge").textContent="Station "+p.station_id;
- $("stationCoords").textContent=`${f.geometry.coordinates[1].toFixed(4)}°N · ${f.geometry.coordinates[0].toFixed(4)}°E · ${p.zone||"Unclassified"}`;
- $("detailPai").textContent=nfmt(p.pai);$("detailPaiClass").textContent=(p.pai_class||"NO PAI")+" · research suitability";$("depth").textContent=nfmt(p.depth_m,0)+" m";
- let st=stateOf(S.selected);$("detailState").textContent=st.replaceAll("_"," ");$("stateFlag").textContent=st;$("stateFlag").className="statusPill "+(st==="NO_ADVISORY"||st==="UNKNOWN"?"warn":st==="NO_GO"?"bad":"");
- $("gate1").textContent=S.det?.calibration||"Unverified";
- $("gate2").textContent=S.det?.bmd?.state||"UNKNOWN";
- $("gate3").textContent=S.det?.closures_calendar_current?"Calendar reported current*":"Unverified";
- $("components").innerHTML=["ppi","pfzi","ohi","vi"].map(key=>{const n=S.det?.comp?.[key]?.[S.selected];return `<div class="boxline"><span>${key.toUpperCase()}</span><b>${nfmt(n)}</b></div>`}).join("");
- let msg="No affirmative fishing-trip recommendation. ";
- if(S.det?.bmd?.state!=="VERIFIED_NO_WARNING")msg+="BMD safety-bulletin status is not independently verified. ";
- if(S.det?.calibration!=="CALIBRATED")msg+="PAI is not operationally calibrated.";
- $("advisoryCaution").textContent=msg;
- $("localWeather").textContent="Click to retrieve a separate point forecast from Open-Meteo. This does not override JeleBondhu decision gates.";
-}
-function renderHorizons(){
- const x=S.adv[S.lead]||S.adv[0];let chosen=x?.classes?.[S.vessel];if(S.lead===0)chosen=chosen?.now;
- $("horizonTime").textContent="Selected valid time: "+datestr(chosen?.valid_utc);
- $("horizonCards").innerHTML=[0,24,48,72].map(h=>{let ad=S.adv[h],cl=ad?.classes?.[S.vessel];if(h===0)cl=cl?.now;let state=cl?.st?.[S.selected];let st=ST[state]||"UNKNOWN";return `<button class="horizon ${S.lead===h?"on":""}" data-h="${h}"><b>${h===0?"Now":"+"+h+" hours"}</b><div class="time">${safeText(datestr(cl?.valid_utc))}</div><div class="status">${safeText(st.replaceAll("_"," "))}</div></button>`}).join("");
- $("horizonCards").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.lead=+b.dataset.h;$("horizon").value=String(S.lead);allRender()});
-}
-function renderSummary(){
- if(!S.geo)return;let f=S.geo.features,vals=f.map(v=>v.properties.pai).filter(v=>typeof v==="number"&&Number.isFinite(v));
- $("nStations").textContent=f.length.toLocaleString();
- $("coverage").textContent=(100*vals.length/f.length).toFixed(1)+"%";
- $("coverageNotes").textContent=vals.length.toLocaleString()+" scored stations";
- $("maxPai").textContent=vals.length?Math.max(...vals).toFixed(2):"—";
- $("heroRun").textContent=datestr(S.manifest?.advisory_run_utc).replace(" BST","");
- let expiry=new Date(S.manifest?.expires_utc?.advisory||0).getTime();let valid=expiry>Date.now();
- $("fresh").textContent=valid?"NRT PRODUCT · WITHIN STATED EXPIRY":"STALE / EXPIRED — DO NOT USE FOR TRIPS";$("fresh").className="statusPill "+(valid?"":"bad");
- const sel=S.adv[S.lead]?.classes?.[S.vessel];const all=(S.lead===0?sel?.now?.st:sel?.st)||[];
- const den=all.length||1,unavailable=all.filter(v=>v===1).length;let share=Math.round(unavailable/den*100);
- $("safetyState").textContent=share+"% NO_ADVISORY";
- $("safetySub").textContent="Proportion for selected vessel/horizon";
- $("paiTime").textContent=datestr(S.det?.pai_valid_utc);
- $("calib").textContent=S.det?.calibration||"UNKNOWN";
- $("bmd").textContent=(S.det?.bmd?.state||"UNKNOWN")+(S.det?.bmd?.reason_codes?.length?" ("+S.det.bmd.reason_codes.join(", ")+")":"");
- $("hiPAI").textContent=vals.filter(x=>x>=.8).length+" / "+f.length+" cells";
- $("landing").textContent=S.det?.landing_verified?"Verified":"NOT VERIFIED";
- $("closures").textContent=S.det?.closures_calendar_current?"Calendar flagged current; inspect individual rules":"Incomplete";
- let gates=S.det?.release?.gates||{};
- $("gateList").innerHTML=Object.entries(gates).map(([k,v])=>`<div class="boxline"><span>${safeText(k.replaceAll("_"," "))}</span><b style="color:${v?"#1b8c65":"#b25f39"}">${v?"Verified":"Not passed"}</b></div>`).join("");
- $("mapNote").textContent="EEZ outline is a display simplification, not a legal boundary. Colored PAI cells are experimental relative environmental suitability, not validated catch probabilities. "+"PAI valid "+datestr(S.det?.pai_valid_utc)+".";
-}
-function allRender(){renderSummary();renderDetail();renderHorizons();mapRender()}
-async function reload(){
- $("fresh").textContent="Fetching latest datasets…";$("fresh").className="statusPill warn";
- try{
- let [man,pub,geo,det,eez,coast,grounds,mpas]=await Promise.all([
- load("manifest.json"),load("publication_status.json"),load("scientific/latest_advisory.geojson"),load("scientific/station_details.json"),load("static/bd_eez_display.geojson"),load("static/bd_coastline_lite.geojson"),load("static/bd_fishing_grounds.geojson"),load("static/bd_mpas.geojson")]);
- let ad=await Promise.all([load("fisher_lite/latest_advisory.json"),...([24,48,72].map(h=>load(`forecasts/forecast_${h}h.json`)))]);
- S.manifest=man;S.status=pub;S.geo=geo;S.det=det;S.eez=eez;S.coast=coast;S.grounds=grounds;S.mpas=mpas;S.adv={0:ad[0],24:ad[1],48:ad[2],72:ad[3]};
- if(!geo.features?.length)throw Error("EEZ stations not found in GeoJSON");
- if(ad.some(x=>x.run_utc!==man.advisory_run_utc))throw Error("Forecast file version mismatch; data publication incomplete");
- allRender();
- }catch(e){$("fresh").textContent="DATA LOAD FAILED";$("fresh").className="statusPill bad";$("mapNote").textContent="Could not load GitHub Pages JSON datasets: "+e.message+". Open data/manifest.json and check whether Pages is deployed. Use a local HTTP server; file:// does not permit reliable fetch.";console.error(e);}
-}
-async function localWeather(){
- if(!S.geo)return;let f=S.geo.features[S.selected],lon=f.geometry.coordinates[0],lat=f.geometry.coordinates[1];
- $("localWeather").textContent="Fetching public weather and marine data…";
- try{
- const params={latitude:lat,longitude:lon,timezone:"GMT",forecast_days:4};
- const marine=new URLSearchParams({...params,hourly:"wave_height,sea_surface_temperature"});
- const weather=new URLSearchParams({...params,hourly:"wind_speed_10m,wind_gusts_10m",wind_speed_unit:"kn"});
- let [m,w]=await Promise.all([fetch("https://marine-api.open-meteo.com/v1/marine?"+marine,{cache:"no-store"}),fetch("https://api.open-meteo.com/v1/forecast?"+weather,{cache:"no-store"})]);
- if(!m.ok||!w.ok)throw Error("Provider HTTP "+m.status+"/"+w.status);
- let [ma,we]=await Promise.all([m.json(),w.json()]);let times=ma.hourly?.time||[],index=times.reduce((b,t,i)=>Math.abs(new Date(t+"Z")-Date.now())<Math.abs(new Date(times[b]+"Z")-Date.now())?i:b,0);
- if(!times.length)throw Error("No marine forecast time records");
- let wt=we.hourly?.time?.indexOf(times[index])??-1;
- let sst=ma.hourly?.sea_surface_temperature?.[index],wave=ma.hourly?.wave_height?.[index],wind=wt>=0?we.hourly?.wind_speed_10m?.[wt]:null;
- $("localWeather").innerHTML=`<b>Public provider forecast · ${safeText(datestr(times[index]+"Z"))}</b><div class="boxline"><span>SST</span><b>${nfmt(sst,1)} °C</b></div><div class="boxline"><span>Wave height</span><b>${nfmt(wave,1)} m</b></div><div class="boxline"><span>Wind</span><b>${nfmt(wind,1)} kn</b></div><div class="muted">Point forecast from Open-Meteo, distinct from whole-EEZ PAI and official safety advisories.</div>`;
- }catch(e){$("localWeather").textContent="Provider unavailable: "+e.message+". The EEZ PAI/advisory files remain separate."}
-}
-function setupMap(){
- let svg=$("mapSvg"),drag=null;
- svg.addEventListener("pointerdown",ev=>{drag={x:ev.clientX,y:ev.clientY,px:S.panX,py:S.panY};svg.setPointerCapture(ev.pointerId);svg.classList.add("drag")});
- svg.addEventListener("pointermove",ev=>{if(!drag)return;let rect=svg.getBoundingClientRect();S.panX=drag.px+(ev.clientX-drag.x)*(1000/rect.width);S.panY=drag.py+(ev.clientY-drag.y)*(650/rect.height);mapRender()});
- svg.addEventListener("pointerup",()=>{drag=null;svg.classList.remove("drag")});
- svg.addEventListener("pointercancel",()=>{drag=null;svg.classList.remove("drag")});
- svg.addEventListener("wheel",ev=>{ev.preventDefault();S.scale=Math.min(5,Math.max(.8,S.scale*(ev.deltaY<0?1.12:.89)));mapRender()},{passive:false});
- $("zoomIn").onclick=()=>{S.scale=Math.min(5,S.scale*1.25);mapRender()};
- $("zoomOut").onclick=()=>{S.scale=Math.max(.8,S.scale/1.25);mapRender()};
- $("resetMap").onclick=()=>{S.scale=1;S.panX=0;S.panY=0;mapRender()};
-}
-function init(){
- setupMap();$("refresh").onclick=reload;$("layer").onchange=e=>{S.layer=e.target.value;mapRender()};
- $("vessel").onchange=e=>{S.vessel=e.target.value;allRender()};
- $("horizon").onchange=e=>{S.lead=+e.target.value;allRender()};
- $("grounds").onchange=e=>{S.showGrounds=e.target.checked;mapRender()};
- $("mpas").onchange=e=>{S.showMPAs=e.target.checked;mapRender()};
- $("fetchLocal").onclick=localWeather;reload();
-}
-init();
-</script></body></html>
+<a class="skip-link" href="#main" data-i18n="skip">মূল অংশে যান</a>
+<header class="top">
+  <div class="brand"><img src="assets/icon-192.png" alt="" width="48" height="48" style="border-radius:12px"><div><h1 data-i18n="app.name">জেলেবন্ধু</h1><div class="sub" data-i18n="app.tagline">জেলেদের জন্য সাগরের তথ্য</div></div></div>
+  <a class="btn light" href="eez.html" style="background:#087f84;color:#fff;text-decoration:none;font-weight:800">🗺️ সারা EEZ-এর PFZ গবেষণা মানচিত্র / Live PFZ Map</a>
+  <button class="btn light" id="btn-listen" type="button" aria-controls="state-card"><span aria-hidden="true">🔊</span> <span data-i18n="btn.listen">শুনুন</span></button>
+  <button class="btn light" id="btn-big" type="button" aria-pressed="false"><span aria-hidden="true">Aa</span> <span data-i18n="btn.big">বড় লেখা</span></button>
+  <a class="btn light" href="live.html" style="background:#0e8f91;color:white;text-decoration:none">🌊 Live ocean explorer</a>
+  <button class="btn light" id="btn-lang" type="button" lang="en">English</button>
+</header>
+<div id="demo-banner" class="banner demo" role="alert" hidden data-i18n="banner.demo">পরীক্ষামূলক (DEMO) তথ্য — এটি আসল পূর্বাভাস নয়।</div>
+<div id="stale-banner" class="banner stale" role="alert" hidden></div>
+<div id="offline-banner" class="banner offline" hidden data-i18n="banner.offline">ইন্টারনেট নেই — সর্বশেষ নামানো তথ্য দেখানো হচ্ছে।</div>
+<div id="live" class="sr-only" aria-live="polite"></div>
+
+<main id="main" tabindex="-1">
+  <section class="card" aria-labelledby="h-vessel">
+    <h2 id="h-vessel" data-i18n="step.vessel">১. আপনার নৌকা</h2>
+    <div class="grid3" role="radiogroup" aria-labelledby="h-vessel" id="vessels">
+      <button class="btn" type="button" role="radio" aria-checked="false" data-vessel="COUNTRY" data-i18n="vessel.COUNTRY">দেশি নৌকা</button>
+      <button class="btn" type="button" role="radio" aria-checked="false" data-vessel="MECH" data-i18n="vessel.MECH">যান্ত্রিক নৌকা</button>
+      <button class="btn" type="button" role="radio" aria-checked="false" data-vessel="TRAWLER" data-i18n="vessel.TRAWLER">ট্রলার</button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-place">
+    <h2 id="h-place" data-i18n="step.place">২. জায়গা বেছে নিন</h2>
+    <div class="row">
+      <button class="btn primary" id="btn-locate" type="button" data-i18n="btn.locate">আমার অবস্থান ব্যবহার করুন</button>
+      <label for="sel-landing" class="sr-only" data-i18n="place.landing">ঘাট বেছে নিন</label>
+      <select id="sel-landing"><option value="" data-i18n="place.landing">ঘাট বেছে নিন</option></select>
+    </div>
+    <p class="small muted" data-i18n="place.privacy">আপনার অবস্থান শুধু আপনার ফোনেই থাকে; কোথাও পাঠানো বা জমা রাখা হয় না।</p>
+    <div class="mapwrap">
+      <canvas id="map" tabindex="0" role="img" aria-label="সাগরের মানচিত্র" data-i18n-aria="map.aria"></canvas>
+      <div class="mapctl">
+        <button class="btn" id="z-in" type="button" aria-label="+" data-i18n-aria="map.zoomin">＋</button>
+        <button class="btn" id="z-out" type="button" aria-label="−" data-i18n-aria="map.zoomout">－</button>
+        <button class="btn" id="z-reset" type="button" aria-label="⌂" data-i18n-aria="map.reset">⌂</button>
+      </div>
+    </div>
+    <div class="legend" id="legend" aria-hidden="false"></div>
+    <p class="small muted" id="map-summary"></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-result" id="result">
+    <h2 id="h-result" data-i18n="res.title">আপনার জায়গার পরামর্শ</h2>
+    <div id="state-card" class="state s-NO_ADVISORY" aria-live="polite">
+      <div class="icon" id="st-icon" aria-hidden="true">∅</div>
+      <div class="label" id="st-label"></div>
+      <div class="msg" id="st-msg"></div>
+      <div class="small muted" id="st-meta"></div>
+    </div>
+    <p id="uncal-note" class="small" hidden></p>
+    <h3 data-i18n="res.timeline">আগামী ৭২ ঘণ্টা</h3>
+    <div class="timeline" id="timeline"></div>
+    <h3 data-i18n="res.window">যাওয়ার মতো সময়</h3>
+    <p id="window-text"></p>
+    <h3 data-i18n="res.why">কেন?</h3>
+    <ul class="reasons" id="reasons"></ul>
+    <details><summary class="btn" data-i18n="res.details">বিস্তারিত সংখ্যা</summary>
+      <table class="t" id="details"></table>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="h-warn">
+    <h2 id="h-warn" data-i18n="warn.title">সরকারি সতর্কবার্তা (BMD)</h2>
+    <div id="warn-body"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-clos">
+    <h2 id="h-clos" data-i18n="closure.title">নিষেধাজ্ঞা ও সংরক্ষিত এলাকা</h2>
+    <div id="closure-body"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-picks">
+    <h2 id="h-picks" data-i18n="picks.title">সেরা কয়েকটি জায়গা</h2>
+    <p class="small muted" id="picks-note"></p>
+    <ul class="reasons" id="picks"></ul>
+  </section>
+</main>
+
+<footer>
+  <p class="disclaimer" data-i18n="foot.disclaimer">এটি শুধু তথ্য। সাগরে যাওয়ার অনুমতি বা নিরাপত্তার নিশ্চয়তা নয়।</p>
+  <p id="foot-data"></p>
+  <p class="small" id="foot-review"></p>
+  <p class="small"><a href="scientific.html" data-i18n="foot.sci">বিজ্ঞানী মোড</a> · <span data-i18n="foot.attrib">Contains modified Copernicus Marine Service information; weather data by Open-Meteo.com (CC BY 4.0); official warnings: BMD.</span></p>
+</footer>
+<script src="js/app.js"></script>
+<script src="js/maps.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/offline.js"></script>
+<script src="js/fisher.js"></script>
+</body>
+</html>
