@@ -53,6 +53,7 @@ jobs:
       - name: Filters 1, 2, 3, trip windows and decision
         run: |
           python -m backend.filter1_pai
+          python -m backend.export_pfz
           python -m backend.filter2_safety
           python -m backend.filter3_sustainability
           python -m backend.trip_windows
