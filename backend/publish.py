@@ -21,6 +21,9 @@ FILES = {
     "warnings/active_warnings.json": "warnings", "warnings/closure_status.json": "warnings",
     "fisher_lite/latest_advisory.json": "advisory", "scientific/latest_advisory.geojson": "advisory", "forecasts/forecast_24h.json": "advisory", "forecasts/forecast_48h.json": "advisory",
     "forecasts/forecast_72h.json": "advisory", "forecasts/best_windows.json": "advisory", "scientific/station_details.json": "advisory", "scientific/model_agreement.json": "advisory"}
+# Optional research-only PFZ products. DEMO or warning-only publications do not
+# require them, but a partial set is refused. All four must share one run identity.
+PFZ_FILES = {f"pfz/forecast_{suffix}.json": "advisory" for suffix in ("now", "24h", "48h", "72h")}
 N_STATIONS = 2125
 STATE_CAUTION = 3
 FAVOURABLE = 5
@@ -52,6 +55,13 @@ def main(argv=None) -> int:
     gates = cfg("release_gates")
     want = {k: v for k, v in FILES.items() if args.only == "all" or v == "warnings"}
     problems, staged = [], {}
+    if args.only == "all":
+        present = {p: (STAGING / p).exists() for p in PFZ_FILES}
+        if any(present.values()):
+            if not all(present.values()):
+                problems.append("incomplete set of day-specific PFZ maps; refusing partial publication")
+            else:
+                want.update(PFZ_FILES)
     for rel in want:
         obj = jload(STAGING / rel)
         if obj is None:
@@ -64,6 +74,19 @@ def main(argv=None) -> int:
             problems.append("quality control FAIL")
         if not problems:
             check_advisory(staged, gates, problems)
+            if all(p in staged for p in PFZ_FILES):
+                pfz_runs = {staged[p].get("run_utc") for p in PFZ_FILES}
+                if len(pfz_runs) != 1:
+                    problems.append("PFZ horizon files have inconsistent run identities")
+                for lead, suffix in ((0, "now"), (24, "24h"), (48, "48h"), (72, "72h")):
+                    v = staged[f"pfz/forecast_{suffix}.json"]
+                    if (v.get("station_count") != N_STATIONS
+                        or len(v.get("components", {}).get("pai", [])) != N_STATIONS
+                        or len(v.get("relative_class", [])) != N_STATIONS
+                        or v.get("requested_horizon_hours") != lead
+                        or v.get("safety_decision_not_inferred") is not True
+                        or v.get("monthly_thresholds_used") is not False):
+                        problems.append(f"PFZ +{lead}h research product failed invariant check")
             mx_age = float(gates["publication"]["max_input_age_hours"])
             for k, a in (qc.get("ages_hours") or {}).items():
                 if a > mx_age and not args.demo:
@@ -90,10 +113,10 @@ def main(argv=None) -> int:
             tmp.replace(dst)
     man = jload(DATA / "manifest.json", {}) or {}
     files = {f["path"]: f for f in man.get("files", [])}
-    for rel in FILES:
+    for rel, group in {**FILES, **PFZ_FILES}.items():
         p = DATA / rel
         if p.exists():
-            files[rel] = dict(path=rel, sha256=sha256(p), bytes=p.stat().st_size, group=FILES[rel])
+            files[rel] = dict(path=rel, sha256=sha256(p), bytes=p.stat().st_size, group=group)
     hours = gates["publication"]["expires_after_hours"]
     runs = {k: (o or {}).get("run_utc") or (o or {}).get("generated_utc") for k, o in staged.items()}
     adv_run = runs.get("fisher_lite/latest_advisory.json") or man.get("advisory_run_utc")
