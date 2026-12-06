@@ -1,166 +1,110 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>JeleBondhu NRT — Bangladesh EEZ Ocean Intelligence</title>
-<meta name="description" content="JeleBondhu research-only near-real-time environmental PFZ suitability, marine forecasts and fisheries decision support for Bangladesh.">
-<meta name="theme-color" content="#061e35">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b2a4a">
+<meta name="description" content="Bangla-first sea advisory for fishers of the Bay of Bengal (research prototype).">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="assets/icon-192.png">
-<link rel="preconnect" href="https://tile.openstreetmap.org">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="css/jele-v4.css">
-<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script defer src="js/jele-v4.js"></script>
+<meta property="og:title" content="JeleBondhu — Friend of Fishermen">
+<meta property="og:description" content="GeoAI-driven Digital Twin Ocean advisory for the Bangladesh EEZ (research prototype).">
+<meta property="og:image" content="assets/cover.png">
+<link rel="icon" href="assets/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="css/styles.css">
+<title>জেলেবন্ধু — সাগরের পরামর্শ</title>
 </head>
 <body>
-<a class="skip-link" href="#main">মূল কনটেন্টে যান / Skip to main content</a>
-<div id="demo-banner" role="status" aria-live="polite" style="padding:8px 14px;background:#fff3d6;color:#593c00;font-size:13px">RESEARCH PROTOTYPE / DEMO — Environmental PFZ scores are experimental, not verified catch forecasts or safe-to-sail recommendations.</div>
-<div class="app">
-<aside class="sidebar">
-  <div class="identity"><img src="assets/icon-192.png" alt="JeleBondhu icon"><div><strong>Jele<span>Bondhu</span></strong><small>OCEAN INTELLIGENCE</small></div></div>
-  <div class="sidebar-info"><span class="live-dot"></span><span data-t="research">Bangladesh marine research prototype</span></div>
-  <div class="side-section" data-t="workspaces">WORKSPACES</div>
-  <button class="nav active" data-scroll="map-section"><span>◈</span> <span data-t="nav_map">PFZ intelligence map</span></button>
-  <button class="nav" data-scroll="fisher-section"><span>⚓</span> <span data-t="nav_fisher">Fisher advisory</span></button>
-  <button class="nav" data-scroll="weather-section"><span>≋</span> <span data-t="nav_weather">Marine conditions</span></button>
-  <button class="nav" data-scroll="landing-section"><span>⌖</span> <span data-t="nav_landings">Landing centres</span></button>
-  <button class="nav" data-scroll="evidence-section"><span>◇</span> <span data-t="nav_science">Scientific evidence</span></button>
-  <div class="sidebar-info small">
-    <p data-t="sidebar_note">Six classes show relative environmental potential, not predicted fish catches or clearance to sail.</p>
-    <a href="scientific.html" data-t="legacy_science">Original scientific interface ↗</a>
-    <a href="fisher-legacy.html" data-t="legacy_fisher">Original fisher interface ↗</a>
-  </div>
-  <div class="sidebar-bottom"><span data-t="footer_brand">Friend of fishermen · Guided by ocean intelligence</span></div>
-</aside>
-<main class="main" id="main" tabindex="-1">
- <header class="topbar">
-  <div><div class="eyebrow" data-t="eyebrow">BANGLADESH EXCLUSIVE ECONOMIC ZONE</div>
-    <h1 data-t="title">Live ocean and environmental PFZ explorer</h1>
-    <div class="subheading" data-t="subtitle">Research-model suitability · NRT marine forecasts · transparent safety restrictions</div>
-  </div>
-  <div class="top-actions">
-    <span id="pipeline-status" class="pill pending">CHECKING SOURCE</span>
-    <button id="btn-language" class="action icon-btn" title="Change language" aria-label="Change language">EN / বাংলা</button>
-    <button id="btn-gps" class="action solid" data-t="gps">⌖ Find my location</button>
-    <button id="btn-refresh" class="action" data-t="refresh">↻ Refresh</button>
-  </div>
- </header>
- <div id="alert" class="alert alert-amber" role="status" aria-live="polite">
-  <strong data-t="safety_title">Research guidance only</strong>
-  <span id="alert-msg" data-t="safety_detail">Official BMD warnings and fisheries restrictions require independent verification. High PAI never means safe passage.</span>
-  <a href="https://live8.bmd.gov.bd/p/marine-forecast" target="_blank" rel="noopener" data-t="official_bmd">Check official BMD ↗</a>
- </div>
- <section class="kpis" aria-label="Pipeline metrics">
-  <article class="kpi"><span data-t="stations">EEZ research cells</span><strong id="n-stations">—</strong><small data-t="grid">2,125-point analytical lattice</small></article>
-  <article class="kpi"><span data-t="pai_coverage">PAI coverage</span><strong id="n-valid">—</strong><small data-t="valid_cells">Cells with a valid score</small></article>
-  <article class="kpi"><span data-t="forecast_time">Data issued (BST)</span><strong id="issued-at">—</strong><small id="expires-at">—</small></article>
-  <article class="kpi"><span data-t="calibration">PAI-NRT validation</span><strong id="calibration" class="muted-title">—</strong><small data-t="experimental">Experimental until independently calibrated</small></article>
- </section>
- <section class="card map-wrap" id="map-section">
-  <div class="section-header">
-   <div><div class="eyebrow" data-t="map_kicker">GEOAI · DIGITAL TWIN OCEAN</div>
-     <h2 data-t="map_title">Bangladesh EEZ environmental suitability zoning</h2>
-     <p data-t="map_sub">Six relative PAI classes for the selected genuine ocean forecast; separate from vessel permissions.</p></div>
-   <div class="controls">
-     <label><span data-t="map_layer">Map layer</span><select id="layer"><option value="pai">PAI · six suitability classes</option><option value="ppi">PPI · productivity</option><option value="pfzi">PFZI · fronts</option><option value="ohi">OHI · health</option><option value="vi">VI · vulnerability</option><option value="sst">SST · ocean forecast</option><option value="sss">SSS · ocean forecast</option><option value="state">Trip advisory state</option></select></label>
-     <label><span data-t="vessel">Vessel</span><select id="vessel"><option value="COUNTRY">Country boat</option><option value="MECH">Mechanised</option><option value="TRAWLER">Trawler</option></select></label>
-   </div>
-  </div>
-  <div class="horizon" id="horizon-buttons" aria-label="Forecast horizon">
-    <button data-hour="0" class="active"><span data-t="now">NOW</span><small id="valid0">—</small></button>
-    <button data-hour="24"><span data-t="h24">+24 HOURS</span><small id="valid24">—</small></button>
-    <button data-hour="48"><span data-t="h48">+48 HOURS</span><small id="valid48">—</small></button>
-    <button data-hour="72"><span data-t="h72">+72 HOURS</span><small id="valid72">—</small></button>
-  </div>
-  <div class="map-grid">
-   <div class="map-box">
-     <div class="map-options">
-        <label><input type="checkbox" id="toggle-grounds" checked> <span data-t="grounds">Fishing grounds</span></label>
-        <label><input type="checkbox" id="toggle-landings" checked> <span data-t="landing_overlay">Landings</span></label>
-        <label><input type="checkbox" id="toggle-mpa"> <span data-t="mpa">MPA candidates</span></label>
-        <label><input type="checkbox" id="toggle-ifa"> <span data-t="ifa">IFA outline</span></label>
-        <label><input type="checkbox" id="toggle-lite"> <span data-t="lite">Low-data mode</span></label>
-     </div>
-     <div id="map" role="application" aria-label="Bangladesh EEZ interactive environmental suitability map"><div id="map-fallback" data-t="map_loading">Loading EEZ map…</div></div>
-     <div class="legend" id="legend"></div>
-     <div id="map-message" class="map-foot" aria-live="polite"></div>
-   </div>
-   <div class="intelligence" id="intelligence">
-     <div class="int-head"><div><div class="eyebrow" data-t="station_detail">SELECTED RESEARCH CELL</div><h3 id="site-label">—</h3></div><span class="pill" id="site-zone">—</span></div>
-     <div class="coords" id="site-coords">—</div>
-     <div class="score-section"><div class="row split"><span data-t="env_potential">Environmental PAI (research)</span><strong id="pai-score">—</strong></div>
-     <div class="meter"><span id="pai-meter"></span></div>
-     <div class="row split"><span id="pai-class" class="accent">—</span><span id="pai-source" class="micro">—</span></div></div>
-     <div class="decision"><span data-t="trip_verdict">Trip advisory — separate safety gate</span><strong id="trip-state">—</strong><small id="trip-reason">—</small></div>
-     <div class="triple"><div><span>① <span data-t="filter1">Ecological suitability</span></span><strong id="f1">—</strong></div><div><span>② <span data-t="filter2">Vessel & marine safety</span></span><strong id="f2">—</strong></div><div><span>③ <span data-t="filter3">Regulatory sustainability</span></span><strong id="f3">—</strong></div></div>
-     <div class="components" id="components"><div class="eyebrow" data-t="components">MODEL COMPONENTS</div>
-        <div><span>PPI</span><strong id="comp-ppi">—</strong></div><div><span>PFZI</span><strong id="comp-pfzi">—</strong></div><div><span>OHI</span><strong id="comp-ohi">—</strong></div><div><span>VI</span><strong id="comp-vi">—</strong></div>
-        <div><span data-t="depth">Depth</span><strong id="depth">—</strong></div>
-     </div>
-     <button class="action wide cyan" id="btn-local-weather" data-t="get_weather">◉ Fetch live wave, wind & SST</button>
-     <button class="action wide" id="btn-favorite" data-t="favorite">☆ Save this area</button>
-     <p class="micro" data-t="not_legal">PAI is not predicted catch, safety clearance or a fishing licence.</p>
-   </div>
-  </div>
- </section>
- <section class="card hotspots" id="hotspots-section" style="margin-bottom:18px">
-   <div class="section-header">
-     <div><div class="eyebrow" data-t="hotspots_kicker">EEZ-WIDE ECOLOGICAL RANKING</div>
-       <h2 data-t="hotspots_title">Top environmental PFZ research locations</h2>
-       <p data-t="hotspots_note">Ranked by valid experimental PAI; NOT licensed fishing locations or verified catch hotspots.</p></div>
-     <div class="controls"><label><span data-t="station_search">Find station ID</span><input type="number" min="1" max="2125" id="station-search" placeholder="1–2125"></label>
-     <button id="btn-search" class="action" data-t="search">Find</button></div>
-   </div>
-   <div id="topspots" class="topspots"></div>
- </section>
- <section class="content-grid">
-  <article class="card" id="fisher-section">
-   <div class="section-header"><div><div class="eyebrow" data-t="fisher_kicker">FISHER-FIRST · বাংলা / EN</div><h2 data-t="fisher_title">Fisher advisory — four essential answers</h2></div><button id="btn-speak" class="action" data-t="speak">🔊 Listen</button><button id="btn-listen" class="action" type="button" aria-label="Listen to fisher advisory / পরামর্শ শুনুন" onclick="document.getElementById('btn-speak').click()">🔊 বাংলা / Listen</button></div>
-   <div class="fisher-tiles">
-     <div class="fisher-tile"><span>🐟</span><b data-t="where">Where might fish find suitable conditions?</b><strong id="fisher-potential">—</strong><small data-t="ecology_only">Environmental potential only</small></div>
-     <div class="fisher-tile"><span>🌊</span><b data-t="sea">What is the sea like?</b><strong id="fisher-weather">—</strong><small data-t="openmeteo_label">Latest available point forecast</small></div>
-     <div class="fisher-tile"><span>⛵</span><b data-t="when">When can I depart?</b><strong id="fisher-trip">—</strong><small data-t="never_infer">Unverified warnings never mean clearance</small></div>
-     <div class="fisher-tile"><span>🛡️</span><b data-t="legal">Are there fishing restrictions?</b><strong id="fisher-reg">—</strong><small data-t="verify_dof">Verify current DoF instructions</small></div>
-   </div>
-  </article>
-  <article class="card" id="weather-section">
-    <div class="section-header"><div><div class="eyebrow" data-t="weather_kicker">ON-DEMAND PROVIDER FORECAST</div><h2 data-t="weather_title">Marine weather & ocean conditions</h2></div><span id="weather-source" class="pill">Not fetched</span></div>
-    <div class="weather-grid">
-       <div><span data-t="wave">Wave</span><strong id="wx-wave">—</strong><small>m</small></div>
-       <div><span data-t="swell">Swell</span><strong id="wx-swell">—</strong><small>m / s</small></div>
-       <div><span data-t="wind">Wind</span><strong id="wx-wind">—</strong><small>kn</small></div>
-       <div><span data-t="gust">Gust</span><strong id="wx-gust">—</strong><small>kn</small></div>
-       <div><span data-t="sst">SST</span><strong id="wx-sst">—</strong><small>°C</small></div>
-       <div><span data-t="sss">SSS (CMEMS)</span><strong id="wx-sss">—</strong><small>PSU</small></div>
-       <div><span data-t="period">Wave period</span><strong id="wx-period">—</strong><small>s</small></div>
-       <div><span data-t="current">Current</span><strong id="wx-current">—</strong><small>km/h</small></div>
+<a class="skip-link" href="#main" data-i18n="skip">মূল অংশে যান</a>
+<header class="top">
+  <div class="brand"><img src="assets/icon-192.png" alt="" width="48" height="48" style="border-radius:12px"><div><h1 data-i18n="app.name">জেলেবন্ধু</h1><div class="sub" data-i18n="app.tagline">জেলেদের জন্য সাগরের তথ্য</div></div></div>
+  <button class="btn light" id="btn-listen" type="button" aria-controls="state-card"><span aria-hidden="true">🔊</span> <span data-i18n="btn.listen">শুনুন</span></button>
+  <button class="btn light" id="btn-big" type="button" aria-pressed="false"><span aria-hidden="true">Aa</span> <span data-i18n="btn.big">বড় লেখা</span></button>
+  <a class="btn light" href="live.html" style="background:#0e8f91;color:white;text-decoration:none">🌊 Live ocean explorer</a>
+  <button class="btn light" id="btn-lang" type="button" lang="en">English</button>
+</header>
+<div id="demo-banner" class="banner demo" role="alert" hidden data-i18n="banner.demo">পরীক্ষামূলক (DEMO) তথ্য — এটি আসল পূর্বাভাস নয়।</div>
+<div id="stale-banner" class="banner stale" role="alert" hidden></div>
+<div id="offline-banner" class="banner offline" hidden data-i18n="banner.offline">ইন্টারনেট নেই — সর্বশেষ নামানো তথ্য দেখানো হচ্ছে।</div>
+<div id="live" class="sr-only" aria-live="polite"></div>
+
+<main id="main" tabindex="-1">
+  <section class="card" aria-labelledby="h-vessel">
+    <h2 id="h-vessel" data-i18n="step.vessel">১. আপনার নৌকা</h2>
+    <div class="grid3" role="radiogroup" aria-labelledby="h-vessel" id="vessels">
+      <button class="btn" type="button" role="radio" aria-checked="false" data-vessel="COUNTRY" data-i18n="vessel.COUNTRY">দেশি নৌকা</button>
+      <button class="btn" type="button" role="radio" aria-checked="false" data-vessel="MECH" data-i18n="vessel.MECH">যান্ত্রিক নৌকা</button>
+      <button class="btn" type="button" role="radio" aria-checked="false" data-vessel="TRAWLER" data-i18n="vessel.TRAWLER">ট্রলার</button>
     </div>
-    <div id="weather-detail" class="micro">Select a research cell and fetch weather to show source-valid forecast data.</div>
-    <div id="wx-hours" class="hour-bars" aria-label="72-hour physical forecast trend"></div>
-  </article>
- </section>
- <section class="content-grid">
-  <article class="card" id="landing-section"><div class="section-header"><div><div class="eyebrow" data-t="local">LOCATION & COASTAL PORTS</div><h2 data-t="nearby">Nearest fish landing centres</h2></div><button id="btn-gps2" class="action" data-t="gps_short">⌖ GPS</button></div>
-    <p id="gps-message" class="micro" data-t="gps_hint">Allow location permission for nearest-landing distances. Coordinates stay on your device.</p>
-    <div id="landing-list"></div><div class="micro" data-t="distance_note">Straight-line distances; not a safe navigation route. Site positions are project-supplied, not field-verified.</div>
-  </article>
-  <article class="card" id="evidence-section"><div class="section-header"><div><div class="eyebrow" data-t="audit">TRANSPARENT SCIENTIFIC EVIDENCE</div><h2 data-t="evidence_title">Why this is a research prototype</h2></div></div>
-   <div class="evidence-row"><span data-t="warn">BMD warning verification</span><strong id="e-bmd">—</strong></div>
-   <div class="evidence-row"><span data-t="pai_cal">PAI-NRT calibration</span><strong id="e-cal">—</strong></div>
-   <div class="evidence-row"><span data-t="six_method">Six-class method</span><strong data-t="relative_sextiles">Spatial sextiles of forecast PAI</strong></div>
-   <div class="evidence-row"><span data-t="closure">Fisheries calendar</span><strong id="e-closure">—</strong></div>
-   <div class="evidence-row"><span data-t="data_mode">Publication mode</span><strong id="e-mode">—</strong></div>
-   <div class="evidence-row"><span data-t="species">Species prediction</span><strong data-t="not_validated">Not validated</strong></div>
-   <div class="species-box"><label for="species-selector" data-t="species_profiles">Species profiles (26)</label>
-      <select id="species-selector"><option value="">Select species</option></select>
-      <p id="species-note" class="micro" data-t="species_disclaimer">Species records are descriptive. The map is not a species-specific catch forecast.</p>
-   </div>
-   <div class="ref-links"><a href="https://live8.bmd.gov.bd/p/marine-forecast" target="_blank" rel="noopener">BMD ↗</a><a href="https://open-meteo.com/en/docs/marine-weather-api" target="_blank" rel="noopener">Open-Meteo ↗</a><a href="https://marine.copernicus.eu" target="_blank" rel="noopener">Copernicus ↗</a><a href="data/manifest.json" target="_blank" rel="noopener" data-t="manifest">Data manifest ↗</a></div>
-   <button id="btn-export" class="action wide" data-t="csv">↓ Download research PAI CSV</button>
-  </article>
- </section>
- <footer><span>JeleBondhu DTO • <span data-t="footer_research">Research prototype only. No guaranteed catches, safe sailing, or permission to fish.</span></span><span>OpenStreetMap © contributors · Open-Meteo (CC BY 4.0) · Copernicus Marine attribution</span></footer>
-</main></div>
-<noscript>JeleBondhu requires JavaScript to display forecast layers. Official marine warnings: https://www.bmd.gov.bd</noscript>
-</body></html>
+  </section>
+
+  <section class="card" aria-labelledby="h-place">
+    <h2 id="h-place" data-i18n="step.place">২. জায়গা বেছে নিন</h2>
+    <div class="row">
+      <button class="btn primary" id="btn-locate" type="button" data-i18n="btn.locate">আমার অবস্থান ব্যবহার করুন</button>
+      <label for="sel-landing" class="sr-only" data-i18n="place.landing">ঘাট বেছে নিন</label>
+      <select id="sel-landing"><option value="" data-i18n="place.landing">ঘাট বেছে নিন</option></select>
+    </div>
+    <p class="small muted" data-i18n="place.privacy">আপনার অবস্থান শুধু আপনার ফোনেই থাকে; কোথাও পাঠানো বা জমা রাখা হয় না।</p>
+    <div class="mapwrap">
+      <canvas id="map" tabindex="0" role="img" aria-label="সাগরের মানচিত্র" data-i18n-aria="map.aria"></canvas>
+      <div class="mapctl">
+        <button class="btn" id="z-in" type="button" aria-label="+" data-i18n-aria="map.zoomin">＋</button>
+        <button class="btn" id="z-out" type="button" aria-label="−" data-i18n-aria="map.zoomout">－</button>
+        <button class="btn" id="z-reset" type="button" aria-label="⌂" data-i18n-aria="map.reset">⌂</button>
+      </div>
+    </div>
+    <div class="legend" id="legend" aria-hidden="false"></div>
+    <p class="small muted" id="map-summary"></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-result" id="result">
+    <h2 id="h-result" data-i18n="res.title">আপনার জায়গার পরামর্শ</h2>
+    <div id="state-card" class="state s-NO_ADVISORY" aria-live="polite">
+      <div class="icon" id="st-icon" aria-hidden="true">∅</div>
+      <div class="label" id="st-label"></div>
+      <div class="msg" id="st-msg"></div>
+      <div class="small muted" id="st-meta"></div>
+    </div>
+    <p id="uncal-note" class="small" hidden></p>
+    <h3 data-i18n="res.timeline">আগামী ৭২ ঘণ্টা</h3>
+    <div class="timeline" id="timeline"></div>
+    <h3 data-i18n="res.window">যাওয়ার মতো সময়</h3>
+    <p id="window-text"></p>
+    <h3 data-i18n="res.why">কেন?</h3>
+    <ul class="reasons" id="reasons"></ul>
+    <details><summary class="btn" data-i18n="res.details">বিস্তারিত সংখ্যা</summary>
+      <table class="t" id="details"></table>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="h-warn">
+    <h2 id="h-warn" data-i18n="warn.title">সরকারি সতর্কবার্তা (BMD)</h2>
+    <div id="warn-body"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-clos">
+    <h2 id="h-clos" data-i18n="closure.title">নিষেধাজ্ঞা ও সংরক্ষিত এলাকা</h2>
+    <div id="closure-body"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-picks">
+    <h2 id="h-picks" data-i18n="picks.title">সেরা কয়েকটি জায়গা</h2>
+    <p class="small muted" id="picks-note"></p>
+    <ul class="reasons" id="picks"></ul>
+  </section>
+</main>
+
+<footer>
+  <p class="disclaimer" data-i18n="foot.disclaimer">এটি শুধু তথ্য। সাগরে যাওয়ার অনুমতি বা নিরাপত্তার নিশ্চয়তা নয়।</p>
+  <p id="foot-data"></p>
+  <p class="small" id="foot-review"></p>
+  <p class="small"><a href="scientific.html" data-i18n="foot.sci">বিজ্ঞানী মোড</a> · <span data-i18n="foot.attrib">Contains modified Copernicus Marine Service information; weather data by Open-Meteo.com (CC BY 4.0); official warnings: BMD.</span></p>
+</footer>
+<script src="js/app.js"></script>
+<script src="js/maps.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/offline.js"></script>
+<script src="js/fisher.js"></script>
+</body>
+</html>
