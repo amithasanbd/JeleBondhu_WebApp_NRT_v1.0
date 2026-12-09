@@ -1,6 +1,6 @@
 {
  "schema": "active_warnings/1",
- "generated_utc": "2026-12-09T12:02:36Z",
+ "generated_utc": "2026-12-09T13:31:17Z",
  "rules_version": "rules-v3.0.0-2026",
  "stale_after_hours": 12.0,
  "never_no_warning_when_unknown": true,
