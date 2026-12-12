@@ -1,12 +1,12 @@
 {
  "schema": "manifest/1",
- "generated_utc": "2026-12-12T09:59:13Z",
+ "generated_utc": "2026-12-12T19:28:46Z",
  "data_mode": "NRT",
  "advisory_run_utc": "2026-12-12T09:59:11Z",
- "warnings_run_utc": "2026-12-12T09:59:08Z",
+ "warnings_run_utc": "2026-12-12T19:28:46Z",
  "expires_utc": {
   "advisory": "2026-12-12T18:59:11Z",
-  "warnings": "2026-12-12T23:59:08Z"
+  "warnings": "2026-12-13T09:28:46Z"
  },
  "versions": {
   "app": "1.0.0",
@@ -89,13 +89,13 @@
   },
   {
    "path": "warnings/active_warnings.json",
-   "sha256": "fd95a67d68736780cab4c9521ff53f60ba06c321e13bd741bfda12ac591c4995",
+   "sha256": "3d568b09909443892a4f3ed5710aa135a17fec61f41f5b0e9a513d8e18179286",
    "bytes": 543,
    "group": "warnings"
   },
   {
    "path": "warnings/closure_status.json",
-   "sha256": "8922bdac527117c836381b645165efc806b3fe3f3dd5adb2cfdebe01f6828f6c",
+   "sha256": "57de4c49c5a93493e488086cb04160791d369e874ed33785bc090bd0433664a6",
    "bytes": 8843,
    "group": "warnings"
   }
