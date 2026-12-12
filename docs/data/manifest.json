@@ -1,12 +1,12 @@
 {
  "schema": "manifest/1",
- "generated_utc": "2026-12-12T03:40:15Z",
+ "generated_utc": "2026-12-12T09:59:13Z",
  "data_mode": "NRT",
- "advisory_run_utc": "2026-12-11T15:53:08Z",
- "warnings_run_utc": "2026-12-12T03:40:14Z",
+ "advisory_run_utc": "2026-12-12T09:59:11Z",
+ "warnings_run_utc": "2026-12-12T09:59:08Z",
  "expires_utc": {
-  "advisory": "2026-12-12T00:53:08Z",
-  "warnings": "2026-12-12T17:40:14Z"
+  "advisory": "2026-12-12T18:59:11Z",
+  "warnings": "2026-12-12T23:59:08Z"
  },
  "versions": {
   "app": "1.0.0",
@@ -17,85 +17,85 @@
  "files": [
   {
    "path": "fisher_lite/latest_advisory.json",
-   "sha256": "8b2e3f85a57d3bbbbb62ce5245c90a85043b27f409e606c9a85cebdaf2d22401",
-   "bytes": 390775,
+   "sha256": "daba86e4f10a7d7dc9d9e10491620ad37dfc1837b08575f4d46587d7a42ba6cd",
+   "bytes": 388595,
    "group": "advisory"
   },
   {
    "path": "forecasts/best_windows.json",
-   "sha256": "4734136fdeca68772a41e4246fef5c9b189330fb363a4c2623d4c44f8b4c9335",
+   "sha256": "09b873d8e08515bd90cd8e9f53ec00a5167819cdab283a7ff1d13fb4fa79adc4",
    "bytes": 53067,
    "group": "advisory"
   },
   {
    "path": "forecasts/forecast_24h.json",
-   "sha256": "670c08aa1f260c244b196be983c93b7bf6e83a92be86d2209e99ae97bd10ddd5",
-   "bytes": 334314,
+   "sha256": "b55ae49a91b07a7850a52600449a0a9c96582af2cb1104966a7e9c679a820932",
+   "bytes": 333618,
    "group": "advisory"
   },
   {
    "path": "forecasts/forecast_48h.json",
-   "sha256": "3f9507fba8205e9cb9d12b4bef8d22a13fa225996751c194c168dde6ba9324a6",
-   "bytes": 331172,
+   "sha256": "7f672296e730403c1bda9cd9954f9a4ed2355a61f61bd1351fbea5efe91a5b1e",
+   "bytes": 336810,
    "group": "advisory"
   },
   {
    "path": "forecasts/forecast_72h.json",
-   "sha256": "320df997f63b74aac86d5930b86d4713ba49312feac4421a12798b9832dfea6c",
-   "bytes": 331835,
+   "sha256": "3f342d9f44c591ffb94b54d14b2c8fb2f8532259f0d66ea16377870b77264e2f",
+   "bytes": 331934,
    "group": "advisory"
   },
   {
    "path": "pfz/forecast_24h.json",
-   "sha256": "ac1c063a213d110875f20a2567f934551261b3499b1daefc46c2280183183812",
-   "bytes": 91773,
+   "sha256": "cac04588944d2dda52666390876da4df6398c434670c8760130ce44a0f5fca80",
+   "bytes": 91708,
    "group": "advisory"
   },
   {
    "path": "pfz/forecast_48h.json",
-   "sha256": "a4902435c84d3671fe7c714be33354bc9bc195ff95e3fd6f868108774a2e2ba4",
-   "bytes": 91780,
+   "sha256": "8478f6e4e59cef178a5d624251a602d0ad4518734fb82654dfcb5ad22e2714e1",
+   "bytes": 91680,
    "group": "advisory"
   },
   {
    "path": "pfz/forecast_72h.json",
-   "sha256": "51b44f6c636b6de480e518e3798f6387aeec965930c7b0133bf33b31f31655cd",
-   "bytes": 91823,
+   "sha256": "0d5623ecd56b9c10e435598f04f9c6412c067a7453f80dddb2b93b79b84a1f12",
+   "bytes": 91953,
    "group": "advisory"
   },
   {
    "path": "pfz/forecast_now.json",
-   "sha256": "04ebb38efe49d71b2e73e1756c3457c318eacf79d9434d779a44c6b932a9c8f4",
-   "bytes": 91773,
+   "sha256": "655614389829fa1942408b91f9092efb7751487ffa05e60a5cef65f5f85ffc37",
+   "bytes": 91776,
    "group": "advisory"
   },
   {
    "path": "scientific/latest_advisory.geojson",
-   "sha256": "675629a6e37907e8031bf3df467851723e3536e18db703002cae66a1d7940d65",
-   "bytes": 748225,
+   "sha256": "67ebbc8e640dd1a6fcb6e1075b9eb43d611de320443371f20ae05a1ee6547e80",
+   "bytes": 747077,
    "group": "advisory"
   },
   {
    "path": "scientific/model_agreement.json",
-   "sha256": "831495b247e4b684c7b242dce6cc3a893fa7a3b82c5cb5d1f7c4c19d9aaa1ebd",
+   "sha256": "9e3cdcdbcb69e41132da32a84aea62f821b568308387e797ee73b5a54369fc35",
    "bytes": 351,
    "group": "advisory"
   },
   {
    "path": "scientific/station_details.json",
-   "sha256": "29cd3afec58bb0546da51083e02fd170fc6be9c75b0c41bb2559a3b5250e81a3",
-   "bytes": 209076,
+   "sha256": "5e12534f8bc672195f5e3bfcf44aaae308ac03054c827ddfcd09f7228651c0da",
+   "bytes": 209154,
    "group": "advisory"
   },
   {
    "path": "warnings/active_warnings.json",
-   "sha256": "ff58308a57c3bdecc4e3856e4fcef24c5c633ef306a75ee5307b8d50b4437124",
+   "sha256": "fd95a67d68736780cab4c9521ff53f60ba06c321e13bd741bfda12ac591c4995",
    "bytes": 543,
    "group": "warnings"
   },
   {
    "path": "warnings/closure_status.json",
-   "sha256": "e63c2a39373fc1fe22394d6241a509978d9a64d353737a5511c80727709d5881",
+   "sha256": "8922bdac527117c836381b645165efc806b3fe3f3dd5adb2cfdebe01f6828f6c",
    "bytes": 8843,
    "group": "warnings"
   }
